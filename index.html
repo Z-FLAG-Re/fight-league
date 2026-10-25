@@ -1636,6 +1636,8 @@ function absA(f){ const v=f.arts.map(k=>DIR[k]); return f.owner==='C'?v.map(rot)
 function at(g,f){ return g.b.findIndex(x=>x&&x.uid===f.uid); }
 function alive(g){ return g.b.filter(Boolean); }
 function bySeq(g){ return alive(g).sort((a,b)=>a.seq-b.seq); }
+// bySeq は呼んだ時点の一覧を固定する。先に発動したスキルで消えた駒はスキルを発動しない
+const onBoard=(g,f)=>!!f&&g.b.some(x=>x&&x.uid===f.uid);
 function mem(g,o,ex){ return g.b.filter(f=>f&&f.owner===o&&!f.lead&&f.uid!==ex); }
 function lead(g,o){ return g.b.find(f=>f&&f.owner===o&&f.lead); }
 function empties(g){ const a=[]; for(let i=0;i<CELLS;i++) if(!g.b[i])a.push(i); return a; }
@@ -1768,7 +1770,8 @@ function dmg(g,f,n,kind,src){
   // 味方ターン中に自リーダーが被弾したときのトリガー
   if(f.lead&&f.owner===g.act&&!g._inLdr){
     g._inLdr=1;
-    for(const m of bySeq(g)){ const me4=skl(m);
+    for(const m of bySeq(g)){ if(!onBoard(g,m)) continue;
+      const me4=skl(m);
       if(me4&&me4.tr==='onLeaderDmg'&&m.owner===f.owner) fire(g,m,resolveOps(g,m,me4),{dmg:n},'onLeaderDmg'); }
     g._inLdr=0;
   }
@@ -1796,6 +1799,7 @@ function exitSkills(g,f,i,depth){
   // 他ファイターの「味方/敵メンバーが退場したとき」。これは「退場：」ではない常時系なので、
   // g035 電脳王　アーカイバー（nullifyExit）では止めない
   if(depth<4) for(const m of bySeq(g)){
+    if(!onBoard(g,m)) continue;
     const me3=skl(m); if(!me3) continue;
     if(me3.tr==='onAllyExit'&&m.owner===f.owner) fire(g,m,resolveOps(g,m,me3),{exited:f},'onAllyExit');
     else if(me3.tr==='onEnemyExit'&&m.owner!==f.owner) fire(g,m,resolveOps(g,m,me3),{exited:f},'onEnemyExit');
@@ -1812,7 +1816,8 @@ function heal(g,f,n){ if(!f||f.hp<=0)return; if(f.st==='antiheal'){ ev(g,'noheal
   if(f.hp>b){ ev(g,'heal',{uid:f.uid,amt:f.hp-b}); onHealed(g,f,f.hp-b); } }
 function onHealed(g,f,amt){
   if(g._inHeal) return; g._inHeal=1;
-  for(const m of bySeq(g)){ const e2=skl(m);
+  for(const m of bySeq(g)){ if(!onBoard(g,m)) continue;
+    const e2=skl(m);
     if(e2&&e2.tr==='onAllyHeal'&&m.owner===f.owner&&(!e2.cond||checkCond(g,m,e2.cond,{heal:amt}))) fire(g,m,resolveOps(g,m,e2),{heal:amt},'onAllyHeal'); }
   g._inHeal=0; settle(g);
 }
@@ -2408,6 +2413,7 @@ function onProtAdded(g,f){
 // リミット: 手番終了ごとに1減り、0で1回だけ発動
 function limitTick(g,n){
   for(const f of bySeq(g)){
+    if(!onBoard(g,f)) continue;
     if(f.lim==null||f.limDone) continue;
     f.lim-=(n||1);
     if(f.lim<=0) limitFire(g,f);
@@ -2614,12 +2620,14 @@ function deployPhase(g,f,idx,key,owner,selUid,fromHand){
     } }
   // 他メンバーの「味方メンバー登場時」
   for(const m of bySeq(g)){ if(m.uid===f.uid||m.owner!==owner)continue;
+    if(!onBoard(g,m)) continue;
     if(m._smB&&m._smB===f._smB) continue;   // 同時に呼ばれたメンバー同士は反応しない
     if(m.seq>f.seq) continue;               // 自分より後に出たメンバーは、この登場には反応しない（呼び出し元の登場を数えない）
     const me2=skl(m); const sp=me2&&(me2.tr==='onAllyDeploy'?me2:(me2.also&&me2.also.tr==='onAllyDeploy'?me2.also:null));
     if(sp&&(!sp.cond||checkCond(g,m,sp.cond,{trigger:f}))) fire(g,m,resolveOps(g,m,sp)||sp.ops,{trigger:f},'onAllyDeploy'); }
   // 敵メンバー登場時トリガー
   for(const m of bySeq(g)){ if(m.owner===owner) continue;
+    if(!onBoard(g,m)) continue;
     if(m._smB&&m._smB===f._smB) continue;   // 同時に呼ばれたメンバー同士は反応しない
     if(m.seq>f.seq) continue;               // 自分より後に出たメンバーは、この登場には反応しない
     const e3=skl(m); if(e3&&e3.tr==='onEnemyDeploy'&&(!e3.cond||checkCond(g,m,e3.cond,{trigger:f}))) fire(g,m,resolveOps(g,m,e3),{trigger:f},'onEnemyDeploy');
@@ -2723,7 +2731,8 @@ function moveNear(g,f,target){
 // 移動が発生したら「メンバーが移動したとき」スキルを発火（移動数ぶん）
 function afterMove(g,list){
   const n=list.filter(Boolean).length; if(!n) return;
-  for(const m of bySeq(g)){ const e2=skl(m);
+  for(const m of bySeq(g)){ if(!onBoard(g,m)) continue;
+    const e2=skl(m);
     if(e2&&e2.tr==='onMove') fire(g,m,resolveOps(g,m,e2),{moved:n,movedList:list},'onMove'); }
   settle(g);
 }
@@ -2872,7 +2881,8 @@ function startTurn(g){
   g.turn++; g.act=g.act?other(g.act):g.first; g.teban=1; g.moved={};
   ev(g,'turnStart',{n:g.turn,owner:g.act});
   tagLead(g);   // タッグ戦のリーダー交代（ターン開始スキルより前）
-  for(const f of bySeq(g)){ const e2=skl(f);
+  for(const f of bySeq(g)){ if(!onBoard(g,f)) continue;
+    const e2=skl(f);
     if(e2&&e2.tr==='turnStartAlly'&&f.owner===g.act) fire(g,f,resolveOps(g,f,e2),{},'turnStartAlly');
     else if(e2&&e2.tr==='turnStart') fire(g,f,resolveOps(g,f,e2),{},'turnStart'); }
   settle(g); if(g.win) return;
@@ -2896,7 +2906,8 @@ function play(g,key,idx,selUid){
   for(const f of alive(g)){ f.hB=0; dropTmpArts(g,f,'teban'); if(f.ldrUp&&f.ldrUpDur==='teban'){ f.ldrUp=0; f.ldrUpDur=null; }
     // 手番までの寝返りはここで戻す（endTurnだけだとターン単位になってしまう）
     if(f.conv&&f.conv.tmp==='teban'){ f.owner=f.conv.orig; f.conv=null; ev(g,'convBack',{uid:f.uid}); } }
-  for(const f of bySeq(g)){ const e2=skl(f);
+  for(const f of bySeq(g)){ if(!onBoard(g,f)) continue;
+    const e2=skl(f);
     if(e2&&e2.tr==='tebanEnd') fire(g,f,resolveOps(g,f,e2),{},'tebanEnd'); }
   limitTick(g,1);
   for(const f of alive(g)) if(f.tyOv&&f.tyOvDur==='teban'){ f.tyOv=null; f.tyOvDur=null; }
@@ -4171,8 +4182,13 @@ function shake(){ const w=$('bwrap'); w.classList.remove('shake'); void w.offset
 function banner(text){ const el=$('banner'); el.firstChild.textContent=text;
   el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
 function flash(){ const el=$('flash'); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
+// 発動中のスキルの印（マスの光と名前の札）を消す。同じタイミングのメンバーが複数いても1体ずつ見せるため
+function skClear(){
+  document.querySelectorAll('.skname').forEach(x=>x.remove());
+  document.querySelectorAll('.cell.skill').forEach(c=>c.classList.remove('skill')); }
 function skName(i,t){ const el=document.querySelector(`.cell[data-i="${bd(i)}"]`); if(!el||!t)return;
-  const d=document.createElement('div'); d.className='skname'; d.textContent=t; el.appendChild(d); setTimeout(()=>d.remove(),1300); }
+  const d=document.createElement('div'); d.className='skname'; d.textContent=t; el.appendChild(d);
+  setTimeout(()=>{ if(d.parentNode) d.remove(); },Math.round(1300*SPEED)); }
 function pulseTurn(){ const el=$('turnInfo'); if(!el)return;
   el.classList.remove('tpulse'); void el.offsetWidth; el.classList.add('tpulse');
   setTimeout(()=>el.classList.remove('tpulse'),900); }
@@ -4364,9 +4380,10 @@ async function anim(){
     switch(e.t){
       case 'skillFire': {
         orbOff(e.uid);   // 退場スキルの発動で白い球を消す
+        skClear(); await pace(160);   // 前のメンバーの印を消してから出す（同じタイミングでも1体ずつ）
         render();
         const ci=(e.cell!=null&&e.cell>=0)?e.cell:uidCellIn(VIEW,e.uid);
-        if(ci>=0){ mark(ci,'skill',760); skName(ci,e.trig); }
+        if(ci>=0){ mark(ci,'skill',Math.round(760*SPEED)); skName(ci,e.trig); }
         await pace(600); break; }
       case 'phase':
         phase(e.p==='turnEnd'?'ターン終了処理':'処理'); await pace(380); break;
@@ -4470,7 +4487,7 @@ async function anim(){
     }
     if(e.s) prevView=e.s;
   }
-  clearBeams(); orbClear(); VIEW=null; render();
+  clearBeams(); orbClear(); skClear(); VIEW=null; render();
   { const h0=$('hand'); if(h0) h0.classList.remove('refill'); }   // 取りこぼしても手札は必ず見える状態で終わる
 }
 function healFx(e){ const ci=uidCellIn(VIEW,e.uid);
