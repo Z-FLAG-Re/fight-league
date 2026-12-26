@@ -806,7 +806,6 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 
 <section id="scrEdit" class="screen">
   <div class="row"><button class="btn sm" onclick="show('scrDecks')">← 破棄</button>
-    <span id="editBrand" class="bbadge">—</span>
     <input type="text" id="deckName" placeholder="デッキ名" maxlength="16">
     <div id="editCount" style="font-weight:800;white-space:nowrap">0/10</div>
     <button class="btn pri sm" onclick="saveDeck()">保存</button></div>
@@ -3602,7 +3601,6 @@ function renderGrid(){
   fitEdGrid();
   $('edPageN').textContent=`${EDPG+1} / ${np}（${keys.length}枚）`;
   $('editCount').textContent=ED.sel.length+'/10';
-  const eb=$('editBrand'); eb.className='bbadge '+ED.brand; eb.textContent=E.BRANDS[ED.brand];
   edRenderSlots(); edInfo();
 }
 function edPage(dv){ EDPG+=dv; renderGrid(); }
