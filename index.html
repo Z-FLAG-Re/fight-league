@@ -255,11 +255,11 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 .ldm{position:absolute;left:-7px;top:-7px;width:calc(100% + 14px);height:calc(100% + 14px);pointer-events:none;z-index:0}
 .ldm path{fill:none;stroke:rgba(255,85,140,.68);stroke-width:6;stroke-linecap:round}
 .ldm polygon{fill:rgba(255,85,140,.68)}
-.edgridwrap{display:flex;align-items:center;gap:4px;flex:1;min-height:0}
+.edgridwrap{display:flex;align-items:center;gap:4px;flex:1;min-height:0;overflow:hidden}
 .edpg{flex:none;width:26px;height:70px;border-radius:9px;border:1px solid var(--line);background:#141c2a;color:var(--text);font-size:15px;cursor:pointer}
 .edgrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,auto);gap:5px;align-content:start}
 .ecard{position:relative;text-align:center;padding:4px 2px 3px;border-radius:10px;background:#0E141F;border:1px solid #243044;touch-action:none;cursor:pointer;overflow:hidden}
-.ecard .chip{width:46px;margin:0 auto;--gsz:12px;--asz:8.5px}
+.ecard .chip{width:var(--esz,46px);margin:0 auto;--gsz:12px;--asz:8.5px}
 .ecard .n{display:none}   /* 一覧では名前を出さない（タップすると上の欄に出る） */
 .ecard .ert{position:absolute;left:3px;top:3px;font-size:8px;padding:1px 3px;z-index:1}
 .ecard .efl{position:absolute;right:3px;top:3px;font-size:8px;color:#8FE9BB;font-weight:800;z-index:1}
@@ -322,9 +322,6 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
   font-weight:900;font-size:13px;color:var(--gold);opacity:0;pointer-events:none;white-space:nowrap}
 .chainbadge.on{animation:cb .8s ease}
 @keyframes cb{0%{opacity:0;transform:translate(-50%,6px) scale(.7)}22%{opacity:1;transform:translate(-50%,0) scale(1.08)}75%{opacity:1}100%{opacity:0}}
-.spd{display:flex;gap:3px;align-items:center}
-.spd button{font-size:10px;padding:3px 7px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:var(--mut);font-weight:700;cursor:pointer}
-.spd button.on{border-color:var(--gold);color:var(--gold)}
 /* 着弾リング */
 .impact{position:absolute;left:50%;top:50%;width:12%;height:12%;transform:translate(-50%,-50%);
   border-radius:50%;border:2.5px solid #fff;pointer-events:none;z-index:7;animation:imp .45s ease-out forwards}
@@ -816,7 +813,10 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
   <div class="panel" id="edInfo"><div id="edInfoBody"></div><button class="edtog" id="edTog" onclick="edToggle()"></button></div>
   <div class="edslots" id="edSlots"></div>
   <div class="msg" id="editMsg" style="text-align:left;min-height:16px;line-height:1.35"></div>
-  <input type="text" id="searchBox" placeholder="名前・スキルで検索" oninput="renderGrid()">
+  <div class="row" style="gap:6px;margin:6px 0 0">
+    <input type="text" id="searchBox" placeholder="名前・スキルで検索（スペースで複数語）" oninput="renderGrid()" style="flex:1;min-width:0">
+    <button class="btn sm" id="smBtn" style="flex:none" onclick="toggleSMode()">AND</button>
+  </div>
   <div class="filt" id="rarFilt"></div>
   <div class="filt" id="sortFilt"></div>
   <div class="edgridwrap"><button class="edpg" onclick="edPage(-1)">〈</button><div id="cardGrid" class="edgrid"></div><button class="edpg" onclick="edPage(1)">〉</button></div>
@@ -830,7 +830,7 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
     <b id="cHpN" style="font-size:13px;min-width:36px;text-align:right"></b><span class="cube" id="cCube"></span></div>
   <div class="row" style="justify-content:space-between;margin:2px 0 0">
     <span id="turnInfo"></span>
-    <span class="row" style="gap:6px"><span class="spd" id="spd"></span><span class="timer" id="timer"></span></span></div>
+    <span class="row" style="gap:6px"><span class="timer" id="timer"></span></span></div>
   <div class="panel" id="infoBar"><div class="artmap" id="infoArt"></div>
     <div class="txt"><div class="l1" id="infoL1"></div><div class="l2" id="infoL2"></div></div></div>
   <div class="bwrap" id="bwrap"><div class="board" id="board"></div>
@@ -3509,7 +3509,10 @@ function saveTagPair(){ if(!TED||!TED.s||!TED.g) return;
   const p={id:'p'+Date.now(),s:TED.s,g:TED.g}; TPAIRS.push(p); TSEL=p.id; TED=null; save(); renderHome(); openTagList(); }
 
 //====== editor ======
-let ED=null, RFILT='ALL', SORT='rar';
+let ED=null, RFILT='ALL', SORT='rar', SORTDIR='desc', SMODE='and';
+function toggleSMode(){ SMODE=(SMODE==='and')?'or':'and';
+  const b=$('smBtn'); if(b) b.textContent=(SMODE==='and')?'AND':'OR';
+  renderGrid(); }
 function openEditor(deck){
   if(deck){ ED={id:deck.id,sel:[deck.leader,...deck.members],leader:deck.leader,brand:deck.brand||E.brandOf(deck.leader)};
     $('deckName').value=deck.name; $('editMsg').textContent=''; $('searchBox').value=''; RFILT='ALL';
@@ -3535,7 +3538,11 @@ function renderFilt(){
       if(SORT===k)b.classList.add('on');
       b.onclick=()=>{ SORT=k; renderFilt(); renderGrid(); };
       sf.appendChild(b);
-    } }
+    }
+    const db=document.createElement('button');
+    db.textContent=(SORTDIR==='asc')?'昇順 ↑':'降順 ↓'; db.classList.add('on');
+    db.onclick=()=>{ SORTDIR=(SORTDIR==='asc')?'desc':'asc'; renderFilt(); renderGrid(); };
+    sf.appendChild(db); }
 }
 function scConflict(k){
   const c=RO[k]; if(!c.sc) return null;
@@ -3570,13 +3577,17 @@ function renderGrid(){
   if(ED!==EDLAST){ EDLAST=ED; EDCUR=null; EDPG=0; }
   edSlots();
   const q=normQ($('searchBox').value).trim();
-  const sig=q+'|'+RFILT+'|'+SORT+'|'+ED.brand; if(sig!==EDSIG){ EDSIG=sig; EDPG=0; }
+  const sig=q+'|'+RFILT+'|'+SORT+'|'+SORTDIR+'|'+SMODE+'|'+ED.brand; if(sig!==EDSIG){ EDSIG=sig; EDPG=0; }
+  const terms=q.split(/[\s\u3000]+/).filter(Boolean);   // スペース（半角・全角）で区切って複数語
+  const hay=k=>normQ((RO[k].n||'')+' '+(RO[k].sk||'')+' '+(RO[k].fb||''));
+  const dir=(SORTDIR==='asc')?-1:1;
   const filt=list=>list
     .filter(k=>RFILT==='ALL'||RO[k].r===RFILT)
-    .filter(k=>!q||normQ(RO[k].n).includes(q)||normQ(RO[k].sk).includes(q)||normQ(RO[k].fb).includes(q))
-    .sort((a,b)=>SORT==='hp'?(RO[b].hp-RO[a].hp||RORD[RO[a].r]-RORD[RO[b].r]||a.localeCompare(b))
-      :SORT==='atk'?(RO[b].atk-RO[a].atk||RORD[RO[a].r]-RORD[RO[b].r]||a.localeCompare(b))
-      :(RORD[RO[a].r]-RORD[RO[b].r]||a.localeCompare(b)));
+    .filter(k=>{ if(!terms.length) return true; const h=hay(k);
+      return (SMODE==='or')?terms.some(t=>h.includes(t)):terms.every(t=>h.includes(t)); })
+    .sort((a,b)=>{ const A=RO[a], B=RO[b];
+      const v=(SORT==='hp'?(B.hp-A.hp):SORT==='atk'?(B.atk-A.atk):(RORD[A.r]-RORD[B.r]))*dir;
+      return v||(RORD[A.r]-RORD[B.r])||a.localeCompare(b); });
   const keys=filt(E.deckList(ED.brand)).concat(ED.brand!=='free'?filt(E.deckList('free')):[]);
   const PER=12, np=Math.max(1,Math.ceil(keys.length/PER)); EDPG=Math.max(0,Math.min(EDPG,np-1));
   const g=$('cardGrid'); g.innerHTML='';
@@ -3588,12 +3599,25 @@ function renderGrid(){
     c.onpointerdown=e=>edDown(e,c,k,'grid',-1);
     g.appendChild(c);
   }
+  fitEdGrid();
   $('edPageN').textContent=`${EDPG+1} / ${np}（${keys.length}枚）`;
   $('editCount').textContent=ED.sel.length+'/10';
   const eb=$('editBrand'); eb.className='bbadge '+ED.brand; eb.textContent=E.BRANDS[ED.brand];
   edRenderSlots(); edInfo();
 }
 function edPage(dv){ EDPG+=dv; renderGrid(); }
+// 一覧のコマの大きさ：枠の実寸を測って、三行＋隙間が必ず収まる px を入れる（あふれて上の行に重なるのを防ぐ）
+function fitEdGrid(){
+  const w=document.querySelector('#scrEdit .edgridwrap'), g=$('cardGrid'); if(!w||!g) return;
+  const rw=w.getBoundingClientRect(), rg=g.getBoundingClientRect();
+  if(!rw.height||!rg.width) return;
+  const byH=Math.floor((rw.height-10)/3)-9;    // 3行＋行間5px×2、1行あたりの余白と枠で9px
+  const byW=Math.floor((rg.width-15)/4)-6;     // 4列＋列間5px×3、1枚あたりの余白と枠で6px
+  const px=Math.max(24,Math.min(46,byH,byW));
+  if(g.style.getPropertyValue('--esz')!==px+'px') g.style.setProperty('--esz',px+'px');
+}
+window.addEventListener('resize',fitEdGrid);
+try{ new ResizeObserver(()=>fitEdGrid()).observe(document.querySelector('#scrEdit .edgridwrap')); }catch(e){}
 function edRenderSlots(){
   const b=$('edSlots'); b.innerHTML='';
   edSlots().forEach((k,i)=>{
@@ -3767,17 +3791,8 @@ function cubes(el,n){
 
 function curBoard(){ return G? E.snap(G) : []; }
 let VIEW=null;           // アニメ中に表示するスナップショット
-let SPEED=1;             // 0.5=倍速 1=標準 2=じっくり
+const SPEED=1;           // 演出の速さ（倍速の切り替えは廃止）
 
-function renderSpeed(){
-  const el=$('spd'); el.innerHTML='';
-  [['×2',0.5],['×1',1],['×0.5',2]].forEach(([lb,v])=>{
-    const b=document.createElement('button'); b.textContent=lb;
-    if(SPEED===v)b.classList.add('on');
-    b.onclick=()=>{ SPEED=v; renderSpeed(); };
-    el.appendChild(b);
-  });
-}
 const pace=ms=>wait(Math.round(ms*SPEED));
 
 function hpHide(bd){
@@ -4996,7 +5011,7 @@ function showOpeningOnline(opts,first){
 function enterOnlineBattle(){
   $('cpuName').textContent='相手'; $('openingBox').style.display='none'; delete $('openingBox').dataset.on;
   $('handBox').style.display='block'; $('resOv').classList.remove('on');
-  VIEW=null; prevView=null; clearBeams(); renderSpeed(); show('scrBattle'); render();
+  VIEW=null; prevView=null; clearBeams(); show('scrBattle'); render();
   if(G.act===ME) pPhase(); else { info('相手の手番…'); stopT(); }
 }
 let PUSHQ=Promise.resolve(), PUSHED='';
@@ -5345,7 +5360,7 @@ function enterExtBattle(){
   $('cpuName').textContent='相手';
   $('openingBox').style.display='none'; $('handBox').style.display='block';
   $('resOv').classList.remove('on'); LP=G.log.length;
-  VIEW=null; prevView=null; clearBeams(); renderSpeed(); show('scrBattle'); render();
+  VIEW=null; prevView=null; clearBeams(); show('scrBattle'); render();
   if(G.win){ $('pasteOv').classList.remove('on'); fin(); return; }
   if(G.act===ME){ $('pasteOv').classList.remove('on'); toast('あなたの手番です'); pPhase(); }
   else { stopT(); info('相手の手番…'); if(MODE==='paste') showPasteOut(); }
@@ -5530,7 +5545,7 @@ async function bootGame(){ ruleLabel(); await load();
       {id:'t10',name:'回復デッキ',brand:'j18',leader:'h093',members:['h035','h056','h067','h073','h076','h078','h080','h081','f009']}];
     SEL='t1'; save();
   }
-  renderBrandGrid(); renderHome(); renderSpeed();
+  renderBrandGrid(); renderHome();
 }
 </script>
 </body>
