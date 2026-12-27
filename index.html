@@ -645,7 +645,8 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
    角の落とし方はHPバーのブロックと同じ（右上と左下）。銀はコインの裏面の色 */
 :root{--cut:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
 .hv{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;font-weight:900}
-.n-cn{display:inline-block;border-radius:50%;flex:none}
+.n-cn{display:inline-block;border-radius:50%;flex:none}.n-in{position:relative;display:block;width:100%;height:100%}
+.n-pa{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.n-pa text{fill:#fff;font-size:19px;font-weight:800}
 .n-cn img,.n-cn svg{display:block;width:100%;height:100%;border-radius:50%;pointer-events:none}
 .n-cpu{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:50%;flex:none;background:radial-gradient(circle at 40% 32%,#41587C,#111A29);border:3px solid #A9BAD3}
 .n-cpu svg{width:60%;height:60%;stroke:#E8F0FC;fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
@@ -805,6 +806,9 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 @media (max-width:349px){.n-pl>*,.n-op .cs{zoom:.78}}
 @media (max-height:600px){#rmBar,#rmBar.s{height:24px;font-size:11px}#rmCode{font-size:15px}#rmSt{font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){#shBox,#mBand::before,#mBand .a,#mBand .z,.n-srch .spin{animation:none}}
+/* デッキを読み込めるまでの待ち画面 */
+#ldOv{position:fixed;inset:0;z-index:58;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(6,9,15,.95);text-align:center}#ldOv.on{display:flex}
+#ldOv>div{width:100%;max-width:320px}#ldC{display:inline-block;margin-bottom:14px}#ldT{display:block;font-size:18px}#ldS{margin:7px 0 16px;font-size:12.5px;line-height:1.7;color:var(--mut)}
 /* ===== プレイヤーネームとアイコン ===== */
 .p-ic{display:block;flex:none;overflow:hidden;width:34px;height:34px;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px))}
 .p-ic img,.p-ic svg,.b-pl .ic img,.b-pl .ic svg{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -903,7 +907,7 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
     <p class="sm">対人戦は、クラシックの人とだけ当たります。</p>
     <div class="cs" id="rlC"></div></button>
   <button class="n-rl orig" onclick="setRule('re')"><h2 class="hv">オリジナル</h2>
-    <p>28枚のスキル・FB・アーツを調整し、9枚を追加したルールです。<b>606枚</b>。</p>
+    <p>33枚の性能を調整し、9枚を追加したルールです。<b>606枚</b>。</p>
     <p class="sm">追加した9枚を入れたデッキは、このルールでだけ使えます。対人戦は、オリジナルの人とだけ当たります。</p>
     <div class="cap">追加した9枚</div><div class="cs" id="rlO"></div></button>
 </section>
@@ -1057,6 +1061,7 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 
   <nav id="tabBar"><button onclick="goTab(0)"><svg viewBox="0 0 24 24"><path d="M4 11.2 12 4.5l8 6.7M6.2 9.6V19.5h11.6V9.6M10 19.5v-5h4v5"/></svg>ホーム</button><button onclick="goTab(1)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12.6" r="5.6"/><path d="M12 1.8 14.2 5H9.8zM1.6 12.6l3.2-2.2v4.4zM22.4 12.6l-3.2-2.2v4.4z" fill="currentColor" stroke="none"/><path d="M9.9 13.8c.6.9 1.3 1.3 2.1 1.3s1.5-.4 2.1-1.3"/></svg>ファイター</button><button onclick="goTab(2)"><svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.6"/><rect x="10" y="10" width="4" height="4"/><path d="M9.5 6.5v-3M14.5 6.5v-3M9.5 20.5v-3M14.5 20.5v-3M6.5 9.5h-3M6.5 14.5h-3M20.5 9.5h-3M20.5 14.5h-3"/></svg>CPU</button></nav>
   <div id="shOv" onclick="if(event.target.id==='shOv'&&SH!=='search')closeSheet()"><div id="shBox"></div></div>
+  <div id="ldOv"><div><span id="ldC"></span><b class="hv" id="ldT"></b><p id="ldS"></p><button class="btn sec" id="ldB" onclick="LDGO&&LDGO()">もう一度読み込む</button></div></div>
   <div id="mBand"></div><div id="nTst"></div>
   <div id="cdOv" onclick="if(event.target.id==='cdOv')hideCardDetail()"><div id="cdCard"></div></div>
 </div>
@@ -1148,7 +1153,7 @@ const GGG=[
 {k:'g083',b:'ggg',n:'スニップ・トワイス',r:'S',hp:600,atk:200,a:['N','E','S','NW'],t:'l',sk:'登場：味方リーダーのキューブを１つ追加、味方リーダーのキューブの数ぶん敵メンバー２体に１００ダメージ',e:{tr:'deploy',ops:[{op:'cu',v:1},{op:'d',tg:'eM',n:2,v:{cube:100}}]},fbn:'優等生は伊達じゃない',fb:'味方リーダーのキューブを２つ追加',f:{ops:[{op:'cu',v:2}]}},
 {k:'g084',b:'ggg',n:'スウェン・サーチフィールド',r:'S',hp:700,atk:200,a:['N','E','S','SW','NW'],t:'l',sk:'登場：ターンを１ターン進める',e:{tr:'deploy',ops:[{op:'adv'}]},fbn:'終極のマグネティックニードル',fb:'味方リーダーのHPを３００回復、８ターン目からすべての敵ファイターに３００ダメージ',f:{ops:[{op:'h',tg:'aL',v:300}],up:{turn:8,ops:[{op:'h',tg:'aL',v:300},{op:'d',tg:'eFall',v:300}]}}},
 {k:'g085',b:'ggg',n:'ウィンディ・ダストブロウ',r:'S',hp:700,atk:200,a:['N','E','SE','S','SW','NW'],t:'l',sk:'登場：味方の「GX-１７　ガーディアンバール」がいるとターンが終わるまで味方リーダーのアーツを長射にアップ、すべての敵に２００ダメージ',e:{tr:'deploy',cond:{ally:'g098'},ops:[{op:'lg',tg:'aL',tmp:1},{op:'d',tg:'eFall',v:200}]},fbn:'今こそ吹き起こせ！ロッド旋風！',fb:'味方メンバーの「GX-１７　ガーディアンバール」１体の攻撃力４００アップ',f:{ops:[{op:'b',tg:'aM1',v:400,filt:'key:g098'}]}},
-{k:'g086',b:'ggg',n:'ドリー・ランドリン',r:'S',hp:500,atk:100,a:['N','SE','S','NW'],t:'l',sk:'登場：すべての味方手札と味方デッキメンバーの攻撃力を２００にする',e:{tr:'deploy',ops:[{op:'saDeck',v:200}]},fbn:'洗剤一隅のアラインメント',fb:'すべての味方手札と味方デッキメンバーの攻撃力を２００にする',f:{ops:[{op:'saDeck',v:200}]}},
+{k:'g086',b:'ggg',n:'ドリー・ランドリン',r:'S',hp:500,atk:100,a:['N','SE','S','NW'],t:'l',sk:'登場：すべての味方手札と味方デッキメンバーの攻撃力を１００にする',e:{tr:'deploy',ops:[{op:'saDeck',v:100}]},fbn:'洗剤一隅のアラインメント',fb:'すべての味方手札と味方デッキメンバーの攻撃力を３００にする',f:{ops:[{op:'saDeck',v:300}]}},
 {k:'g087',b:'ggg',n:'狂騒の通報者　ハウリン',r:'S',hp:700,atk:200,a:['N','NE','E','SE','S'],t:'n',sk:'登場：攻撃力１００の敵メンバー１体を味方にする',e:{tr:'deploy',ops:[{op:'cv',tg:'eM',n:1,filt:'atk100'}]},fbn:'ちびっ子ブザービーター',fb:'すべての敵メンバーの攻撃力を１００にする',f:{ops:[{op:'sa',tg:'eMall',v:100}]}},
 {k:'g088',b:'ggg',n:'金色の刺激剤　ジュリー',r:'S',hp:600,atk:200,a:['N','E','SE','S','W'],t:'l',sk:'登場：お互いの手札１枚の攻撃力を１００にする',e:{tr:'deploy',ops:[{op:'saHandBoth',v:100}]},fbn:'地雷弛緩ハッピートリガー',fb:'すべての敵メンバーの攻撃力を１００にする',f:{ops:[{op:'sa',tg:'eMall',v:100}]}},
 {k:'g089',b:'ggg',n:'冷鉄ボーイ　バートン',r:'S',hp:600,atk:200,a:['NE','E','SE','S','SW'],t:'l',sk:'登場：攻撃力４００以上のすべての敵メンバーの攻撃力を１００にする',e:{tr:'deploy',ops:[{op:'sa',tg:'eMall',v:100,filt:'atkGE400'}]},fbn:'統制された棒動',fb:'すべての敵メンバーの攻撃力を１００にする',f:{ops:[{op:'sa',tg:'eMall',v:100}]}},
@@ -1225,8 +1230,8 @@ const TOYS=[
 {k:'t030',b:'toys',n:'TOY of the DAUGHTER',r:'S',hp:400,atk:300,a:['NE','SE','S','SW','W'],t:'l',sk:'退場：味方の「TOY of the MONSTER」がいると敵リーダーに４００ダメージ、ランダムな「オバケン」を１体呼ぶ',e:{tr:'exit',cond:{ally:'t021'},ops:[{op:'d',tg:'eL',v:400},{op:'smOba',cnt:1}]},fbn:'愛娘からの突撃指令',fb:'味方メンバーの「TOY of the MONSTER」１体の攻撃力４００アップ',f:{ops:[{op:'b',tg:'aMall',n:1,v:400,filt:'key:t021'}]}},
 {k:'t031',b:'toys',n:'小手先ネクロマジシャン',r:'S',hp:500,atk:300,a:['N','NE','S','SW','NW'],t:'n',sk:'登退場：攻撃力の一番低い敵の手札１体を「怨みオバケン」に変身させる（ATK２００　HP２００）',e:{tr:'deployExit',ops:[{op:'handTf',side:'foe',cnt:1,lowest:1,key:'t006'}]},fbn:'手を変え品を替え手札替え',fb:'攻撃力の一番低い敵の手札１体を「怨みオバケン」に変身させる',f:{ops:[{op:'handTf',side:'foe',cnt:1,lowest:1,key:'t006'}]}},
 {k:'t032',b:'toys',n:'断罪のルイゼット',r:'S',hp:500,atk:300,a:['N','E','SE','SW','W'],t:'l',sk:'登場：敵メンバー１体を退場させそのメンバーの攻撃力ぶん味方リーダーにダメージ',e:{tr:'deploy',ops:[{op:'kill',tg:'eM',n:1},{op:'dmgFromKilled',tg:'aL',from:'atk'}]},fbn:'生首トイズコレクション',fb:'味方リーダーに７００ダメージ',f:{ops:[{op:'d',tg:'aL',v:700}]}},
-{k:'t033',b:'toys',n:'鳴かず飛ばずの月給鳥',r:'S',hp:500,atk:200,a:['NE','E','SE','S'],t:'n',sk:'味方ターン中、味方リーダーがダメージを受けたときそのダメージの２倍ぶん味方リーダーのHPを回復',e:{tr:'onLeaderDmg',ops:[{op:'healFromDmg',tg:'aL',mul:2}]},fbn:'哀愁ラストオーダー',fb:'自分を含む、すべてのファイターに３００ダメージ',f:{ops:[{op:'d',tg:'allFS',v:300}]}},
-{k:'t034',b:'toys',n:'紙上最強の総大将',r:'S',hp:400,atk:300,a:['N','SE','NW'],t:'l',sk:'味方ターン中：味方リーダーがダメージを受けたとき敵メンバー１体を退場させる',e:{tr:'onLeaderDmg',ops:[{op:'kill',tg:'eM',n:1}]},fbn:'切った貼ったの大混戦',fb:'自分を含む、すべてのファイターに３００ダメージ',f:{ops:[{op:'d',tg:'allFS',v:300}]}},
+{k:'t033',b:'toys',n:'鳴かず飛ばずの月給鳥',r:'S',hp:400,atk:200,a:['NE','E','SE','S'],t:'n',sk:'味方リーダーがファイトダメージ以外のダメージを受けたときそのダメージの２倍ぶん味方リーダーのHPを回復',e:{tr:'onLeaderNoFight',ops:[{op:'healFromDmg',tg:'aL',mul:2}]},fbn:'哀愁ラストオーダー',fb:'自分を含む、すべてのファイターに３００ダメージ',f:{ops:[{op:'d',tg:'allFS',v:300}]}},
+{k:'t034',b:'toys',n:'紙上最強の総大将',r:'S',hp:400,atk:300,a:['N','SE','SW','NW'],t:'l',sk:'味方ターン中：味方リーダーがダメージを受けたとき敵メンバー１体を退場させる',e:{tr:'onLeaderDmg',ops:[{op:'kill',tg:'eM',n:1}]},fbn:'切った貼ったの大混戦',fb:'自分を含む、すべてのファイターに３００ダメージ',f:{ops:[{op:'d',tg:'allFS',v:300}]}},
 {k:'t035',b:'toys',n:'１喜１憂のビンゴガール',r:'S',hp:400,atk:200,a:['NE','E','SW','W'],t:'l',sk:'味方ターン終了：お互いのメンバー１体をそれぞれ退場させる',e:{tr:'turnEndAlly',ops:[{op:'kill',tg:'aMall',n:1},{op:'kill',tg:'eMall',n:1}]},fbn:'消せない１抹の不安',fb:'リーダー１体に６００ダメージ',f:{ops:[{op:'d',tg:'anyL',n:1,v:600}]}},
 {k:'t036',b:'toys',n:'怒涛のお宝強奪SHIP',r:'S',hp:300,atk:300,a:['N','NE','E','W','NW'],t:'n',sk:'なし',fbn:'オバケンFRIENDSHIP',fb:'味方メンバー１を退場させ味方リーダーに４００ダメージ、「オバケン」を３体呼ぶ',f:{ops:[{op:'kill',tg:'aMall',n:1},{op:'d',tg:'aL',v:400,reqKill:1},{op:'sm',key:'t001',cnt:3,reqKill:1}]}},
 {k:'t037',b:'toys',n:'弦奏のディーヴァ',r:'S',hp:500,atk:200,a:['N','NE','E','SW'],t:'l',sk:'味方メンバーが退場したときランダムな「オバケン」を呼ぶ',e:{tr:'onAllyExit',ops:[{op:'smOba',cnt:1}]},fbn:'４７弦のための変奏曲',fb:'ランダムな「オバケン」を１体呼ぶ',f:{ops:[{op:'smOba',cnt:1}]}},
@@ -1241,7 +1246,7 @@ const TOYS=[
 {k:'t046',b:'toys',n:'ウキウキばる～んフェイス',r:'S',hp:500,atk:300,a:['N','E','S','W'],t:'n',sk:'登場：味方メンバー１体に１００ダメージ',e:{tr:'deploy',ops:[{op:'d',tg:'aMall',n:1,v:100}]},fbn:'ばるるんドリームパーク！',fb:'敵メンバー２体を「わるなオバケン」に変身させる',f:{ops:[{op:'tf',tg:'eMall',n:2,key:'t005'}]}},
 {k:'t047',b:'toys',n:'のびのび育った待ち娘',r:'S',hp:400,atk:300,a:['N','W','NW'],t:'l',sk:'退場：敵メンバーとして「わるなオバケン」を１体呼ぶ（ATK３００　HP４００）',e:{tr:'exit',ops:[{op:'sm',key:'t005',cnt:1,side:'foe'}]},fbn:'その長さ！六尺六寸！',fb:'敵メンバーとして「わるなオバケン」を２体呼ぶ',f:{ops:[{op:'sm',key:'t005',cnt:2,side:'foe'}]}},
 {k:'t048',b:'toys',n:'パペット界屈指のチャンピオン',r:'S',hp:300,atk:200,a:['NE','E','S'],t:'l',sk:'選択：敵メンバー１体を「わるなオバケン」に変身させる（ATK３００　HP４００）',e:{tr:'deploy',ops:[{op:'tf',tg:'eMall',n:1,key:'t005',sel:1}]},fbn:'びっくり焦点パンチ',fb:'敵メンバー１体を「わるなオバケン」に変身させる',f:{ops:[{op:'tf',tg:'eMall',n:1,key:'t005'}]}},
-{k:'t049',b:'toys',n:'うかぶせきぞう',r:'S',hp:400,atk:300,a:['N','NE','SE','NW'],t:'l',sk:'味方ターン中、味方リーダーがダメージを受けたときそのダメージぶん敵リーダーにダメージ',e:{tr:'onLeaderDmg',ops:[{op:'dmgFromDmg',tg:'eL'}]},fbn:'押しつけフレンドシップ',fb:'お互いのリーダーに４００ダメージ',f:{ops:[{op:'d',tg:'bothL',v:400}]}},
+{k:'t049',b:'toys',n:'うかぶせきぞう',r:'S',hp:700,atk:100,a:['N','NE','SE','NW'],t:'l',sk:'味方ターン中、味方リーダーがダメージを受けたときそのダメージぶん敵リーダーにダメージ',e:{tr:'onLeaderDmg',ops:[{op:'dmgFromDmg',tg:'eL'}]},fbn:'押しつけフレンドシップ',fb:'お互いのリーダーに４００ダメージ',f:{ops:[{op:'d',tg:'bothL',v:400}]}},
 {k:'t050',b:'toys',n:'Healthyバーガー',r:'S',hp:600,atk:200,a:['N','NE','E','W','NW'],t:'n',sk:'なし',fbn:'命の恫喝！高カロリー高脂肪！',fb:'味方メンバー１体を退場させ、敵リーダーに５００ダメージ',f:{ops:[{op:'kill',tg:'aMall',n:1},{op:'d',tg:'eL',v:500,reqKill:1}]}},
 {k:'t051',b:'toys',n:'吊ーるーシードラゴン',r:'S',hp:500,atk:100,a:['N','SW','W'],t:'n',sk:'選択：敵メンバー１体を退場させる',e:{tr:'deploy',ops:[{op:'kill',tg:'eMall',n:1,sel:1}]},fbn:'消してよ　ファントムペイン！',fb:'「癒しオバケン」を１体呼ぶ（ATK１００　HP６００）',f:{ops:[{op:'sm',key:'t003',cnt:1}]}},
 {k:'t052',b:'toys',n:'キュウキュウデスカー２号',r:'S',hp:300,atk:300,a:['N','NE','SE','W'],t:'l',sc:'deathcar',sk:'退場：ランダムな「オバケン」を１体呼ぶ',e:{tr:'exit',ops:[{op:'smOba',cnt:1}]},fbn:'強制オバケンキャノン',fb:'ランダムな「オバケン」を１体呼ぶ',f:{ops:[{op:'smOba',cnt:1}]}},
@@ -1302,7 +1307,7 @@ const TOYS=[
 
 {k:'t106',b:'toys',n:'絞り出しスコーピオン',r:'S',hp:400,atk:300,a:['N','NE','E','SE','SW','W','NW'],t:'n',sk:'登場：すべての味方メンバーに２００ダメージ、手番が終わるまで攻撃力２００アップ',e:{tr:'deploy',ops:[{op:'d',tg:'aMall',v:200},{op:'b',tg:'aMall',v:200,dur:'teban'}]},fbn:'搾りたてポイズンホイップ！',fb:'お互いのメンバー１体をそれぞれ退場させる、敵メンバーとしてわるなオバケンを２体呼ぶ',f:{ops:[{op:'kill',tg:'aMall',n:1},{op:'kill',tg:'eMall',n:1},{op:'sm',key:'t005',cnt:2,side:'foe'}]}},
 
-{k:'t107',b:'toys',n:'複触のタコ船長',r:'S',hp:200,atk:300,a:['N','NE','E','SE','S','SW','W','NW'],t:'n',sk:'登場：周囲のメンバーのプロテクターをはずし、そのプロテクターぶん敵ファイターに１００ダメージ振り分ける',e:{tr:'deploy',ops:[{op:'prStrip',tg:'anyMaround'},{op:'dist',tg:'eFall',v:{protCut:100}}]},fbn:'インク全弾乱れ打ち',fb:'すべての味方メンバーを退場させ、その数ぶん敵ファイターに４００ダメージ振り分ける',f:{ops:[{op:'kill',tg:'aMall'},{op:'countDist',tg:'eFall',v:400,reqKill:1}]}},
+{k:'t107',b:'toys',n:'複触のタコ船長',r:'S',hp:200,atk:200,a:['N','NE','E','SE','S','SW','W','NW'],t:'n',sk:'登場：周囲のメンバーのプロテクターをはずし、そのプロテクターぶん敵ファイターに１００ダメージ振り分ける',e:{tr:'deploy',ops:[{op:'prStrip',tg:'anyMaround'},{op:'dist',tg:'eFall',v:{protCut:100}}]},fbn:'インク全弾乱れ打ち',fb:'すべての味方メンバーを退場させ、その数ぶん敵ファイターに４００ダメージ振り分ける',f:{ops:[{op:'kill',tg:'aMall'},{op:'countDist',tg:'eFall',v:400,reqKill:1}]}},
 ];
 if(typeof window!=='undefined') 
 
@@ -1635,7 +1640,7 @@ const J18=[
 {k:'h093',b:'j18',n:'百歌衆 兎の姫かぐや',r:'US',hp:700,atk:300,a:['N','NE','E','S','NW'],t:'n',sk:'登場：味方メンバーが２体以上いると攻撃力２００アップ',e:{tr:'deploy',cond:{allyMemGE:2},ops:[{op:'b',tg:'self',v:200}]},fbn:'百歌！繚乱！！',fb:'自分を含む、味方２体のＨＰを７００回復',f:{ops:[{op:'h',tg:'aFallS',n:2,v:700}]}},
 {k:'h094',b:'j18',n:'絶継の絵師 版 画太浪',r:'US',hp:500,atk:200,a:['N','NE','E','W'],t:'n',sc:'gataro',sk:'登場：「浮世絵猫々転尾」か「浮世絵蛙」か「浮世絵狐」を１体呼ぶ',e:{tr:'deploy',ops:[{op:'smRand',keys:['h114','h115','h116'],cnt:1}]},fbn:'重臣絵巻 十八帖',fb:'味方メンバー２体を「浮世絵蛙」に変身させる（ＡＴＫ２００ＨＰ５００）',f:{ops:[{op:'tfTo',tg:'aMall',n:2,key:'h115'}]}},
 {k:'h095',b:'j18',n:'忘郷の摺師 版 画太浪',r:'US',hp:700,atk:300,a:['N','E','S','SW','W','NW'],t:'n',sc:'gataro',sk:'味方ターン終了：フィールドにいるメンバーの中から１体呼ぶ',e:{tr:'turnEndAlly',ops:[{op:'smField'}]},fbn:'画太浪の惚れ彫れ摺る世界',fb:'フィールドにいるメンバーの中から１体呼ぶ',f:{ops:[{op:'smField'}]}},
-{k:'h096',b:'j18',n:'歌舞姫獅子 十八番屋ミキリ',r:'US',hp:600,atk:300,a:['N','SW','W','NW'],t:'n',sk:'なし',fbn:'見切りの十八番 助太刀',fb:'自分を含む、すべての味方ファイターのＨＰを４００回復',f:{ops:[{op:'h',tg:'aFallS',v:400}]}},
+{k:'h096',b:'j18',n:'歌舞姫獅子 十八番屋ミキリ',r:'US',hp:600,atk:300,a:['N','SW','W','NW'],t:'n',sk:'なし',fbn:'見切りの十八番 助太刀',fb:'自分を含む、すべての味方ファイターのＨＰを８００回復',f:{ops:[{op:'h',tg:'aFallS',v:800}]}},
 {k:'h097',b:'j18',n:'戦火ヲ断ツ学徒 憑代',r:'US',hp:600,atk:100,a:['N','E','S','SW','W'],t:'n',sk:'登場：地雷が置いてある数ぶん攻撃力２００アップ',e:{tr:'deploy',ops:[{op:'b',tg:'self',v:{mineCount:200}}]},fbn:'戦地ニ狂イ咲ク紅蓮ノ業火',fb:'すべての空きマスに地雷を置く（踏むと５００ダメージ受ける）',f:{ops:[{op:'mine',all:1}]}},
 {k:'h098',b:'j18',n:'十八番街守護目付 無患寺むつき',r:'US',hp:700,atk:300,a:['N','NE','SE','S','SW','W'],t:'n',sk:'登場：味方リーダーにバリアをかける（1度だけダメージを無効にする）',e:{tr:'deploy',ops:[{op:'ba',tg:'aL'}]},fbn:'追羽子貸しっこ我が十八番街',fb:'自分を含む、すべての味方ファイターにバリアをかける',f:{ops:[{op:'ba',tg:'aFallS'}]}},
 {k:'h099',b:'j18',n:'十八幡宮の巫女 猫間スズ',r:'US',hp:700,atk:200,a:['N','NE','E','S','W','NW'],t:'n',sk:'選択：「神主ニャニャコロビ」を１体呼ぶ（ＡＴＫ２００ＨＰ３００）',e:{tr:'deploy',ops:[{op:'sm',key:'h112',cnt:1,selCell:1,sel:1}]},fbn:'二猫息災 鎮守神楽の儀',fb:'「神主ニャニャコロビ」を２体呼ぶ（ＡＴＫ２００ＨＰ３００）',f:{ops:[{op:'sm',key:'h112',cnt:2}]}},
@@ -1760,6 +1765,11 @@ const LEAD_ARTS=['W','NW','N','NE','E'];
 const rot=v=>[-v[0],-v[1]];
 const other=o=>o==='P'?'C':'P';
 const CANON_PATCH={
+ g086:{k:'g086',b:'ggg',n:'ドリー・ランドリン',r:'S',hp:500,atk:100,a:['N','SE','S','NW'],t:'l',sk:'登場：すべての味方手札と味方デッキメンバーの攻撃力を２００にする',e:{tr:'deploy',ops:[{op:'saDeck',v:200}]},fbn:'洗剤一隅のアラインメント',fb:'すべての味方手札と味方デッキメンバーの攻撃力を２００にする',f:{ops:[{op:'saDeck',v:200}]}},
+ h096:{k:'h096',b:'j18',n:'歌舞姫獅子 十八番屋ミキリ',r:'US',hp:600,atk:300,a:['N','SW','W','NW'],t:'n',sk:'なし',fbn:'見切りの十八番 助太刀',fb:'自分を含む、すべての味方ファイターのＨＰを４００回復',f:{ops:[{op:'h',tg:'aFallS',v:400}]}},
+ t033:{k:'t033',b:'toys',n:'鳴かず飛ばずの月給鳥',r:'S',hp:500,atk:200,a:['NE','E','SE','S'],t:'n',sk:'味方ターン中、味方リーダーがダメージを受けたときそのダメージの２倍ぶん味方リーダーのHPを回復',e:{tr:'onLeaderDmg',ops:[{op:'healFromDmg',tg:'aL',mul:2}]},fbn:'哀愁ラストオーダー',fb:'自分を含む、すべてのファイターに３００ダメージ',f:{ops:[{op:'d',tg:'allFS',v:300}]}},
+ t034:{k:'t034',b:'toys',n:'紙上最強の総大将',r:'S',hp:400,atk:300,a:['N','SE','NW'],t:'l',sk:'味方ターン中：味方リーダーがダメージを受けたとき敵メンバー１体を退場させる',e:{tr:'onLeaderDmg',ops:[{op:'kill',tg:'eM',n:1}]},fbn:'切った貼ったの大混戦',fb:'自分を含む、すべてのファイターに３００ダメージ',f:{ops:[{op:'d',tg:'allFS',v:300}]}},
+ t049:{k:'t049',b:'toys',n:'うかぶせきぞう',r:'S',hp:400,atk:300,a:['N','NE','SE','NW'],t:'l',sk:'味方ターン中、味方リーダーがダメージを受けたときそのダメージぶん敵リーダーにダメージ',e:{tr:'onLeaderDmg',ops:[{op:'dmgFromDmg',tg:'eL'}]},fbn:'押しつけフレンドシップ',fb:'お互いのリーダーに４００ダメージ',f:{ops:[{op:'d',tg:'bothL',v:400}]}},
  a013:{k:'a013',b:'ask',n:'拳豪　マスタータイガ',r:'US',hp:200,atk:500,a:['N','E','S'],t:'n',sk:'なし',fbn:'超級牙王咆哮弾',fb:'すべての敵ファイターに２００ダメージ',f:{ops:[{op:'d',tg:'eFall',v:200}]}},
  a014:{k:'a014',b:'ask',n:'リングの王　ハート',r:'US',hp:400,atk:500,a:['N','NE','NW'],t:'n',sk:'味方メンバーが登場したとき敵メンバー１体に３００ダメージ',e:{tr:'onAllyDeploy',ops:[{op:'d',tg:'eM',n:1,v:300}]},fbn:'獅子王インパクト',fb:'すべての敵ファイターに３００ダメージ',f:{ops:[{op:'d',tg:'eFall',v:300}]}},
  a022:{k:'a022',b:'ask',n:'マスク・ド・リール',r:'S',hp:500,atk:300,a:['N','E','S','W'],t:'n',sk:'登場：味方の「リングの王 ハート」がいるとすべての敵に２００ダメージ',e:{tr:'deploy',cond:{ally:'a014'},ops:[{op:'d',tg:'eFall',v:200}]},fbn:'強面ベビーフェイス',fb:'すべての敵味方をアンチヒール状態にする',f:{ops:[{op:'st',tg:'allF',n:null,s:'antiheal'}]}},
@@ -1993,14 +2003,16 @@ function dmg(g,f,n,kind,src){
   // ドレイン: 与えたダメージぶん味方リーダーを回復
   { const sd=skl(src);
     if(sd&&sd.tr==='drain'&&src.owner!==f.owner) heal(g,lead(g,src.owner),n); }
-  // 味方ターン中に自リーダーが被弾したときのトリガー
-  if(f.lead&&f.owner===g.act&&!g._inLdr){
-    g._inLdr=1;
-    for(const m of bySeq(g)){ if(!onBoard(g,m)) continue;
-      const me4=skl(m);
-      if(me4&&me4.tr==='onLeaderDmg'&&m.owner===f.owner) fire(g,m,resolveOps(g,m,me4),{dmg:n},'onLeaderDmg'); }
-    g._inLdr=0;
-  }
+  // 自リーダーが被弾したときのトリガー。onLeaderDmg＝味方ターン中だけ、onLeaderNoFight＝ファイトダメージ以外ならいつでも
+  // 重複よけは陣営ごと（こちらの被弾で相手リーダーにダメージを返し、相手側の回復が動くことがあるため）
+  { const own=f.owner===g.act, nf=kind!=='fight', gk='_inLdr'+f.owner;
+    if(f.lead&&(own||nf)&&!g[gk]){
+      g[gk]=1;
+      for(const m of bySeq(g)){ if(!onBoard(g,m)) continue;
+        const me4=skl(m); if(!me4||m.owner!==f.owner) continue;
+        if((me4.tr==='onLeaderDmg'&&own)||(me4.tr==='onLeaderNoFight'&&nf)) fire(g,m,resolveOps(g,m,me4),{dmg:n},me4.tr); }
+      g[gk]=0;
+    } }
   if(f.lead){ if(f.hp<=2000)g.fb[f.owner].on=true; if(f.hp<=0){f.hp=0;(g.dead=g.dead||{})[f.owner]=1;} }
   else if(f.hp<=0){ removeFighter(g,f); } }
 // メンバーの退場（撃破・強制退場 共通）
@@ -2245,7 +2257,7 @@ function fire(g,f,ops,ctx,trig){
   // 制限は「この手番に召喚されて出てきたキャラ」にだけ掛ける（同じスキルの連鎖を1回で止める）
   const d=ROSTER[f.key]||{};
   ev(g,'skillFire',{uid:f.uid,key:f.key,owner:f.owner,cell:at(g,f),
-    trig:TRJA[trig]||trig||'',name:d.n||'',text:d.sk||''});
+    trig:TRJA[trig]||'',name:d.n||'',text:d.sk||''});      // 日本語の名前が無いきっかけは、文字を出さない
   run(g,f,ops,ctx);
 }
 function fireFB(g,f,ops,ctx){
@@ -3276,7 +3288,7 @@ const TRFAM={exit:'exit',onAllyExit:'exit',onEnemyExit:'exit',onGhostExit:'exit'
  deploy:'deploy',deployPre:'deploy',deployAfterChain:'deploy',onAllyDeploy:'deploy',onEnemyDeploy:'deploy',doubleDeploy:'deploy',nullifyDeploy:'deploy',
  turnEnd:'turn',turnEndAlly:'turn',turnStart:'turn',turnStartAlly:'turn',tebanEnd:'turn',
  onProt:'prot',linkBonus:'link',onLinked:'link',onMine:'mine',mineDmgUp:'mine',
- onLeaderDmg:'ldr',leaderDmgUp:'ldr',onAllyHeal:'heal',limit:'limit',
+ onLeaderDmg:'ldr',onLeaderNoFight:'ldr',leaderDmgUp:'ldr',onAllyHeal:'heal',limit:'limit',
  poisonUp:'poison',passivePoison:'poison',selfPoison:'poison'};
 const OPTHEME={sm:'summon',smDeck:'summon',smOba:'summon',smSame:'summon',smSide:'summon',smSide2:'summon',smRand:'summon',
  smField:'summon',smDeckGrp:'summon',smRandCnt:'summon',smRange:'summon',smSideKey:'summon',
@@ -3537,6 +3549,11 @@ function takeDecks(d){
 }
 function packDecks(){ const j=a=>JSON.stringify(a,(k,v)=>k==='_err'?undefined:v);
   return {decks:j(DECKS), sel:j(SEL), cdecks:j(CDECKS), csel:j(CSEL), tpairs:j(TPAIRS), tsel:j(TSEL)}; }
+// デッキを読み込めるまでは、ルール選択より先へ進ませない（読み込む前の空の一覧が「デッキが消えた」ように見えるのを防ぐ）
+let LDFAIL=false, LDGO=null;                       // LDFAIL＝直前の読み込みに失敗した、LDGO＝すぐに読み直す
+function loadGate(){ const on=!LOADED&&!$('scrRule').classList.contains('on'); $('ldOv').classList.toggle('on',on); if(!on) return;
+  $('ldC').innerHTML=coinBack(64,'',LDFAIL?'':'spin'); $('ldT').textContent=LDFAIL?'デッキを読み込めませんでした':'デッキを読み込んでいます';
+  $('ldS').textContent=LDFAIL?'デッキはサーバーに残っています。通信できる場所で、もう一度読み込んでください。':'通信が弱いと、時間がかかることがあります。'; $('ldB').style.display=LDFAIL?'':'none'; }
 async function load(){ if(!currentUser)return;
   try{
     const snap=await db.collection('users').doc(currentUser.uid).get();
@@ -3576,12 +3593,13 @@ function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.r
   const tab={scrHome:0,scrFig:1,scrFList:1,scrTag:1,scrDecks:cpuMode()?2:1}[id], tb=$('tabBar');
   tb.classList.toggle('on',tab!=null); [...tb.children].forEach((b,i)=>b.classList.toggle('on',i===tab));
   if(RS&&RS.me&&id!=='scrHome'&&id!=='scrBattle') roomPick(null);   // ホームを離れたら、選んだ形式は取り消す（編成中に対戦が始まらないように）
-  roomBar();
+  roomBar(); loadGate();
   if(id==='scrBattle'){ fitBoard(); requestAnimationFrame(fitBoard); } }
 
 //====== v2.0 ホーム・ファイター ======
 // お知らせ（アップデート履歴）。新しい版を上に足す
 const NEWS=[
+  {v:'ver 2.2',d:'2026年12月27日',l:['オリジナルのカード6枚を調整しました（複触のタコ船長、十八番屋ミキリ、月給鳥、紙上最強の総大将、うかぶせきぞう、ドリー・ランドリン）','配置のドラッグ中は、説明が出ないようにしました','スキルの発動時に、英語の文字が出る不具合を修正しました','通信が弱いときに、デッキが消えたように見える不具合を修正しました']},
   {v:'ver 2.1',d:'2026年12月27日',l:['プレイヤーネームとアイコンを付けられるようになりました','対戦中の説明はファイターをタップすると出ます。盤面も大きくなりました','デッキコードとQRコードで、デッキを友達に渡せるようになりました']},
   {v:'ver 2.0',d:'2026年12月27日',l:['友達とプレイは、対戦が終わっても部屋に残ります','ファイター一覧を追加しました','詳細画面で、ランダム効果などの中身をすべて見られます','ZKYUN、リスク・デストロイヤー、ウルヴァリン フルプロテクトの効果を修正しました']},
   {v:'ver 1.0',d:'2026年12月27日',l:['デッキ編成でコマを長押しすると詳細が開きます','検索でANDとORを切り替えられます','並び順に昇順と降順を追加しました','ファイトダメージアップが、プロテクターを持つ相手にも効くようになりました']},
@@ -3594,7 +3612,11 @@ const NIC={home:'<path d="M4 11.2 12 4.5l8 6.7M6.2 9.6V19.5h11.6V9.6M10 19.5v-5h
   del:'<path d="M4.8 7h14.4M9.5 7V4.6h5V7M6.8 7l.9 12.4h8.6L17.2 7M10.2 10.6v5.4M13.8 10.6v5.4"/>',
   out:'<path d="M13 4.5H5.5v15H13M10 12h10M16.3 8.3 20 12l-3.7 3.7"/>'};
 const nIc=k=>`<svg viewBox="0 0 24 24">${NIC[k]}</svg>`;
-const coin=(k,w,st)=>`<span class="n-cn" style="width:${w}px;height:${w}px;${st||''}">${(window.IMG||{})[k]?`<img src="${window.IMG[k]}" alt="">`:''}</span>`;
+const ATKPIC={f061:200,f063:200,t049:300,t107:300};      // 画像に描かれている攻撃力（今の値と違うカードだけ）
+const atkFix=k=>{ const d=RO[k], v=ATKPIC[k]; if(!d||!v||v===d.atk) return '';
+  return `<svg class="n-pa" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 64.4H76.5a4 4 0 0 1 4 4V83a4 4 0 0 1-4 4H22z" fill="#121318"/><circle cx="22" cy="75.7" r="11.3" fill="#1b1c22" stroke="#3b3c45"/><path d="M29 68.6l-.9 5.2-6.9 6.8 1.7 1.7-1.5 1.5-2.3-2.3-2.5 2.5-1.9-1.9 2.5-2.5-2.3-2.3 1.5-1.5 1.7 1.7 6.8-6.9z" fill="#fff"/><text x="58.5" y="82.4" text-anchor="middle" textLength="37.5" lengthAdjust="spacingAndGlyphs">${d.atk}</text></svg>`; };
+const coin=(k,w,st)=>{ const im=(window.IMG||{})[k]?`<img src="${window.IMG[k]}" alt="">`:'', fx=im&&atkFix(k);
+  return `<span class="n-cn" style="width:${w}px;height:${w}px;${st||''}">${fx?`<span class="n-in">${im}${fx}</span>`:im}</span>`; };
 const coinBack=(w,st,cl)=>`<span class="n-cn ${cl||''}" style="width:${w}px;height:${w}px;${st||''}">${cardBackSVG()}</span>`;
 const coinCpu=(w,st)=>`<span class="n-cpu" style="width:${w}px;height:${w}px;${st||''}">${nIc('cpu')}</span>`;
 const leadChip=(d,w)=>{ const L=d&&RO[d.leader];
@@ -3806,11 +3828,13 @@ const profRef=u=>db.collection(FLCOL).doc('prof_'+u);
 const profName=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,10);
 const profOK=x=>({name:profName(x.name),icon:/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(x.icon||'')&&x.icon.length<80000?x.icon:''});   // ほかの人の内容なので、決まった形のものだけ使う
 let PROF={name:'',icon:''}, OPROF=null, OPKEY='', PED=null, CRP=null;      // 自分／対戦相手／編集中の内容／切り抜き中の画像 {c,x,y,z}
-async function profLoad(u){ try{ if(!hasStore2||!u) return null; const s=await profRef(u).get(); return s.exists?profOK(s.data()||{}):null; }catch(e){ return null; } }
+async function profLoad(u){ try{ if(!hasStore2||!u) return null; const s=await profRef(u).get(); return s.exists?profOK(s.data()||{}):{name:'',icon:''}; }catch(e){ return null; } }      // 読めなかったときだけ null
+let PROFOK=false;                                  // 自分のプロフィールを読み込めたか
+async function profMe(){ const x=await profLoad(myUid()); if(x&&!PROFOK){ PROF=x; PROFOK=true; plates(); } renderMe(); if(!PROFOK) setTimeout(()=>{ if(!PROFOK) profMe(); },10000); return PROFOK; }
 const ICO_P='<svg viewBox="0 0 40 40"><path fill="#33425C" d="M0 0h40v40H0z"/><circle cx="20" cy="15.5" r="7.2" fill="#A9B8D0"/><path d="M5.5 40c0-10 6.3-15 14.5-15s14.5 5 14.5 15z" fill="#A9B8D0"/></svg>';
 const ICO_C='<svg viewBox="0 0 40 40"><path fill="#1B2A44" d="M0 0h40v40H0z"/><g transform="translate(5 5) scale(1.25)" fill="none" stroke="#DCE8FB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+NIC.cpu+'</g></svg>';
 const profIco=(ic,cpu)=>ic?`<img src="${ic}" alt="">`:cpu?ICO_C:ICO_P;
-function renderMe(){ $('meBtn').innerHTML=`<span class="p-ic">${profIco(PROF.icon)}</span><b>${esc(PROF.name||'プレイヤー')}</b>${nIc('pen')}`; }
+function renderMe(){ $('meBtn').innerHTML=`<span class="p-ic">${profIco(PROF.icon)}</span><b>${PROFOK?esc(PROF.name||'プレイヤー'):'…'}</b>${nIc('pen')}`; }
 // 対戦画面の札。明るさと「◯◯の番」は render() が手番に合わせて切り替える
 function plates(){ const on=isOnlineMode(), o=OPROF||{}; $('plMe').classList.toggle('c',ME==='C'); $('plOp').classList.toggle('c',OPP==='C');
   $('plMeI').innerHTML=profIco(PROF.icon); $('plMeN').textContent=PROF.name||'プレイヤー';
@@ -3823,7 +3847,9 @@ function profOpp(p){ const u=p.kind==='room'?(p.hostId===CID?p.guest:p.host):(ME
   OPKEY=key; plates(); if(u) profLoad(u).then(x=>{ if(OPKEY===key){ OPROF=x; plates(); } }); }
 
 //---- プロフィールの編集（ホームの札から） ----
-function openProf(){ PED={...PROF}; CRP=null; openSheet('prof'); }
+async function openProf(){
+  if(!PROFOK){ note('プロフィールを読み込んでいます…'); if(!await profMe()){ note('プロフィールを読み込めませんでした。通信できる場所でもう一度押してください'); return; } if(!$('scrHome').classList.contains('on')||SH) return; }
+  PED={...PROF}; CRP=null; openSheet('prof'); }
 function profView(){
   if(CRP) return `<canvas id="crC" width="560" height="560"></canvas><input type="range" id="crZ" min="0" max="100" value="0" aria-label="大きさ" oninput="CRP.z=Math.pow(5,this.value/100);cropDraw(1)">`+
     `<div class="row" style="gap:8px"><button class="btn sec" onclick="cropOK()">この範囲にする</button><button class="btn" onclick="CRP=null;renderSheet()">やめる</button></div><div class="n-nt" style="margin-top:9px">指でずらして位置を、2本の指かバーで大きさを合わせます。</div>`;
@@ -4297,13 +4323,13 @@ function artmap(arts,long,color){
   $('infoArt').style.color=color||(long?'var(--gold)':'#DCE6F5');
   $('infoArt').innerHTML='<span class="c"></span>'+(arts||[]).map(a=>`<span class="a ${a}"></span>`).join('');
 }
-// 説明欄：ファイターをタップすると上から重なり、ファイターのいない場所をタップすると引っ込む。ドラッグで出た分は、次の手番になったら自動で引っ込む
-let INFOTAP=false, INFOAT=0;                       // INFOTAP＝タップで出したか、INFOAT＝出した時刻
-function infoShow(drag){ INFOTAP=!drag; INFOAT=Date.now(); $('infoBar').classList.add('on'); }
+// 説明欄：ファイターをタップすると上から重なり、ファイターのいない場所をタップすると引っ込む。配置のドラッグ中は出さない
+let INFOTAP=false, INFOAT=0;                       // INFOTAP＝タップするまで出しておくか（FBを発動したら、次の手番で引っ込める）、INFOAT＝出した時刻
+function infoShow(){ INFOTAP=true; INFOAT=Date.now(); $('infoBar').classList.add('on'); }
 function infoHide(){ INFOTAP=false; $('infoBar').classList.remove('on'); }
 function info(msg){ $('bMsg').textContent=msg||''; if(!INFOTAP) infoHide(); }      // 進行の案内は手札の上の行に出す
 $('scrBattle').addEventListener('click',()=>{ if(Date.now()-INFOAT>400) infoHide(); });      // ファイターをタップしたときは INFOAT が更新された直後なので閉じない
-function infoCard(k0,drag){
+function infoCard(k0){
   const k=(G&&E.cardKey)?E.cardKey(G,ME,k0):k0;
   const d=RO[k], v=G?E.cardView(G,ME,k0):{atk:d.atk,arts:d.a};
   const evolved=k!==k0;
@@ -4313,7 +4339,7 @@ function infoCard(k0,drag){
   $('infoL1').innerHTML=`${esc(d.n)} <span class="tag ${d.r}">${d.r}</span> <span class="mutx">${TYJA(d.t)}／${am} ♥${d.hp}</span>${mod}`+
     (evolved?` <span style="color:#FFD166;font-size:10.5px">（${esc(RO[k0].n)}から${((G&&G.decks[ME].handTf)||{})[k0]?'変身':'進化'}）</span>`:'');
   // 手札のカードはメンバーとして出すのでFBは表示しない（リーダーの表示は infoFighter 側）
-  $('infoL2').innerHTML=(d.sk&&d.sk!=='なし'?esc(d.sk):'スキルなし'); infoShow(drag);
+  $('infoL2').innerHTML=(d.sk&&d.sk!=='なし'?esc(d.sk):'スキルなし'); infoShow();
 }
 function infoFighter(f){
   const d=RO[f.key], a=E.eff(G,f), b=f.base;
@@ -4566,7 +4592,7 @@ function dragMove(e){
   const d=DRG; if(!d||e.pointerId!==d.pid) return;
   if(!d.moved){ const dx=e.clientX-d.x0, dy=e.clientY-d.y0; if(dx*dx+dy*dy<64) return;
     if(BUSY||!G||G.win||G.act!==ME||PEND){ dragCancel(); return; }
-    d.moved=true; infoCard(d.k,1);
+    d.moved=true; infoHide();              // 配置のドラッグ中は説明を出さない
     const gh=d.el.cloneNode(true); gh.classList.add('hghost'); gh.classList.remove('on'); gh.style.width=d.el.offsetWidth+'px';
     document.body.appendChild(gh); d.gh=gh; d.el.classList.add('dragging'); }
   d.gh.style.left=e.clientX+'px'; d.gh.style.top=e.clientY+'px';
@@ -4679,10 +4705,10 @@ function dragCleanup(){ const d=DRG; DRG=null;
   document.querySelectorAll('.cell.drop').forEach(c=>c.classList.remove('drop'));
   document.querySelectorAll('.hploss').forEach(e=>e.remove());
   return d; }
-function dragCancel(){ const d=dragCleanup(); if(d&&d.moved) infoHide(); }
+function dragCancel(){ dragCleanup(); }
 function dragEnd(e){ const d=DRG; if(!d||(e&&e.pointerId!==d.pid)) return; dragCleanup();
   if(!d.moved){ infoCard(d.k); return; }   // 動かさずに離した＝タップ：情報表示だけ
-  if(d.cell<0){ infoHide(); return; }       // 盤面の外・埋まっているマスで離したら取り消し
+  if(d.cell<0) return;                      // 盤面の外・埋まっているマスで離したら取り消し
   SC=d.k; onCell(d.cell); if(PEND) SC=null;  // ここから先はこれまでのタップ配置と同じ（選択スキルもそのまま）
 }
 async function onCell(i){
@@ -6051,7 +6077,7 @@ function showCardDetail(k){
   const d=RO[k], c=$('cdCard'); if(!d||!c) return;
   const b=d.b||'ggg', col=BRC[b]||'#5a6884', long=d.t==='l', W=176;
   const arrs=(d.a||[]).map(a=>`<i class="cArr ${a}${long?' long':''}"></i>`).join('');
-  const art=(window.IMG||{})[k]?`<img class="cimg" src="${window.IMG[k]}" alt="">`
+  const art=(window.IMG||{})[k]?`<img class="cimg" src="${window.IMG[k]}" alt="">${atkFix(k)}`
     :`<span class="art">${esc(shortName(d.n,k))}</span>`;
   const fxE=fxHtml(d,'e'), fxF=fxHtml(d,'f');   // スキルとFBで同じ内訳になるときは、スキル側に1回だけ出す
   const fb=d.fbn
@@ -6080,7 +6106,9 @@ function showCardDetail(k){
 function hideCardDetail(){ const o=$('cdOv'); if(o) o.classList.remove('on'); }
 
 //====== boot ======
-async function bootGame(){ renderStatic(); const pf=profLoad(myUid()); await load(); PROF=(await pf)||PROF; renderMe();
+async function bootGame(){ renderStatic(); renderMe(); profMe();
+  while(!LOADED){ await load(); if(LOADED) break;                  // 失敗したら、8秒ごとか、ボタンを押したときに読み直す
+    LDFAIL=true; loadGate(); await new Promise(r=>{ LDGO=r; setTimeout(r,8000); }); LDGO=null; LDFAIL=false; loadGate(); }
   BOOTED=1;
   DECKS=(Array.isArray(DECKS)?DECKS:[]).filter(d=>d&&d.id&&Array.isArray(d.members));
   // 保存済みデッキの整合性チェック（不正なら印を付ける）
@@ -6105,8 +6133,7 @@ async function bootGame(){ renderStatic(); const pf=profLoad(myUid()); await loa
       {id:'t10',name:'回復デッキ',brand:'j18',leader:'h093',members:['h035','h056','h067','h073','h076','h078','h080','h081','f009']}];
     SEL='t1'; save();
   }
-  renderBrandGrid(); renderHome(); SAVED=JSON.stringify(packDecks());
-  if(!LOADED) note('デッキを読み込めませんでした。通信できる場所で開き直してください');
+  renderBrandGrid(); renderHome(); SAVED=JSON.stringify(packDecks()); loadGate();
   if(DCQ) dcOpenQR(); else await roomResume();   // QRコードで開いた画面は部屋に戻さない（元のタブが部屋にいることがあるため）
 }
 </script>
