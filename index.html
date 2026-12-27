@@ -116,11 +116,12 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 .lname{font-size:11px;font-weight:800;width:52px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .turnpill{font-size:9.5px;font-weight:900;padding:1px 6px;border-radius:8px;border:1px solid var(--line);color:var(--mut);flex:none}
 .turnpill.act{border-color:var(--gold);color:var(--gold);background:rgba(255,200,87,.1)}
-#infoBar{padding:5px 8px;height:64px;margin:2px 0 1px;border-radius:10px}   /* 高さ固定：伸び縮みすると盤面の大きさが変わってしまう */
+#infoBar{position:absolute;left:0;right:0;top:0;z-index:47;min-height:77px;margin:0;padding:7px 12px 8px;border-width:0 0 1.5px;border-radius:0 0 12px 12px;background:#151D2B;box-shadow:0 8px 18px rgba(0,0,0,.55);transform:translateY(-115%);visibility:hidden;transition:transform .18s ease-in,visibility 0s .18s}   /* 上に重ねる：ターンと相手の札を隠す高さ。出し入れしても盤面の大きさは変わらない */
+#infoBar.on{transform:none;visibility:visible;transition:transform .18s ease-out}
 #infoBar{display:flex;gap:9px;align-items:center;border-color:#3A4860}
-#infoBar .txt{flex:1;min-width:0;max-height:100%;overflow-y:auto}
+#infoBar .txt{flex:1;min-width:0;max-height:34vh;overflow-y:auto}
 #infoBar .l1{font-size:11.5px;font-weight:800;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
-#infoBar .l2{font-size:9.5px;color:var(--mut);line-height:1.3;margin-top:1px}
+#infoBar .l2{font-size:10.5px;color:#C3CCDB;line-height:1.34;margin-top:2px}
 .artmap{width:40px;height:40px;flex:none;position:relative;border-radius:8px;background:#0A0F18;border:1px solid var(--line)}
 .artmap .c{position:absolute;top:50%;left:50%;width:11px;height:11px;margin:-5.5px;border-radius:3px;background:#3B4A63}
 .artmap .a{position:absolute;width:0;height:0}
@@ -185,7 +186,7 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 .hcard .chip{width:56px;margin:0 auto;--gsz:15px;--asz:10px;transition:transform .15s,box-shadow .15s}
 .hcard.on{transform:translateY(-5px)}
 .hcard.on .chip{box-shadow:0 0 0 2.5px #fff,0 0 16px rgba(255,255,255,.55)}
-.hcard.dis{opacity:.3;pointer-events:none;filter:grayscale(.65)}
+.hcard.dis{opacity:.3;filter:grayscale(.65)}
 .hcard .n{font-size:8px;color:var(--mut);line-height:1.15;margin-top:2px;min-height:19px;
   word-break:break-word;overflow-wrap:anywhere}
 .hcard .rtag{position:absolute;top:-5px;left:0;z-index:2}
@@ -746,7 +747,7 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 .n-cdin{position:relative;display:flex;gap:7px;align-items:center}
 .n-cdin i{font-style:normal;width:46px;height:50px;border:1.5px solid #4A5A75;border-radius:9px;background:#080C13;display:flex;align-items:center;justify-content:center;font-size:25px;color:var(--gold)}
 .n-cdin:focus-within i.cur{border-color:var(--gold)}
-.n-cdin input[type=text]{position:absolute;left:0;top:0;width:205px;height:50px;opacity:.01;font-size:20px;padding:0;border:0}
+.n-cdin input[type=text]{position:absolute;left:0;top:0;width:205px;height:50px;opacity:.01;color:transparent;caret-color:transparent;font-size:20px;padding:0;border:0}
 .n-cdin button{flex:1}
 .n-srch{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 0 14px}
 .n-srch .spin{animation:coinSp 1.5s linear infinite}
@@ -755,11 +756,12 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 #mBand{position:fixed;left:0;right:0;top:36%;height:150px;z-index:95;display:none;align-items:center;justify-content:center;pointer-events:none}
 #mBand.on{display:flex;animation:mbOp 2.1s ease-out both}
 #mBand::before{content:'';position:absolute;inset:0;background:linear-gradient(101deg,#123A97,#2E6CF0 49.4%,#fff 49.6%,#fff 50.4%,#E0414A 50.6%,#7F1820);border-top:2px solid #fff;border-bottom:2px solid #fff;transform:skewY(-4deg);animation:mbBg .22s ease-out}
-#mBand>*{position:relative}#mBand b{font-size:26px;margin:0 12px;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 12px rgba(0,0,0,.7);transform:skewX(-7deg)}
+#mBand>*{position:relative}#mBand b{font-size:min(26px,6.4vw);white-space:nowrap;margin:0 min(12px,2.4vw);text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 12px rgba(0,0,0,.7);transform:skewX(-7deg)}
 #mBand .a{animation:mbL .34s .08s cubic-bezier(.2,1.2,.4,1) both}#mBand .z{animation:mbR .34s .08s cubic-bezier(.2,1.2,.4,1) both}
 @keyframes mbOp{0%,82%{opacity:1}100%{opacity:0}}@keyframes mbBg{from{transform:skewY(-4deg) scaleY(0)}}
 @keyframes mbL{from{transform:translateX(-120px);opacity:0}}@keyframes mbR{from{transform:translateX(120px);opacity:0}}
 #nTst{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:96;display:none;width:max-content;max-width:min(88vw,400px);background:#E4E9F1;color:#121926;font-size:13px;font-weight:700;line-height:1.5;padding:9px 15px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.6);pointer-events:none}#nTst.on{display:block}
+#nTst.top{top:46px;bottom:auto}      /* デッキを追加したとき：下に出る新しい行を隠さない */
 #nTst.room{left:auto;right:calc(50vw - min(50vw,220px) + 10px);bottom:64px;transform:none;max-width:calc(min(100vw,440px) - 150px)}   /* 「部屋を出る」に重ねない */
 /* ファイター・一覧・デッキ選択 */
 #scrFig{padding-bottom:0}
@@ -772,6 +774,21 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 .n-sg button{appearance:none;font:inherit;border:0;cursor:pointer;padding:9px 0;text-align:center;font-size:12.5px;font-weight:700;color:#93A1B7;background:#101623}.n-sg .on{background:#2A3650;color:#fff}
 .n-mk{flex:none;margin-bottom:9px}
 #scrDecks,#scrTag,#scrFList{padding-bottom:0}#deckList,#tagList{padding-bottom:10px}
+.n-mk3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;flex:none;margin-bottom:9px}
+.n-mk3 .btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 2px 8px;font-size:min(12.5px,3.2vw);line-height:1.2;white-space:nowrap}
+.n-mk3 svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.n-dls{display:flex;flex-direction:column;gap:7px;max-height:56vh;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:10px}
+.n-dls .deckrow{appearance:none;font:inherit;color:inherit;text-align:left;width:100%;flex:none}.n-dls .deckrow:disabled{opacity:.45;cursor:default}
+.n-dc{background:#0B111B;border:1px solid #27313F;border-radius:10px;padding:12px 11px 11px;margin-bottom:11px}
+.n-dc .h{display:flex;align-items:center;gap:11px}.n-dc .dn{flex:1;min-width:0}.n-dc .t{font-size:15px;font-weight:800;margin-bottom:3px}.n-dc .s{font-size:11px;color:var(--mut)}
+.n-dc .m{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin-top:10px}.n-dc .m .n-cn{width:100%!important;height:auto!important;aspect-ratio:1}
+.n-code.dk{display:flex;align-items:center;gap:14px;min-height:174px;padding:12px 14px;margin-bottom:11px;text-align:left}
+.n-code.dk .qr{flex:none;display:block;width:min(150px,38vw);aspect-ratio:1;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default}
+.n-code.dk .cc{flex:1;min-width:0;text-align:center}.n-code.dk b{letter-spacing:.1em;margin:1px -.1em 6px 0;line-height:1.25;user-select:text;-webkit-user-select:text}
+.n-code.dk.w{justify-content:center;font-size:15px;font-weight:700;color:var(--mut)}
+.n-cdin.six{margin:2px 0 11px}.n-cdin.six i{flex:1 1 0;width:auto;min-width:0;height:52px}.n-cdin.six input[type=text]{width:100%;height:52px}
+.n-file{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;position:relative;overflow:hidden}.n-file svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.n-file input{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .n-ib{appearance:none;cursor:pointer;width:38px;height:38px;flex:none;border-radius:9px;border:1px solid #3A465B;background:#141C29;display:flex;align-items:center;justify-content:center;padding:0}
 .n-ib svg{width:18px;height:18px;stroke:#C9D5E7;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.n-ib.del svg{stroke:#EF9A95}
 #flist{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:12px}
@@ -788,6 +805,33 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 @media (max-width:349px){.n-pl>*,.n-op .cs{zoom:.78}}
 @media (max-height:600px){#rmBar,#rmBar.s{height:24px;font-size:11px}#rmCode{font-size:15px}#rmSt{font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){#shBox,#mBand::before,#mBand .a,#mBand .z,.n-srch .spin{animation:none}}
+/* ===== プレイヤーネームとアイコン ===== */
+.p-ic{display:block;flex:none;overflow:hidden;width:34px;height:34px;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px))}
+.p-ic img,.p-ic svg,.b-pl .ic img,.b-pl .ic svg{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#meBtn{appearance:none;font:inherit;color:inherit;cursor:pointer;display:flex;align-items:center;gap:8px;min-width:0;height:36px;margin-right:10px;padding:0 10px 0 0;border:1px solid #3A465B;background:#121926;border-radius:8px;text-align:left}
+#meBtn b{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#meBtn>svg{flex:none;width:14px;height:14px;stroke:#9FB0C8;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#ruleSw{flex:none}
+.p-ed{display:flex;align-items:center;gap:13px;margin-bottom:14px}.p-ed .p-ic{width:88px;height:88px;clip-path:var(--cut)}
+.p-bt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.p-bt .n-file{margin-top:0}
+.p-lb{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px}#pfN{width:100%;font-size:16px}
+#crC{display:block;width:min(280px,72vw);height:auto;aspect-ratio:1;margin:0 auto;background:#fff;touch-action:none;cursor:grab;clip-path:var(--cut)}
+#crZ{display:block;width:min(280px,72vw);margin:10px auto 12px;accent-color:var(--gold)}
+/* 対戦画面の札：自分は左下、相手は右上。色はコマの枠と同じ（P側＝赤、C側＝青）で、手番の側だけ明るくする */
+.b-top{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:6px;height:40px;margin-bottom:5px}      /* 左＝降参（項目が増えたら設定ボタンにまとめる）、中央＝ターン、右＝相手の札 */
+.b-l{display:flex;align-items:center;justify-content:space-between;min-width:0}#btnQuit{flex:none}
+.b-turn{line-height:1.2;white-space:nowrap;text-align:center}#tebanI:empty{display:none}.b-ob{font-size:min(11px,2.9vw);white-space:nowrap;font-weight:900;color:var(--danger)}.b-sub{display:flex;justify-content:center;gap:8px;font-size:11px;color:var(--mut);min-height:14px}
+.b-bot{flex:none;display:flex;align-items:center;height:40px;margin-top:5px}
+#scrBattle:has(#handBox[style*="none"]) #btnQuit{visibility:hidden}      /* 初期手札を選んでいる間は、これまでどおり退出を出さない */
+.b-pl{--b1:#7F2326;--b2:#CF433C;flex:none;display:flex;align-items:center;gap:9px;height:40px;min-width:138px;max-width:calc(50% + 10px);color:#fff;filter:saturate(.6) brightness(.6);transition:filter .25s}
+.b-pl.c{--b1:#173F92;--b2:#3478E0}.b-pl.act{filter:none}
+.b-pl.me{margin-left:-10px;padding-right:25px;background:linear-gradient(100deg,var(--b1),var(--b2) 62%,var(--b1));clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.b-pl.op{justify-self:end;min-width:112px;max-width:calc(100% + 10px);gap:7px;margin-right:-10px;padding-left:19px;flex-direction:row-reverse;text-align:right;background:linear-gradient(260deg,var(--b1),var(--b2) 62%,var(--b1));clip-path:polygon(14px 0,100% 0,100% 100%,0 100%)}
+.b-pl .ic{flex:none;width:40px;height:40px}.b-pl .tx{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:1px}.b-pl.op .tx{align-items:flex-end}
+.b-pl .tg{display:none;font-size:9.5px;font-weight:800;line-height:14px;padding:0 7px;color:#1A2233;background:#fff;white-space:nowrap;transform:skewX(-14deg)}.b-pl.act .tg{display:block}
+.b-pl b{display:block;max-width:100%;font-size:clamp(9.5px,calc((min(50vw,220px) - 76px)/var(--n,8)),13.5px);line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.b-pl.op b{font-size:13.5px}.b-pl.op b.long{font-size:min(10.5px,2.9vw);line-height:12.5px;white-space:normal;word-break:break-all;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.b-pl.op .tg:has(+.long){line-height:11.5px;font-size:9px}      /* 相手の名前が長いときは2行 */
+#infoBar.on~.bwrap .selprompt{top:26px}      /* 長い説明が出ているときに、対象選びの案内と重ならないように */
+@media (prefers-reduced-motion:reduce){#infoBar{transition:none!important}}
 </style>
 </head>
 <body>
@@ -867,7 +911,7 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 
 
 <section id="scrHome" class="screen">
-  <div class="n-top"><b class="hv">ファイトリーグ</b><button id="ruleSw" onclick="show('scrRule')"><span id="ruleNm"></span><svg viewBox="0 0 24 24"><path d="M4 8.5h14.5M14.8 4.8l3.7 3.7-3.7 3.7M20 15.5H5.5M9.2 11.8l-3.7 3.7 3.7 3.7"/></svg></button></div>
+  <div class="n-top"><button id="meBtn" aria-label="プロフィールを変える" onclick="openProf()"></button><button id="ruleSw" onclick="show('scrRule')"><span id="ruleNm"></span><svg viewBox="0 0 24 24"><path d="M4 8.5h14.5M14.8 4.8l3.7 3.7-3.7 3.7M20 15.5H5.5M9.2 11.8l-3.7 3.7 3.7 3.7"/></svg></button></div>
   <div id="feed"><div id="feedTop"></div><div id="feedNews" style="display:contents"></div></div>
   <div id="hmAct"></div>
 </section>
@@ -909,7 +953,7 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
   <div class="n-hd"><button class="btn sm" id="dkBack" onclick="deckBack()">← 戻る</button><h1 class="hv" id="deckTitle">デッキ選択</h1></div>
   <div class="n-sg" id="dkSeg"><button class="on">デッキ</button><button onclick="openTagList()">2on2の組み合わせ</button></div>
   <div class="mutx" id="deckHint" style="margin:3px 0 8px;flex:none"></div>
-  <button class="btn sec n-mk" onclick="openEditor(null)">＋ デッキ作成</button>
+  <div class="n-mk3"><button class="btn sec" onclick="openEditor(null)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>デッキ作成</button><button class="btn" onclick="openSheet('dcode')"><svg viewBox="0 0 24 24"><path d="M8 5H4.5v14H8M16 5h3.5v14H16M12 8.5v7"/></svg>デッキコード入力</button><button class="btn" onclick="openSheet('dcopy')"><svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>デッキコピー</button></div>
   <div id="deckList" class="stack scroll" style="flex:1"></div>
 </section>
 
@@ -948,13 +992,11 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 </section>
 
 <section id="scrBattle" class="screen" style="position:relative">
-  <div class="row lrow"><span class="lname" id="cpuName" style="color:var(--c)">CPU</span>
-    <span class="turnpill" id="cPill">後攻</span>
+  <div class="b-top"><div class="b-l"><button class="btn sm" id="btnQuit" onclick="pQuit()">退出</button><span class="b-ob" id="obI"></span></div><div class="b-turn"><span id="turnInfo"></span><div class="b-sub"><span id="tebanI"></span><span class="timer" id="timer"></span></div></div>
+    <div class="b-pl op" id="plOp"><span class="ic" id="plOpI"></span><div class="tx"><span class="tg" id="plOpT"></span><b id="cpuName">CPU</b></div></div></div>
+  <div class="row lrow"><span class="turnpill" id="cPill">後攻</span>
     <div class="hpbar" id="cBar"><div class="hpfill" id="cHp" style="background:#9DDB2E"></div></div>
     <b id="cHpN" style="font-size:13px;min-width:36px;text-align:right"></b><span class="cube" id="cCube"></span></div>
-  <div class="row" style="justify-content:space-between;margin:2px 0 0">
-    <span id="turnInfo"></span>
-    <span class="row" style="gap:6px"><span class="timer" id="timer"></span></span></div>
   <div class="panel" id="infoBar"><div class="artmap" id="infoArt"></div>
     <div class="txt"><div class="l1" id="infoL1"></div><div class="l2" id="infoL2"></div></div></div>
   <div class="bwrap" id="bwrap"><div class="board" id="board"></div>
@@ -967,15 +1009,13 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
   <div id="yourTeam"><div class="yt">Your Team</div></div>
   <div id="obCount"><div class="obch l"></div><div class="obt"></div><div class="obch r"></div></div>
   <div id="cMsg"></div>
-  <div class="row lrow"><span class="lname" style="color:var(--p)">あなた</span>
-    <span class="turnpill" id="pPill">先攻</span>
+  <div class="row lrow"><span class="turnpill" id="pPill">先攻</span>
     <div class="hpbar" id="pBar"><div class="hpfill" id="pHp" style="background:#9DDB2E"></div></div>
     <b id="pHpN" style="font-size:13px;min-width:36px;text-align:right"></b><span class="cube" id="pCube"></span></div>
   <div class="msg" id="bMsg" style="height:14px;overflow:hidden"></div>
   <div id="handBox">
-    <div class="hand" id="hand"></div>
-    <div class="row" style="margin-top:6px;justify-content:center">
-      <button class="btn sm" id="btnQuit" onclick="pQuit()">退出</button></div></div>
+    <div class="hand" id="hand"></div></div>
+  <div class="b-bot"><div class="b-pl me" id="plMe"><span class="ic" id="plMeI"></span><div class="tx"><span class="tg">あなたの番</span><b id="plMeN"></b></div></div></div>
   <div class="overlay" id="resOv"><div class="res">
     <div class="big" id="resBig"></div><div class="mutx" id="resSub" style="margin:6px 0 10px"></div>
     <div id="rematchBox" style="display:none;margin-bottom:10px">
@@ -3486,29 +3526,40 @@ function shortName(n,key){
 //====== storage ======
 let DECKS=[], SEL=null, CDECKS=[], CSEL=null, LISTM='my';   // CDECKS/CSEL＝CPUデッキ、LISTM＝一覧と編集の対象
 let TAGM=false, TPAIRS=[], TSEL=null, TED=null;   // TAGM＝タッグを選んだか（起動のたびに選ぶので保存しない）、TPAIRS＝組み合わせ{id,s:先手用デッキID,g:後手用デッキID}、TED＝作成中
+let LOADED=false, SAVED='', SYNC=null;            // LOADED＝読み込めたか、SAVED＝サーバーにあるはずの内容、SYNC＝取り込みの途中
+function takeDecks(d){
+  if(d.decks)DECKS=JSON.parse(d.decks);
+  if(d.sel)SEL=JSON.parse(d.sel);
+  if(d.cdecks)CDECKS=JSON.parse(d.cdecks);
+  if(d.csel)CSEL=JSON.parse(d.csel);
+  if(d.tpairs)TPAIRS=JSON.parse(d.tpairs);
+  if(d.tsel)TSEL=JSON.parse(d.tsel);
+}
+function packDecks(){ const j=a=>JSON.stringify(a,(k,v)=>k==='_err'?undefined:v);
+  return {decks:j(DECKS), sel:j(SEL), cdecks:j(CDECKS), csel:j(CSEL), tpairs:j(TPAIRS), tsel:j(TSEL)}; }
 async function load(){ if(!currentUser)return;
   try{
     const snap=await db.collection('users').doc(currentUser.uid).get();
-    if(snap.exists){
-      const d=snap.data();
-      if(d.decks)DECKS=JSON.parse(d.decks);
-      if(d.sel)SEL=JSON.parse(d.sel);
-      if(d.cdecks)CDECKS=JSON.parse(d.cdecks);
-      if(d.csel)CSEL=JSON.parse(d.csel);
-      if(d.tpairs)TPAIRS=JSON.parse(d.tpairs);
-      if(d.tsel)TSEL=JSON.parse(d.tsel);
-    }
+    if(snap.exists) takeDecks(snap.data());
+    LOADED=true;
   }catch(e){}
 }
 async function save(){ if(!currentUser)return;
-  try{
-    await db.collection('users').doc(currentUser.uid).set({
-      decks:JSON.stringify(DECKS), sel:JSON.stringify(SEL),
-      cdecks:JSON.stringify(CDECKS), csel:JSON.stringify(CSEL),
-      tpairs:JSON.stringify(TPAIRS), tsel:JSON.stringify(TSEL)
-    },{merge:true});
-  }catch(e){}
+  if(SYNC) await SYNC;
+  if(!LOADED){ note('保存できません。通信できる場所で開き直してください'); return; }      // 読み込めていないのに保存すると、サーバーのデッキを消してしまう
+  try{ const o=packDecks(); await db.collection('users').doc(currentUser.uid).set(o,{merge:true}); SAVED=JSON.stringify(o); }catch(e){}
 }
+// ほかのタブ（QRコードで開いた画面など）で変えたデッキを、画面に戻ってきたときに取り込む。
+// 古い一覧で上書きしてデッキが消えないように、保存はこの取り込みを待ってから行う
+function syncDecks(){
+  if(SYNC||!BOOTED||!currentUser) return;
+  SYNC=db.collection('users').doc(currentUser.uid).get().then(s=>{ const d=s.exists?s.data():null; LOADED=true; if(!d||!d.decks) return;
+    const same=JSON.stringify(packDecks())===SAVED; if(same){ takeDecks(d); const ok=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.id&&Array.isArray(x.members)); DECKS=ok(DECKS); CDECKS=ok(CDECKS); }
+    else JSON.parse(d.decks).forEach(x=>{ if(x&&x.id&&!DECKS.some(y=>y.id===x.id)) DECKS.push(x); });      // こちらにも保存前の変更があるときは、足りないデッキだけ足す
+    fixSel(); renderHome(); if(same) SAVED=JSON.stringify(packDecks());
+    const on=i=>$(i).classList.contains('on'); if(on('scrDecks')) renderDeckList(); if(on('scrTag')) renderTagList(); if(on('scrFig')) renderFig();
+  }).catch(()=>{}).then(()=>{ SYNC=null; }); }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) syncDecks(); });
 // 独自調整版だけのカードを含むデッキは、原作準拠版では使わない（一覧にも出さない）
 const ruleOK=d=>!d||RULE==='re'||![d.leader,...(d.members||[])].some(k=>E.reOnly(k));
 const selDeck=()=>{ const d=DECKS.find(d=>d.id===SEL)||null; return ruleOK(d)?d:null; };
@@ -3531,6 +3582,7 @@ function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.r
 //====== v2.0 ホーム・ファイター ======
 // お知らせ（アップデート履歴）。新しい版を上に足す
 const NEWS=[
+  {v:'ver 2.1',d:'2026年12月27日',l:['プレイヤーネームとアイコンを付けられるようになりました','対戦中の説明はファイターをタップすると出ます。盤面も大きくなりました','デッキコードとQRコードで、デッキを友達に渡せるようになりました']},
   {v:'ver 2.0',d:'2026年12月27日',l:['友達とプレイは、対戦が終わっても部屋に残ります','ファイター一覧を追加しました','詳細画面で、ランダム効果などの中身をすべて見られます','ZKYUN、リスク・デストロイヤー、ウルヴァリン フルプロテクトの効果を修正しました']},
   {v:'ver 1.0',d:'2026年12月27日',l:['デッキ編成でコマを長押しすると詳細が開きます','検索でANDとORを切り替えられます','並び順に昇順と降順を追加しました','ファイトダメージアップが、プロテクターを持つ相手にも効くようになりました']},
   {v:'それまでの更新',d:'',l:['オリジナルルールを追加しました','ネット対戦を追加しました']}];
@@ -3550,7 +3602,7 @@ const leadChip=(d,w)=>{ const L=d&&RO[d.leader];
 const nowPair=()=>pairDecks(selPair());
 const soloOK=()=>{ const d=selDeck(); return d&&!deckBad(d)?d:null; };
 let NTT=null;
-function note(t){ const e=$('nTst'); e.textContent=t; e.classList.add('on'); e.classList.toggle('room',!!RS&&$('scrHome').classList.contains('on')); clearTimeout(NTT); NTT=setTimeout(()=>e.classList.remove('on'),2600); }
+function note(t){ const e=$('nTst'); e.textContent=t; e.classList.add('on'); e.classList.toggle('room',!!RS&&$('scrHome').classList.contains('on')); e.classList.remove('top'); clearTimeout(NTT); NTT=setTimeout(()=>e.classList.remove('on'),2600); }
 
 // 起動時に1回だけ組み立てるもの
 function renderStatic(){
@@ -3598,7 +3650,7 @@ function renderFig(){
 
 //---- 下から出る選択画面（対人戦・CPU戦・友達とプレイ・相手探し） ----
 let SH=null, BACKSH=null, SMATCH='solo';      // BACKSH＝デッキを変えたら戻ってくる選択画面、SMATCH＝探している形式
-function openSheet(k){ SH=k; renderSheet(); $('shOv').style.bottom=''; $('nTst').classList.remove('on'); $('shOv').classList.add('on'); }
+function openSheet(k){ SH=k; DCS=DCL=null; renderSheet(); $('shOv').style.bottom=''; $('nTst').classList.remove('on'); $('shOv').classList.add('on'); }
 function closeSheet(){ SH=null; $('shOv').classList.remove('on'); }
 function shMsg(t,bad){ const e=$('shMsg'); if(e){ e.textContent=t; e.className='n-nt'+(bad?' bad':''); } else if(bad) note(t); }
 function modeOpt(k,m){
@@ -3624,17 +3676,182 @@ function renderSheet(){
     '<div class="n-nt" id="shMsg" style="margin-top:9px">友達から聞いた4文字のコードを入れてください。</div>';
   else if(SH==='search') h=hd(SMATCH==='tag'?'2on2マッチ':'ソロマッチ',0)+`<div class="n-srch">${leadChip(SMATCH==='tag'?(nowPair()||[])[0]:soloOK(),64)}<b class="n-vs hv">VS</b>${coinBack(64,'','spin')}</div>`+
     '<div class="n-nt" id="shMsg" style="text-align:center;margin-bottom:12px"></div><button class="btn" onclick="cancelRandom()">やめる</button>';
-  $('shBox').innerHTML=h; if(SH==='friend') codeDraw();
+  else if(SH==='prof') h=hd(CRP?'アイコンの範囲':'プロフィール')+profView();
+  else if(SH==='dcopy') h=hd('デッキコピー')+dcCopyView();
+  else if(SH==='dcode') h=hd('デッキコード入力')+`<div class="n-cdin six hv">${'<i></i>'.repeat(6)}<input type="text" id="rmIn" inputmode="text" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="デッキコード" oninput="codeDraw();if(DCL){DCL=null;dcDraw()}"></div><div id="dcRes"></div>`;
+  $('shBox').innerHTML=h; if(SH==='friend'||SH==='dcode') codeDraw(); if(SH==='dcode') dcDraw();
 }
 function startMode(k,m){ TAGM=(m==='tag'); if(k==='cpu'){ closeSheet(); startBattle(); } else randomMatch(m); }
 function changeDeck(m){ BACKSH=SH; if(m==='tag') openTagList(); else openDeckList('my'); }
 function deckBack(){ if(BACKSH){ const k=BACKSH; goTab(0); openSheet(k); } else goTab(1); }
-const codeVal=()=>String(($('rmIn')||{}).value||'').normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);
-function codeDraw(){ const v=codeVal(); document.querySelectorAll('#shBox .n-cdin i').forEach((e,i)=>{ e.textContent=v[i]||''; e.classList.toggle('cur',i===Math.min(v.length,3)); }); }
+// 部屋は大文字4文字、デッキは小文字6文字。前後に文章が付いたまま貼り付けられても、6文字のコードだけを拾う
+const codeVal=()=>{ const v=String(($('rmIn')||{}).value||'').normalize('NFKC');
+  if(SH==='dcode'){ const w=v.toLowerCase(); return w.split(/[^a-z0-9]+/).find(x=>x.length===6)||w.replace(/[^a-z0-9]/g,'').slice(0,6); }
+  return v.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4); };
+function codeDraw(){ const v=codeVal(); document.querySelectorAll('#shBox .n-cdin i').forEach((e,i,a)=>{ e.textContent=v[i]||''; e.classList.toggle('cur',i===Math.min(v.length,a.length-1)); }); }
 
 // コードの入力中は、キーボードのすぐ上に出す
 if(window.visualViewport) ['resize','scroll'].forEach(t=>visualViewport.addEventListener(t,()=>{ const v=visualViewport, k=$('app').clientHeight-v.height;
-  $('shOv').style.bottom=(SH==='friend'&&v.scale<1.05&&k>120)?Math.max(0,k-v.offsetTop)+'px':''; }));
+  $('shOv').style.bottom=((SH==='friend'||SH==='dcode'||SH==='prof')&&v.scale<1.05&&k>120)?Math.max(0,k-v.offsetTop)+'px':''; }));
+
+//---- デッキコード ----
+// 作れるデッキは約8京通りあり、中身を文字にすると11桁以上になる。そこでデッキをサーバーに預け、6文字の番号で呼び出す。
+// 置き場所は部屋と同じコレクション（名前の頭で区別）。ts を持たせないので、古い部屋の片付けでは消えない
+const DCA='23456789abcdefghjkmnpqrstuvwxyz';          // 見間違えやすい 0 1 i l o は発行しない
+const dcRef=c=>db.collection(FLCOL).doc('deck_'+c), dcKey=x=>JSON.stringify([x.leader,x.members,x.name]);
+let DCS=null, DCL=null, DCB=false;                    // DCS＝コピーするデッキ {d,code,err}、DCL＝コードで読み込んだデッキ、DCB＝読み込み中
+function dcHash(t){ let a=0xdeadbeef, b=0x41c6ce57;    // 同じデッキ（中身と名前）なら、何度発行しても同じコードになる
+  for(let i=0;i<t.length;i++){ const c=t.charCodeAt(i); a=Math.imul(a^c,2654435761); b=Math.imul(b^c,1597334677); }
+  a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909); b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);
+  let n=4294967296*(2097151&b)+(a>>>0), s=''; for(let i=0;i<6;i++){ s+=DCA[n%31]; n=Math.floor(n/31); } return s; }
+async function dcIssue(d){
+  const v={kind:'deck',name:d.name,brand:d.brand||E.brandOf(d.leader),leader:d.leader,members:d.members,at:Date.now()};
+  for(let i=0;i<4;i++){ const c=dcHash(dcKey(d)+i);    // 別のデッキと番号が重なったら、次の番号にする
+    const r=await db.runTransaction(async tx=>{ const s=await tx.get(dcRef(c)); if(s.exists) return dcKey(s.data()||{})===dcKey(d); tx.set(dcRef(c),v); return true; });
+    if(r) return c; }
+  return ''; }
+const dcCard=d=>`<div class="n-dc"><div class="h"><div style="flex:none">${leadChip(d,52)}</div><div class="dn"><div class="t">${esc(d.name)}</div><div class="s"><span class="bbadge ${d.brand}">${esc(E.BRANDS[d.brand]||'')}</span> ${esc(RO[d.leader].n)}</div></div></div><div class="m">${d.members.map(k=>coin(k,36)).join('')}</div></div>`;
+function dcBox(o){ if(!o.code) return `<div class="n-code dk w">${o.err?'発行できませんでした':'発行しています…'}</div>`;
+  const q=qrImg(dcUrl(o.code,o.d)), f=36-2*(o.code.match(/[mw]/g)||[]).length;      // 幅の広い m と w が多いコードは、少し小さくして枠に収める
+  return `<div class="n-code dk">${q?`<img class="qr" src="${q}" alt="デッキのQRコード">`:''}<div class="cc"><div class="a">デッキコード</div><b class="hv" style="font-size:min(${f}px,${(f/4.02).toFixed(1)}vw)">${o.code}</b><div class="n-nt">スマホのカメラで読むと<br>このデッキが開きます</div></div></div>`; }
+function dcCopyView(){
+  if(!DCS){ const A=listArr().filter(ruleOK); return A.length?`<div class="n-nt">コードを発行するデッキを選んでください。</div><div class="n-dls">${A.map(d=>{ const ng=deckBad(d);
+      return `<button class="deckrow"${ng?' disabled':''} onclick="dcPick('${d.id}')">${leadChip(d,40)}<div class="dn"><div class="t">${esc(d.name)}</div><div class="s">${ng?'条件を満たしていないので発行できません':esc((E.BRANDS[d.brand]||'')+' '+RO[d.leader].n)}</div></div></button>`; }).join('')}</div>`
+    :'<div class="n-nt">デッキがまだありません。先に「デッキ作成」で作ってください。</div>'; }
+  const o=DCS; return dcCard({...o.d,brand:o.d.brand||E.brandOf(o.d.leader)})+dcBox(o)+
+    `<div class="row" style="gap:8px">${o.err?`<button class="btn sec" onclick="dcPick('${o.d.id}')">もう一度発行する</button>`:`<button class="btn sec" id="dcBtn" onclick="dcCopy()"${o.code?'':' disabled'}>コードをコピー</button>`}<button class="btn" onclick="DCS=null;renderSheet()">ほかのデッキ</button></div>`+
+    `<div class="n-nt${o.err?' bad':''}" id="shMsg" style="margin-top:9px">${o.err?'通信できる場所で、もう一度押してください。':'友達が「デッキコード入力」に入れると、このデッキが追加されます。'}</div>`; }
+async function dcPick(id){ const d=listArr().find(x=>x.id===id); if(!d) return; const o=DCS={d,code:'',err:false}; renderSheet();
+  try{ if(hasStore2&&myUid()) o.code=await dcIssue(d); }catch(e){}
+  o.err=!o.code; if(DCS===o&&SH==='dcopy') renderSheet(); }
+async function dcCopy(){ const b=$('dcBtn'); if(!DCS||!DCS.code||!b) return;
+  try{ await navigator.clipboard.writeText(DCS.code); b.textContent='コピーしました'; setTimeout(()=>{ b.textContent='コードをコピー'; },2000); }catch(e){ shMsg('コードを長押しして、コピーしてください。',1); } }
+// コードで受け取った内容は、そのまま使わずに確かめてから表示する
+function dcClean(x){ const own=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k), ks=[x.leader,...(Array.isArray(x.members)?x.members:[])];
+  if(x.kind!=='deck'||ks.length!==10||ks.some(k=>!own(RO,k))) return null;
+  return {name:String(x.name||'').slice(0,16)||'デッキ',brand:own(E.BRANDS,x.brand)?x.brand:E.brandOf(ks[0]),leader:ks[0],members:ks.slice(1)}; }
+function dcDraw(){ const b=$('dcRes'); if(!b) return;
+  b.innerHTML=DCL?dcCard(DCL)+'<button class="btn sec" onclick="dcAdd()">このデッキを追加</button>'
+    :'<button class="btn sec" onclick="dcLoad()">デッキを読み込む</button><label class="btn n-file"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM20 14v2.5M14 20h2.5M20 20h-.5"/></svg>QRコードの画像から読み込む<input type="file" accept="image/*" aria-label="QRコードの画像を選ぶ" onchange="dcImage(this)"></label>'+
+      '<div class="n-nt" id="shMsg" style="margin-top:9px">6文字のコードを入れるか、QRコードの画像を選んでください。</div>'; }
+// QRコードの画像（写真・スクリーンショット）からデッキコードを読む。見つからなければ、大きさを変えて探し直す
+async function dcImage(inp){
+  const f=inp.files&&inp.files[0]; inp.value=''; if(!f||DCB) return; DCB=true; shMsg('画像を読み取っています…');
+  const url=URL.createObjectURL(f), im=new Image(); let t='', open=false;
+  try{ im.src=url; await im.decode(); open=true; const W=im.naturalWidth, H=im.naturalHeight, done={};
+    for(const s of [1000,1800,600,2800]){ const k=Math.min(1,s/Math.max(W,H)), w=Math.round(W*k), h=Math.round(H*k); if(done[w]) continue; done[w]=1; await wait(0);
+      const c=document.createElement('canvas'), g=c.getContext('2d',{willReadFrequently:true}); c.width=w; c.height=h; g.fillStyle='#fff'; g.fillRect(0,0,w,h); g.drawImage(im,0,0,w,h);
+      t=readQR(g.getImageData(0,0,w,h).data,w,h); c.width=c.height=0; if(t) break; }
+  }catch(e){}
+  URL.revokeObjectURL(url); DCB=false; if(SH!=='dcode') return;
+  const m=/[?&]deck=([a-z0-9]{6})(?![a-z0-9])/.exec(t);
+  if(m){ $('rmIn').value=m[1]; codeDraw(); dcLoad(); return; }
+  shMsg(!open?'この画像は開けませんでした。別の画像を選んでください。':t?'デッキのQRコードではありません。「デッキコピー」で出したQRコードを選んでください。':'QRコードが見つかりませんでした。QRコードが大きく写った画像を選んでください。',1); }
+async function dcLoad(){
+  const c=codeVal(); if(c.length!==6){ shMsg('6文字のコードを入れてください。',1); return; }
+  if(DCB) return; DCB=true; $('rmIn').blur(); shMsg('読み込んでいます…'); let x=null, ng='err';
+  try{ if(hasStore2&&myUid()){ const s=await dcRef(c).get(); if(s.exists) x=s.data()||{}; else ng='none'; } }catch(e){}
+  DCB=false; if(SH!=='dcode'||codeVal()!==c) return;
+  const d=x&&dcClean(x);
+  if(d&&!deckBad(d)){ DCL=d; dcDraw(); return; }
+  shMsg(!x?(ng==='none'?'そのコードのデッキがありません。コードを確かめてください。':'読み込めませんでした。通信できる場所でもう一度押してください。')
+    :d&&!ruleOK(d)?'オリジナルだけのファイターが入ったデッキです。ホームの右上でルールをオリジナルに切り替えてから入れてください。'
+    :'このデッキは使えませんでした。ページを開き直してから、もう一度入れてください。',1); }
+function dcAdd(){ if(!DCL) return; const n={id:(cpuMode()?'c':'d')+Date.now(),...DCL};
+  listArr().push(n); setListSel(n.id); save(); closeSheet(); renderDeckList(); renderHome(); const L=$('deckList'); L.scrollTop=L.scrollHeight; note(`「${n.name}」を追加しました`); $('nTst').classList.add('top'); }
+
+// QRコードの中身＝このページのアドレス＋デッキコード。r=re はオリジナルで開く印。
+// openExternalBrowser は、LINEで読んでも普段のブラウザで開かせる印（LINEの中のブラウザではGoogleログインが通らないことがあるため）
+const dcUrl=(c,d)=>location.href.split(/[?#]/)[0].replace(/index\.html$/,'')+'?deck='+c+([d.leader,...d.members].some(k=>E.reOnly(k))?'&r=re':'')+'&openExternalBrowser=1';
+// QRコードで開いたとき：ルール選択を飛ばして、そのデッキの中身を見せる
+const DCQ=(()=>{ const q=new URLSearchParams(location.search), c=q.get('deck')||''; return /^[a-z0-9]{6}$/.test(c)?{c,re:q.get('r')==='re'}:null; })();
+function dcOpenQR(){ try{ history.replaceState(null,'',location.pathname); }catch(e){}      // 開き直したときに、また同じデッキが出ないように
+  setRule(DCQ.re?'re':RULE); openDeckList('my'); openSheet('dcode'); $('rmIn').value=DCQ.c; codeDraw(); dcLoad(); }
+// QRコードを作る（バイトモード・誤り訂正M・型番1〜6＝106バイトまで）。戻り値は黒いマスを1とした表
+function qrBits(text){
+  const B=[...new TextEncoder().encode(text)], TOT=[0,26,44,70,100,134,172], EC=[0,10,16,26,18,24,16], BL=[0,1,1,1,2,2,4];
+  let v=1; while(v<7&&B.length>TOT[v]-EC[v]*BL[v]-2) v++; if(v>6) return null;
+  const n=EC[v], nb=BL[v], cap=TOT[v]-n*nb, bits=[], put=(x,k)=>{ while(k--) bits.push(x>>k&1); };
+  put(4,4); put(B.length,8); B.forEach(b=>put(b,8)); put(0,Math.min(4,cap*8-bits.length)); while(bits.length&7) bits.push(0);
+  const cw=[]; for(let i=0;i<bits.length;i+=8) cw.push(bits.slice(i,i+8).reduce((a,b)=>a<<1|b)); for(let p=236;cw.length<cap;p^=253) cw.push(p);
+  // 誤り訂正（リード・ソロモン符号）
+  const mul=(x,y)=>{ let z=0; for(let i=7;i>=0;i--) z=(z<<1)^((z>>>7)*285)^((y>>>i&1)*x); return z; };
+  const gen=Array(n).fill(0); gen[n-1]=1; for(let i=0,r=1;i<n;i++,r=mul(r,2)) for(let j=0;j<n;j++){ gen[j]=mul(gen[j],r); if(j+1<n) gen[j]^=gen[j+1]; }
+  const rs=d=>{ const r=Array(n).fill(0); for(const b of d){ const f=b^r.shift(); r.push(0); for(let i=0;i<n;i++) r[i]^=mul(gen[i],f); } return r; };
+  const sl=cap/nb, D=Array.from({length:nb},(_,i)=>cw.slice(i*sl,(i+1)*sl)), R=D.map(rs), out=[];
+  for(let i=0;i<sl;i++) for(const d of D) out.push(d[i]); for(let i=0;i<n;i++) for(const r of R) out.push(r[i]);
+  // 決まった模様（四隅の目印・点線・形式情報）とデータを並べる
+  const S=17+4*v, M=Array.from({length:S},()=>Array(S).fill(0)), F=M.map(r=>r.slice()), set=(x,y,b)=>{ if(x>=0&&y>=0&&x<S&&y<S){ M[y][x]=+b; F[y][x]=1; } }, far=(x,y)=>Math.max(Math.abs(x),Math.abs(y));
+  for(let i=0;i<S;i++){ set(6,i,!(i&1)); set(i,6,!(i&1)); }
+  for(const [cx,cy] of [[3,3],[S-4,3],[3,S-4]]) for(let y=-4;y<5;y++) for(let x=-4;x<5;x++) set(cx+x,cy+y,far(x,y)!==2&&far(x,y)!==4);
+  if(v>1) for(let y=-2;y<3;y++) for(let x=-2;x<3;x++) set(S-7+x,S-7+y,far(x,y)!==1);
+  const fmt=k=>{ let r=k; for(let i=0;i<10;i++) r=(r<<1)^((r>>>9)*1335); const b=(k<<10|r)^21522, g=i=>b>>i&1;
+    for(let i=0;i<6;i++) set(8,i,g(i)); set(8,7,g(6)); set(8,8,g(7)); set(7,8,g(8)); for(let i=9;i<15;i++) set(14-i,8,g(i));
+    for(let i=0;i<8;i++) set(S-1-i,8,g(i)); for(let i=8;i<15;i++) set(8,S-15+i,g(i)); set(8,S-8,1); };
+  fmt(0); for(let x=S-1,up=1,i=0;x>0;x-=2,up^=1){ if(x===6) x=5;
+    for(let k=0;k<S;k++) for(let j=0;j<2;j++){ const y=up?S-1-k:k; if(!F[y][x-j]){ M[y][x-j]=i<out.length*8?out[i>>3]>>(7-(i&7))&1:0; i++; } } }
+  // 8通りの反転のうち、いちばん読み取りやすいもの（偏りの点数が低いもの）を選ぶ
+  const MK=[(x,y)=>(x+y)%2,(x,y)=>y%2,x=>x%3,(x,y)=>(x+y)%3,(x,y)=>((x/3|0)+(y/2|0))%2,(x,y)=>x*y%2+x*y%3,(x,y)=>(x*y%2+x*y%3)%2,(x,y)=>((x+y)%2+x*y%3)%2];
+  const score=m=>{ let s=0, dark=0; for(const l of [...m,...m.map((_,x)=>m.map(r=>r[x]))].map(r=>r.join(''))){ for(const r of l.match(/0+|1+/g)) if(r.length>4) s+=r.length-2; s+=40*(l.match(/(?=10111010000|00001011101)/g)||[]).length; }
+    for(let y=0;y<S;y++) for(let x=0;x<S;x++){ const a=m[y][x]; dark+=a; if(x&&y&&a===m[y-1][x]&&a===m[y][x-1]&&a===m[y-1][x-1]) s+=3; }
+    return s+10*Math.floor(Math.abs(dark*20/(S*S)-10)); };
+  let best=null, bs=1e9; for(let k=0;k<8;k++){ fmt(k); const m=M.map((r,y)=>r.map((c,x)=>F[y][x]?c:c^(MK[k](x,y)===0))), q=score(m); if(q<bs){ bs=q; best=m; } }
+  return best; }
+function qrImg(text){ const m=qrBits(text); if(!m) return ''; const k=10, c=document.createElement('canvas'), g=c.getContext('2d'); c.width=c.height=(m.length+8)*k;      // まわりの白い余白は4マス
+  g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.width); g.fillStyle='#000'; m.forEach((r,y)=>r.forEach((b,x)=>{ if(b) g.fillRect((x+4)*k,(y+4)*k,k,k); })); return c.toDataURL('image/png'); }
+
+//====== プレイヤーネームとアイコン ======
+// 1人1件を部屋と同じコレクションに置く（prof_＋ユーザーID）。対戦相手はIDから1回だけ読むので、毎手の通信には乗らない
+const profRef=u=>db.collection(FLCOL).doc('prof_'+u);
+const profName=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,10);
+const profOK=x=>({name:profName(x.name),icon:/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(x.icon||'')&&x.icon.length<80000?x.icon:''});   // ほかの人の内容なので、決まった形のものだけ使う
+let PROF={name:'',icon:''}, OPROF=null, OPKEY='', PED=null, CRP=null;      // 自分／対戦相手／編集中の内容／切り抜き中の画像 {c,x,y,z}
+async function profLoad(u){ try{ if(!hasStore2||!u) return null; const s=await profRef(u).get(); return s.exists?profOK(s.data()||{}):null; }catch(e){ return null; } }
+const ICO_P='<svg viewBox="0 0 40 40"><path fill="#33425C" d="M0 0h40v40H0z"/><circle cx="20" cy="15.5" r="7.2" fill="#A9B8D0"/><path d="M5.5 40c0-10 6.3-15 14.5-15s14.5 5 14.5 15z" fill="#A9B8D0"/></svg>';
+const ICO_C='<svg viewBox="0 0 40 40"><path fill="#1B2A44" d="M0 0h40v40H0z"/><g transform="translate(5 5) scale(1.25)" fill="none" stroke="#DCE8FB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+NIC.cpu+'</g></svg>';
+const profIco=(ic,cpu)=>ic?`<img src="${ic}" alt="">`:cpu?ICO_C:ICO_P;
+function renderMe(){ $('meBtn').innerHTML=`<span class="p-ic">${profIco(PROF.icon)}</span><b>${esc(PROF.name||'プレイヤー')}</b>${nIc('pen')}`; }
+// 対戦画面の札。明るさと「◯◯の番」は render() が手番に合わせて切り替える
+function plates(){ const on=isOnlineMode(), o=OPROF||{}; $('plMe').classList.toggle('c',ME==='C'); $('plOp').classList.toggle('c',OPP==='C');
+  $('plMeI').innerHTML=profIco(PROF.icon); $('plMeN').textContent=PROF.name||'プレイヤー';
+  $('plOpI').innerHTML=profIco(on?o.icon:'',!on); $('plOpT').textContent=on?'相手の番':'CPUの番'; if(on) $('cpuName').textContent=o.name||'対戦相手';
+  const len=e=>[...e.textContent].reduce((t,c)=>t+(/[ -~｡-ﾟ]/.test(c)?.6:1),0);      // 全角で何文字ぶんか。長い名前も切れないように、自分は文字を小さく、相手は2行にする
+  $('plMeN').style.setProperty('--n',Math.max(1,Math.min(10,len($('plMeN'))))); $('cpuName').classList.toggle('long',len($('cpuName'))>5.5); }
+// 対戦相手の名前とアイコンを読む（相手か試合が変わったときだけ）
+function profOpp(p){ const u=p.kind==='room'?(p.hostId===CID?p.guest:p.host):(ME==='P'?p.guest:p.host), key=u?u+'/'+(p.mid||''):''; if(key===OPKEY) return;
+  if(!u||u!==OPKEY.split('/')[0]) OPROF=null;
+  OPKEY=key; plates(); if(u) profLoad(u).then(x=>{ if(OPKEY===key){ OPROF=x; plates(); } }); }
+
+//---- プロフィールの編集（ホームの札から） ----
+function openProf(){ PED={...PROF}; CRP=null; openSheet('prof'); }
+function profView(){
+  if(CRP) return `<canvas id="crC" width="560" height="560"></canvas><input type="range" id="crZ" min="0" max="100" value="0" aria-label="大きさ" oninput="CRP.z=Math.pow(5,this.value/100);cropDraw(1)">`+
+    `<div class="row" style="gap:8px"><button class="btn sec" onclick="cropOK()">この範囲にする</button><button class="btn" onclick="CRP=null;renderSheet()">やめる</button></div><div class="n-nt" style="margin-top:9px">指でずらして位置を、2本の指かバーで大きさを合わせます。</div>`;
+  return `<div class="p-ed"><span class="p-ic">${profIco(PED.icon)}</span><div class="p-bt"><label class="btn n-file">画像からアイコンを作る<input type="file" accept="image/*" aria-label="アイコンにする画像を選ぶ" onchange="profPick(this)"></label>${PED.icon?`<button class="btn sm" onclick="PED.icon='';renderSheet()">アイコンを外す</button>`:''}</div></div>`+
+    `<label class="p-lb" for="pfN">プレイヤーネーム（10文字まで）</label><input type="text" id="pfN" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="プレイヤー" value="${esc(PED.name)}" oninput="PED.name=this.value">`+
+    `<button class="btn sec" style="margin-top:11px" onclick="profSave()">保存</button><div class="n-nt" id="shMsg" style="margin-top:9px">対戦中、相手の画面にも表示されます。</div>`; }
+let PFB=false;
+async function profSave(){ if(PFB) return; const v={name:profName(PED.name),icon:PED.icon}; PFB=true; shMsg('保存しています…'); let ok=false;
+  try{ if(hasStore2&&myUid()){ await Promise.race([profRef(myUid()).set({kind:'prof',...v,at:Date.now()}),wait(9000).then(()=>{ throw 0; })]); ok=true; } }catch(e){}
+  PFB=false; if(!ok){ shMsg('保存できませんでした。通信できる場所でもう一度押してください。',1); return; }
+  PROF=v; renderMe(); plates(); if(SH==='prof') closeSheet(); note('プロフィールを保存しました'); }
+async function profPick(inp){ const f=inp.files&&inp.files[0]; inp.value=''; if(!f) return; const url=URL.createObjectURL(f), im=new Image();
+  try{ im.src=url; await im.decode(); const k=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight)), c=document.createElement('canvas'); c.width=Math.max(1,Math.round(im.naturalWidth*k)); c.height=Math.max(1,Math.round(im.naturalHeight*k));
+    const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); if(SH==='prof'){ CRP={c,x:c.width/2,y:c.height/2,z:1}; renderSheet(); cropBind(); }
+  }catch(e){ shMsg('この画像は開けませんでした。別の画像を選んでください。',1); }
+  URL.revokeObjectURL(url); }
+const cropSide=()=>Math.min(CRP.c.width,CRP.c.height)/CRP.z;                 // 切り抜く正方形の一辺（元画像の px）
+function cropDraw(bar){ const o=CRP, cv=$('crC'); if(!o||!cv) return; o.z=Math.max(1,Math.min(5,o.z)); const s=cropSide(), h=s/2;
+  o.x=Math.max(h,Math.min(o.c.width-h,o.x)); o.y=Math.max(h,Math.min(o.c.height-h,o.y));      // 画像の外は選べない
+  cv.getContext('2d').drawImage(o.c,o.x-h,o.y-h,s,s,0,0,cv.width,cv.height); if(!bar) $('crZ').value=Math.log(o.z)/Math.log(5)*100; }
+function cropBind(){ const cv=$('crC'), P=new Map(); let last=null;
+  const now=()=>{ const a=[...P.values()]; return {n:a.length,x:a.reduce((t,p)=>t+p.x,0)/a.length,y:a.reduce((t,p)=>t+p.y,0)/a.length,d:a.length>1?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0}; };
+  const put=e=>P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  cv.onpointerdown=e=>{ e.preventDefault(); try{ cv.setPointerCapture(e.pointerId); }catch(x){} put(e); last=now(); };
+  cv.onpointermove=e=>{ if(!CRP||!P.has(e.pointerId)) return; put(e); const s=now(), k=cropSide()/cv.clientWidth; if(last&&last.n===s.n){ CRP.x-=(s.x-last.x)*k; CRP.y-=(s.y-last.y)*k; if(s.d&&last.d) CRP.z*=s.d/last.d; } last=s; cropDraw(); };
+  cv.onpointerup=cv.onpointercancel=e=>{ P.delete(e.pointerId); last=P.size?now():null; }; cropDraw(); }
+function cropOK(){ const o=CRP; if(!o) return; const s=cropSide(), c=document.createElement('canvas'); c.width=c.height=160; c.getContext('2d').drawImage(o.c,o.x-s/2,o.y-s/2,s,s,0,0,160,160);
+  PED.icon=c.toDataURL('image/jpeg',.85); CRP=null; renderSheet(); }
 
 //---- ファイター一覧（全ファイターをブランドごとに） ----
 const LS={rf:'ALL',sort:'rar',dir:'desc',mode:'and'}; let FLT=0, FLD=null;
@@ -4080,11 +4297,13 @@ function artmap(arts,long,color){
   $('infoArt').style.color=color||(long?'var(--gold)':'#DCE6F5');
   $('infoArt').innerHTML='<span class="c"></span>'+(arts||[]).map(a=>`<span class="a ${a}"></span>`).join('');
 }
-function info(msg){
-  $('infoL1').innerHTML=msg||(G&&G.act===ME?'カードを選んでマスをタップ':OPPNAME()+'の手番…');
-  $('infoL2').textContent=''; artmap([],false);
-}
-function infoCard(k0){
+// 説明欄：ファイターをタップすると上から重なり、ファイターのいない場所をタップすると引っ込む。ドラッグで出た分は、次の手番になったら自動で引っ込む
+let INFOTAP=false, INFOAT=0;                       // INFOTAP＝タップで出したか、INFOAT＝出した時刻
+function infoShow(drag){ INFOTAP=!drag; INFOAT=Date.now(); $('infoBar').classList.add('on'); }
+function infoHide(){ INFOTAP=false; $('infoBar').classList.remove('on'); }
+function info(msg){ $('bMsg').textContent=msg||''; if(!INFOTAP) infoHide(); }      // 進行の案内は手札の上の行に出す
+$('scrBattle').addEventListener('click',()=>{ if(Date.now()-INFOAT>400) infoHide(); });      // ファイターをタップしたときは INFOAT が更新された直後なので閉じない
+function infoCard(k0,drag){
   const k=(G&&E.cardKey)?E.cardKey(G,ME,k0):k0;
   const d=RO[k], v=G?E.cardView(G,ME,k0):{atk:d.atk,arts:d.a};
   const evolved=k!==k0;
@@ -4094,7 +4313,7 @@ function infoCard(k0){
   $('infoL1').innerHTML=`${esc(d.n)} <span class="tag ${d.r}">${d.r}</span> <span class="mutx">${TYJA(d.t)}／${am} ♥${d.hp}</span>${mod}`+
     (evolved?` <span style="color:#FFD166;font-size:10.5px">（${esc(RO[k0].n)}から${((G&&G.decks[ME].handTf)||{})[k0]?'変身':'進化'}）</span>`:'');
   // 手札のカードはメンバーとして出すのでFBは表示しない（リーダーの表示は infoFighter 側）
-  $('infoL2').innerHTML=(d.sk&&d.sk!=='なし'?esc(d.sk):'スキルなし');
+  $('infoL2').innerHTML=(d.sk&&d.sk!=='なし'?esc(d.sk):'スキルなし'); infoShow(drag);
 }
 function infoFighter(f){
   const d=RO[f.key], a=E.eff(G,f), b=f.base;
@@ -4112,7 +4331,7 @@ function infoFighter(f){
   const body=f.lead
     ? (d.fbn?`<span style="color:var(--gold)">FB ${esc(d.fbn)}</span>${fbU?'<span class="mutx">（使用済み）</span>':''}: ${esc(d.fb)}`:(fbU?'FB使用済み':'FBなし'))
     : (f.noSk?'クリーン':(d.sk&&d.sk!=='なし'?esc(d.sk):'スキルなし'));
-  $('infoL2').innerHTML=body+(f.endExit?`<br><span style="color:#FFD166">＋ターン終了：退場する</span>`:'')+(st.length?`<br>状態: ${st.join('・')}`:'');
+  $('infoL2').innerHTML=body+(f.endExit?`<br><span style="color:#FFD166">＋ターン終了：退場する</span>`:'')+(st.length?`<br>状態: ${st.join('・')}`:''); infoShow();
 }
 function cubes(el,n){
   const cap=Math.max(5,n);
@@ -4164,8 +4383,11 @@ function render(bd){
   $('pPill').textContent=pFirst?'先攻':'後攻'; $('cPill').textContent=pFirst?'後攻':'先攻';
   $('pPill').className='turnpill'+(G.act===ME?' act':''); $('cPill').className='turnpill'+(G.act===OPP?' act':'');
   $('turnInfo').innerHTML=`<span class="turnbig">ターン <i>${G.turn}</i></span>`+
-    `<span class="turnsub"> / 20 ・ ${G.act===ME?'あなたの番':OPPNAME()} ${E.isFirstSingle(G)?'(手番1/1)':'(手番'+G.teban+'/2)'}</span>`+
-    (G.turn>=11?` <span style="color:var(--danger);font-weight:900">⚠OB ${(G.turn-10)*100}</span>`:'');
+    `<span class="turnsub"> / 20</span>`+
+    '';
+  $('obI').textContent=G.turn>=11?`⚠OB ${(G.turn-10)*100}`:'';      // オーバーバーストの追加ダメージ（中央の幅が変わらないように、左の空きに出す）
+  $('tebanI').textContent=G.turn?(E.isFirstSingle(G)?'手番 1/1':'手番 '+G.teban+'/2'):'';
+  $('plMe').classList.toggle('act',!!G.turn&&G.act===ME&&!G.win); $('plOp').classList.toggle('act',!!G.turn&&G.act===OPP&&!G.win);
   const b=$('board'); b.innerHTML='';
   for(let d=0;d<12;d++){
     const i=vi(d);
@@ -4317,6 +4539,7 @@ function renderHand(){
   h.querySelectorAll('.hcard:not(.dis)').forEach(el=>{
     el.onpointerdown=e=>dragStart(e,el);   // 配置はドラッグで行う（タップは情報表示だけ）
   });
+  h.querySelectorAll('.hcard.dis').forEach(el=>{ el.onclick=()=>infoCard(el.dataset.k); });      // いま出せない手札も、タップで説明は見られる
 }
 function toast(t){ $('bMsg').textContent=t; setTimeout(()=>{ if($('bMsg').textContent===t)$('bMsg').textContent=''; },2300); }
 
@@ -4343,7 +4566,7 @@ function dragMove(e){
   const d=DRG; if(!d||e.pointerId!==d.pid) return;
   if(!d.moved){ const dx=e.clientX-d.x0, dy=e.clientY-d.y0; if(dx*dx+dy*dy<64) return;
     if(BUSY||!G||G.win||G.act!==ME||PEND){ dragCancel(); return; }
-    d.moved=true; infoCard(d.k);
+    d.moved=true; infoCard(d.k,1);
     const gh=d.el.cloneNode(true); gh.classList.add('hghost'); gh.classList.remove('on'); gh.style.width=d.el.offsetWidth+'px';
     document.body.appendChild(gh); d.gh=gh; d.el.classList.add('dragging'); }
   d.gh.style.left=e.clientX+'px'; d.gh.style.top=e.clientY+'px';
@@ -4456,10 +4679,10 @@ function dragCleanup(){ const d=DRG; DRG=null;
   document.querySelectorAll('.cell.drop').forEach(c=>c.classList.remove('drop'));
   document.querySelectorAll('.hploss').forEach(e=>e.remove());
   return d; }
-function dragCancel(){ dragCleanup(); }
+function dragCancel(){ const d=dragCleanup(); if(d&&d.moved) infoHide(); }
 function dragEnd(e){ const d=DRG; if(!d||(e&&e.pointerId!==d.pid)) return; dragCleanup();
   if(!d.moved){ infoCard(d.k); return; }   // 動かさずに離した＝タップ：情報表示だけ
-  if(d.cell<0) return;                      // 盤面の外・埋まっているマスで離したら取り消し
+  if(d.cell<0){ infoHide(); return; }       // 盤面の外・埋まっているマスで離したら取り消し
   SC=d.k; onCell(d.cell); if(PEND) SC=null;  // ここから先はこれまでのタップ配置と同じ（選択スキルもそのまま）
 }
 async function onCell(i){
@@ -4520,7 +4743,7 @@ async function pFB(){
     $('fbOvText').textContent=D.fb||'';
     $('fbOv').classList.add('on'); render(); return;
   }
-  FBCONF=false; $('fbOv').classList.remove('on');
+  FBCONF=false; $('fbOv').classList.remove('on'); INFOTAP=false;      // 発動したら、説明は次の手番で自動で引っ込める
   let idx=0;
   if(D.f&&D.f.choice){ idx=await askChoice(D.fbn,D.f.choice.map(c=>c.label)); if(idx==null) return; }
   const spec=E.selSpecFB(G,ME,idx);
@@ -4988,7 +5211,7 @@ function encStateFull(g){ const o={}; for(const k in g) if(k!=='rng') o[k]=g[k];
 //====== 手札選択フェーズ（20秒・時間切れはランダム）======
 let OPTM=null, OTM_T=null, OTL=20;
 function showOpening(opts,onPick,headHTML){
-  OPTM={opts,onPick};
+  OPTM={opts,onPick}; infoHide(); plates();
   $('openingHead').innerHTML=headHTML||'';
   const box=$('openingPicks'); box.innerHTML='';
   const tag=!!(G&&E.isTag&&E.isTag(G));
@@ -5230,6 +5453,7 @@ async function pollOnce(pre){
 async function pollRun(pre){
   if(MODE!=='online'||!ROOM) return;
   const p=pre||await rget(RKEY(ROOM),true); if(!p) return;
+  profOpp(p);
   if(p.kind==='room'&&roomRun(p)) return;                  // 友達とプレイ：部屋の状態だけを取り込んで終わり
   if(p.phase&&p.phase!=='wait'){ WROOM=null; stopScan(); }
 
@@ -5297,7 +5521,7 @@ function showOpeningOnline(opts,first){
   },`<div style="font-weight:900;font-size:15px;color:${youFirst?'var(--gold)':'var(--c)'}">あなたは ${youFirst?'先攻':'後攻'}</div>`);
 }
 function enterOnlineBattle(){
-  $('cpuName').textContent='相手'; $('openingBox').style.display='none'; delete $('openingBox').dataset.on;
+  plates(); $('openingBox').style.display='none'; delete $('openingBox').dataset.on;
   $('handBox').style.display='block'; $('resOv').classList.remove('on');
   VIEW=null; prevView=null; clearBeams(); show('scrBattle'); render();
   if(G.act===ME) pPhase(); else { info('相手の手番…'); stopT(); }
@@ -5856,7 +6080,7 @@ function showCardDetail(k){
 function hideCardDetail(){ const o=$('cdOv'); if(o) o.classList.remove('on'); }
 
 //====== boot ======
-async function bootGame(){ renderStatic(); await load();
+async function bootGame(){ renderStatic(); const pf=profLoad(myUid()); await load(); PROF=(await pf)||PROF; renderMe();
   BOOTED=1;
   DECKS=(Array.isArray(DECKS)?DECKS:[]).filter(d=>d&&d.id&&Array.isArray(d.members));
   // 保存済みデッキの整合性チェック（不正なら印を付ける）
@@ -5881,9 +6105,36 @@ async function bootGame(){ renderStatic(); await load();
       {id:'t10',name:'回復デッキ',brand:'j18',leader:'h093',members:['h035','h056','h067','h073','h076','h078','h080','h081','f009']}];
     SEL='t1'; save();
   }
-  renderBrandGrid(); renderHome();
-  await roomResume();
+  renderBrandGrid(); renderHome(); SAVED=JSON.stringify(packDecks());
+  if(!LOADED) note('デッキを読み込めませんでした。通信できる場所で開き直してください');
+  if(DCQ) dcOpenQR(); else await roomResume();   // QRコードで開いた画面は部屋に戻さない（元のタブが部屋にいることがあるため）
 }
+</script>
+<script>
+/* QRコードの読み取り（window.readQR）：qr 0.7.2 https://github.com/paulmillr/qr
+The MIT License (MIT)
+
+Copyright (c) 2023 Paul Miller (https://paulmillr.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the “Software”), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+(()=>{var Ce=Object.defineProperty;var Ie=(e,t,s)=>t in e?Ce(e,t,{enumerable:!0,configurable:!0,writable:!0,value:s}):e[t]=s;var N=(e,t,s)=>Ie(e,typeof t!="symbol"?t+"":t,s);var Ft=(()=>{let e=[];for(let t=1;t<=40;t++){let s=(16*t+128)*t+64;if(t>=2){let o=Math.floor(t/7)+2;s-=(25*o-10)*o-55,t>=7&&(s-=36)}e.push(s>>>3)}return e})(),Lt=["low","medium","quartile","high"],ne={low:[7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],medium:[10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28],quartile:[13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30,28,30,30,30,30,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],high:[17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28,30,24,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30]},oe={low:[1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],medium:[1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49],quartile:[1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20,23,23,25,27,29,34,34,35,38,40,43,45,48,51,53,56,59,62,65,68],high:[1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25,25,34,30,32,35,37,40,42,45,48,51,54,57,60,63,66,70,74,77,81]},Se={low:1,medium:0,quartile:3,high:2},Pt="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";function se(e,t){let s=Se[e]<<3|t,o=s;for(let r=0;r<10;r++)o=o<<1^(o>>9)*1335;return(s<<10|o)^21522}function ie(e){let t=e;for(let s=0;s<12;s++)t=t<<1^(t>>11)*7973;return e<<12|t}var $t=(()=>{let e=new Uint8Array(510),t=new Uint8Array(256);for(let s=0,o=1;s<255;s++)e[s]=e[s+255]=o,t[o]=s,o<<=1,o&256&&(o^=285);return{exp:e,log:t}})();function Oe(e){let{exp:t,log:s}=$t,o=new Uint8Array(e);o[e-1]=1;for(let r=0,i=1;r<e;r++){for(let c=0;c<e;c++){let n=o[c];o[c]=(n?t[s[n]+s[i]]:0)^(c+1<e?o[c+1]:0)}i=t[s[i]+1]}return o}var te=[];function re(e){let t=te[e];if(t!==void 0)return t;let s=Oe(e),{exp:o,log:r}=$t,i=e+3>>>2,c=new Int32Array(256*i);for(let n=1;n<256;n++){let a=r[n];for(let f=0;f<e;f++){let u=s[f];u&&(c[n*i+(f>>>2)]|=o[r[u]+a]<<8*(f&3))}}return te[e]={gen:s,mul32:c}}function Le(e,t){let s=e%2,o=t%2,r=e%3,i=r*(t%3)%3,c=s&o,n=0;return s===o&&(n|=1),o===0&&(n|=2),r===0&&(n|=4),(e+t)%3===0&&(n|=8),(Math.floor(t/2)+Math.floor(e/3))%2===0&&(n|=16),c+i===0&&(n|=32),(c+i)%2===0&&(n|=64),((s^o)+i)%2===0&&(n|=128),n}var Pe=(()=>{let e=new Uint8Array(72);for(let t=0;t<12;t++)for(let s=0;s<6;s++)e[t*6+s]=Le(s,t);return e})();function Ht(e,t){return Pe[t%12*6+e%6]}var ee=(()=>{let e=new Uint8Array(65536);for(let t=1;t<e.length;t++)e[t]=e[t>>>1]+(t&1);return e})(),kt=e=>ee[e&65535]+ee[e>>>16];var $e=[10,27],qe=String.fromCharCode($e[0]);var Rt=new Uint8Array(new Uint32Array([287454020]).buffer)[0]===68,Et=(e,t,s)=>{let o=e;return s!==void 0&&(o=Math.min(o,s)),t!==void 0&&(o=Math.max(o,t)),o},{exp:Ut,log:Dt}=$t,yt=(e,t)=>e&&t?Ut[Dt[e]+Dt[t]]:0,_t=e=>Ut[255-Dt[e]],Nt=4096,ce=64*1024*1024,ge=(e,t)=>{if(!Number.isSafeInteger(e.width)||!Number.isSafeInteger(e.height))throw new TypeError(`${t} expected safe integer width and height`);if(e.width<=0||e.height<=0)throw new RangeError(`${t} expected positive width and height`);if(e.width>Nt||e.height>Nt)throw new RangeError(`${t} expected width and height <= ${Nt}, got ${e.width}x${e.height}`);return e.width*e.height};function ae(e,t,s){let o=new Uint8Array(e*t*4),r=0;for(let i=0;i<t;i++)for(let c=0;c<e;c++){let n=s(c,i)?0:255;o[r]=n,o[r+1]=n,o[r+2]=n,o[r+3]=255,r+=4}return{width:e,height:t,data:o}}var it=Object.freeze({data:Object.freeze(new Error("data")),dimension:Object.freeze(new Error("dimension")),finder:Object.freeze(new Error("finder")),format:Object.freeze(new Error("format")),alignment:Object.freeze(new Error("alignment")),rs:Object.freeze(new Error("rs")),timing:Object.freeze(new Error("timing")),version:Object.freeze(new Error("version"))}),ye={1:"iso-8859-1",2:"ibm437",3:"iso-8859-1",4:"iso-8859-2",5:"iso-8859-3",6:"iso-8859-4",7:"iso-8859-5",8:"iso-8859-6",9:"iso-8859-7",10:"iso-8859-8",11:"iso-8859-9",13:"iso-8859-11",15:"iso-8859-13",16:"iso-8859-14",17:"iso-8859-15",18:"iso-8859-16",20:"shift-jis",21:"windows-1250",22:"windows-1251",23:"windows-1252",24:"windows-1256",25:"utf-16be",26:"utf-8",28:"big5",29:"gbk",30:"euc-kr"},qt={};for(let[e,t]of Object.entries(ye))try{qt[+e]=new TextDecoder(t)}catch{qt[+e]=void 0}var _e=Uint8Array.of(10,12,14),Te=Uint8Array.of(9,11,13),Be=Uint8Array.of(8,16,16),Wt={create(){let e=new Uint8Array(0),t=[],s,o=r=>{let i=s.position;if(i+r>s.dataLen*8)return-1;let c=s.data,n=i>>3,a=c[n]<<16|c[n+1]<<8|c[n+2];return s.position=i+r,a>>24-(i&7)-r&(1<<r)-1};return s={position:0,data:new Uint8Array(0),dataLen:0,bytes:e,read:o,views:t},s},decode(e,t,s,o,r=!1){e.position=0,e.data=t,e.dataLen=s;let i=e.read,c=o<10?0:o<27?1:2,n=26,a="",f=r?[]:void 0;for(;e.position+4<=s*8;){let u=i(4);if(!u)break;if(u===7){let l=i(8);if(l<0)return it.data;if((l&128)===0)n=l;else{let p=(l&192)===128?8:16,g=i(p);if(g<0)return it.data;n=(l&(p===8?63:31))<<p,n|=g}continue}if(u===1){let l=i(_e[c]);if(l<0)return it.data;for(;l>=3;l-=3){let p=i(10);if(p<0||p>=1e3)return it.data;a+=String(p).padStart(3,"0")}if(l){let p=i(l===2?7:4);if(p<0||p>=10**l)return it.data;a+=String(p).padStart(l,"0")}}else if(u===2){let l=i(Te[c]);if(l<0)return it.data;for(;l>=2;l-=2){let p=i(11);if(p<0||p>=2025)return it.data;a+=Pt[p/45|0]+Pt[p%45]}if(l){let p=i(6);if(p<0||p>=45)return it.data;a+=Pt[p]}}else if(u===4){let l=i(Be[c]);if(l<0||e.position+8*l>s*8)return it.data;if(f){let p=new Uint8Array(l);for(let g=0;g<l;g++)p[g]=i(8);a&&f.push(a),f.push([p,n]),a=""}else{let p=ye[n];if(!p)return it.data;e.bytes.length<s&&(e.bytes=new Uint8Array(s),e.views.length=0);let g=e.views[l]??(e.views[l]=new Uint8Array(e.bytes.buffer,0,l)),d=qt[n]||new TextDecoder(p);for(let h=0;h<l;h++)e.bytes[h]=i(8);a+=d.decode(g)}}else return it.data}return f?(a&&f.push(a),f):a},finish(e,t){if(typeof e=="string")return e;if(!t)throw new Error("text decoder");let s="";for(let o of e)s+=typeof o=="string"?o:t(o[0],o[1]);return s}},xt=(e,t,s)=>(e[t]-e[s])**2+(e[t+1]-e[s+1])**2,Kt=(e,t)=>Math.hypot(t.x-e.x,t.y-e.y),fe=(e,t)=>{let s=(t-17)/4;if(s<7)return!0;let o=0,r=0;for(let a=0;a<18;a++){let f=t-11+a%3,u=a/3|0;o|=e[u*t+f]<<a,r|=e[f*t+u]<<a}let i=ie(s),c=kt(i^o),n=kt(i^r);return c<=3||n<=3};function Gt(e,t){let s=t[0],o=t[1],r=t[2],i=t[3],c=t[4],n=t[5],a=t[6],f=t[7],u=s-r+c-a,l=o-i+n-f;if(u===0&&l===0){e[0]=r-s,e[1]=c-r,e[2]=s,e[3]=i-o,e[4]=n-i,e[5]=o,e[6]=0,e[7]=0,e[8]=1;return}let p=r-c,g=a-c,d=i-n,h=f-n,w=p*h-g*d,M=(u*h-g*l)/w,m=(p*l-u*d)/w;e[0]=r-s+M*r,e[1]=a-s+m*a,e[2]=s,e[3]=i-o+M*i,e[4]=f-o+m*f,e[5]=o,e[6]=M,e[7]=m,e[8]=1}var Re=(e,t)=>{for(let s=0;s<9;s++){let o=s/3|0,r=s%3,i=(r+1)%3*3,c=(r+2)%3*3,n=(o+1)%3,a=(o+2)%3;e[s]=t[i+n]*t[c+a]-t[i+a]*t[c+n]}},Ue=(e,t,s)=>{for(let o=0;o<9;o+=3){let r=t[o],i=t[o+1],c=t[o+2];for(let n=0;n<3;n++)e[o+n]=r*s[n]+i*s[n+3]+c*s[n+6]}},Vt=()=>({x:.1,y:.1,ms:.1}),At={step:1,bits:8},De={step:2,bits:10},je={step:2,bits:12},be={step:3,bits:8},St={step:4,bits:8},Fe={RGB:be,RGBA:St,RGBX:St,BGRA:St,BGRX:St,I420:At,I420A:At,I422:At,I444:At,NV12:At,I420P10:De,I420P12:je},zt=e=>Fe[e],xe=e=>{if(e===null||typeof e!="object"||Array.isArray(e))throw new TypeError(`"opts" expected object, got type=${typeof e}`);if(e.format!==void 0&&!zt(e.format))throw new TypeError(`invalid opts.format=${e.format} (${typeof e.format})`);if(e.effort!==void 0&&e.effort!==1/0&&(!Number.isSafeInteger(e.effort)||e.effort<1))throw new TypeError(`invalid opts.effort=${e.effort} (${typeof e.effort})`);if(e.timeLimit!==void 0&&e.timeLimit!==1/0&&(typeof e.timeLimit!="number"||!Number.isFinite(e.timeLimit)||e.timeLimit<0))throw new TypeError(`invalid opts.timeLimit=${e.timeLimit} (${typeof e.timeLimit})`);if(e.nativeLimit!==void 0&&e.nativeLimit!==1/0&&(typeof e.nativeLimit!="number"||!Number.isFinite(e.nativeLimit)||e.nativeLimit<0))throw new TypeError(`invalid opts.nativeLimit=${e.nativeLimit} (${typeof e.nativeLimit})`);for(let t of["textDecoder","pointsOnDetect","imageOnResult","imageOnBitmap"])if(e[t]!==void 0&&typeof e[t]!="function")throw new TypeError(`invalid opts.${t}=${e[t]} (${typeof e[t]})`)},Me=(e,t,s,o)=>{let r=ge(e,'"img"');if(o&&(e.width>o.width||e.height>o.height))throw new RangeError(`"img" expected dimensions <= ${o.width}x${o.height}, got ${e.width}x${e.height}`);let i=e.data;if(!(i instanceof Uint8Array||i instanceof Uint8ClampedArray))throw new TypeError(`"img.data" expected Uint8Array or Uint8ClampedArray, got ${typeof i}`);let c=i,n;if(t!==void 0){if(n=zt(t),!n)throw new TypeError(`invalid opts.format=${t} (${typeof t})`);if(s){let{offset:a,stride:f}=s,u=n.step*e.width,l=a+(e.height-1)*f+u;if(!Number.isSafeInteger(a)||!Number.isSafeInteger(f)||a<0||f<u||l>c.length)throw new RangeError(`"img.data" expected valid offset/stride for format=${t}, got offset=${a}, stride=${f}, length=${c.length}`)}else{let a=n.step*r,f=n.step<=2;if(f&&c.length<a||!f&&c.length!==a)throw new RangeError(`"img.data" expected ${f?"at least ":""}${a} bytes for format=${t}, got ${c.length}`)}}else if(c.length===3*r)n=be;else if(c.length===4*r)n=St;else throw new RangeError(`"img.data" expected ${3*r} or ${4*r} bytes without opts.format, got ${c.length}`);return n},He=(e,t,s,o)=>{let r=new Int32Array(t.buffer,s,o),i=0;for(;i+3<o;i+=4){let c=r[i],n=r[i+1],a=r[i+2],f=r[i+3];e[i]=(c&255)+(c>>>7&510)+(c>>>16&255)>>2,e[i+1]=(n&255)+(n>>>7&510)+(n>>>16&255)>>2,e[i+2]=(a&255)+(a>>>7&510)+(a>>>16&255)>>2,e[i+3]=(f&255)+(f>>>7&510)+(f>>>16&255)>>2}for(;i<o;i++){let c=r[i];e[i]=(c&255)+(c>>>7&510)+(c>>>16&255)>>2}},Ne=(e,t,s,o)=>{let r=new Int32Array(t.buffer,s,3*o>>2),i=0,c=0;for(;i+3<o;i+=4,c+=3){let n=r[c],a=r[c+1],f=r[c+2];e[i]=(n&255)+(n>>>7&510)+(n>>>16&255)>>2,e[i+1]=(n>>>24)+((a&255)<<1)+(a>>>8&255)>>2,e[i+2]=(a>>>16&255)+(a>>>23&510)+(f&255)>>2,e[i+3]=(f>>>8&255)+(f>>>15&510)+(f>>>24)>>2}for(let n=s-t.byteOffset+i*3;i<o;i++,n+=3)e[i]=t[n]+2*t[n+1]+t[n+2]>>2},le=(e,t,s,o,r)=>{let{step:i,bits:c}=Me(s,o,r,t),{width:n,height:a,data:f}=s,u=r?.stride||n*i,l=r?.offset||0;if(!(f===e&&!l&&u===n&&i===1)){if(i===4&&Rt&&u===n*4&&(f.byteOffset+l&3)===0){He(e,f,f.byteOffset+l,n*a);return}if(i===3&&Rt&&u===n*3&&(f.byteOffset+l&3)===0){Ne(e,f,f.byteOffset+l,n*a);return}if(i===1&&u===n){e.set(f.subarray(l,l+n*a));return}for(let p=0;p<a;p++){let g=l+p*u,d=p*n;if(i===1)e.set(f.subarray(g,g+n),d);else if(i===2)for(let h=0;h<n;h++)e[d++]=(f[g]|f[g+1]<<8)>>>c-8,g+=i;else for(let h=0;h<n;h++)e[d++]=f[g]+2*f[g+1]+f[g+2]>>2,g+=i}}},Ct=(e,t,s,o,r,i,c,n,a)=>{e[0]=t,e[1]=s,e[2]=o,e[3]=r,e[4]=i,e[5]=c,e[6]=n,e[7]=a},de=(e,t,s)=>t<0||s<0||t>=e.width||s>=e.height?-1:e.bitmap[s*e.words+(t>>>5)]>>>(t&31)&1,ve=(e,t,s,o,r)=>{let i=e+t+s+o+r;if(i<7)return 0;let c=i,n=3*i;return c<14*e&&14*e<n&&c<14*t&&14*t<n&&n<14*s&&14*s<9*i&&c<14*o&&14*o<n&&c<14*r&&14*r<n?i/7:0},wt=(e,t,s,o,r,i,c)=>{let n=0;if(r){if(t<0||t>=e.width)return 0;let f=e.bitmap,u=e.words,l=e.height,p=1<<(t&31),g=i?p:0,d=s*u+(t>>>5);for(;s>=0&&s<l&&(f[d]&p)===g&&n<=c;)n++,s+=r,d+=r*u;return n}if(s<0||s>=e.height)return 0;let a=s*e.words;for(;t>=0&&t<e.width&&n<=c;){let f=t&31,u=i?~e.bitmap[a+(t>>>5)]:e.bitmap[a+(t>>>5)],l=o>0?u>>f:u<<31-f,p=o>0?Math.min(32-f,e.width-t):f+1,g=l?o>0?31-Math.clz32(l&-l):Math.clz32(l):32,d=Math.min(g,p);if(n+=d,t+=o*d,g<p)break}return Math.min(n,Math.floor(c)+1)},jt=(e,t,s,o,r,i,c,n=!1)=>{let a=+!c,f=+c,u=wt(e,t,s,-o,-r,a,1/0),l=wt(e,t+o,s+r,o,r,a,1/0),p=u+l;if(p<2)return-1;let g=wt(e,t-o*u,s-r*u,-o,-r,f,i);if(g>=p)return-1;u+=g;let d=wt(e,t-o*u,s-r*u,-o,-r,a,i);if(d>=p)return-1;u+=d;let h=(o?t:s)-u,w=1+l,M=wt(e,t+o*w,s+r*w,o,r,f,i);if(M>=p)return-1;w+=M;let m=wt(e,t+o*w,s+r*w,o,r,a,i);return ve(d,g,p,M,m)?n?(d+g+p+M+m)/7:h+1+d+g+p/2:-1},ke=(e,t,s,o=!1)=>{let r=3*t.ms;return jt(e,Math.round(t.x),Math.round(t.y),0,1,r,s,o)},Xt=(e,t,s)=>{let o=ke(e,t,s);if(o<0)return-1;let r=3*t.ms,i=jt(e,Math.round(t.x),Math.round(o),1,0,r,s);if(i<0)return-1;let c=Math.abs(i-t.x)+Math.abs(o-t.y);return t.x=i,t.y=o,c},he=(e,t)=>{let s=Xt(e,t.tl,t.inverted);if(s<0)return!1;let o=Xt(e,t.tr,t.inverted);if(o<0)return!1;let r=Xt(e,t.bl,t.inverted);return r>=0&&s+o+r>0},Yt=(e,t,s)=>{let o=e.luma,r=i=>{let c=i?t.y:t.x,n=i?t.x:t.y,a=Math.ceil(t.ms),f=Math.round(c)-a,u=Math.round(c)+a,l=c,p=-1/0;for(let g=f;g<=u;g++)for(let d=5;d<=15;d+=2){let h=t.ms*d/10,w=Math.round(h/2),M=Math.ceil(3.5*h),m=0,b=0,A=0,k=0;for(let P=-M;P<=M;P++){let B=Math.abs(P/h),E=B<1.5||B>=2.5;for(let x=-w;x<=w;x++){let v=Math.round(i?n+x:g+P),O=Math.round(i?g+P:n+x);if(v<0||O<0||v>=e.width||O>=e.height)continue;let C=o[O*e.width+v];E?(m+=C,b++):(A+=C,k++)}}let y=A/k-m/b;s&&(y=-y),y>p&&(l=g,p=y)}return l};t.x=r(0),t.y=r(1)},Tt=(e,t,s)=>{let o=e[6]*t+e[7]*s+e[8];return{x:(e[0]*t+e[1]*s+e[2])/o,y:(e[3]*t+e[4]*s+e[5])/o}},Ee=(e,t,s)=>{let o=ke(e,t,s,!0);return o<0?0:o},Qt=(e,t)=>{let s=Ee(e,t,!1);return s?Math.sqrt(t.ms*s):0},ue=(e,t,s,o)=>{let r=s.x-t.x,i=s.y-t.y,c=Kt(t,s);if(!c)return 0;let n=u=>{let l=Ee(e,u,o);return l?Math.sqrt((r/c*u.ms)**2+(i/c*l)**2):0},a=n(t),f=n(s);return a&&f?(a+f)/2:0},We=e=>{let t=Math.ceil(e.width/7)*Math.ceil(e.height/7),s=e.inverted.length;if(s>=t)throw new Error(`finder storage exhausted at ${e.width}x${e.height}`);let o=Math.min(t,s*2),r=new Float64Array(o*4);r.set(e.patterns);let i=new Uint8Array(o);return i.set(e.inverted),e.patterns=r,e.inverted=i,r},It=(e,t,s)=>{let o=t*4;s.x=e.patterns[o],s.y=e.patterns[o+1],s.ms=e.patterns[o+2]},Zt=(e,t,s)=>{let o=e.sets,r=t*5,i=s*5;for(let c=0;c<5;c++){let n=o[r+c];o[r+c]=o[i+c],o[i+c]=n}},me=(e,t)=>{let s=e.sets;for(let o=0;;){let r=o*2+1;if(r>=t)return;let i=r+1,c=i<t&&s[i*5]>s[r*5]?i:r;if(s[o*5]>=s[c*5])return;Zt(e,o,c),o=c}},pe=(e,t,s,o)=>{let r=0;for(let i=s-1;i>=0;i--)r=yt(r,o)^e[t+i];return r},Bt={resize(e,t,s,o,r,i){if(Rt&&(s&3)===0&&(o&1)===0&&(e.byteOffset&3)===0){let c=new Int32Array(e.buffer,e.byteOffset,s*(i<<1)>>2),n=s>>2,a=o>>1;for(let f=r;f<i;f++){let u=(f<<1)*n,l=u+n,p=f*o;for(let g=0;g<a;g++){let d=c[u+g],h=c[l+g],w=(d&16711935)+(h&16711935)+(d>>>8&16711935)+(h>>>8&16711935);t[p]=(w&65535)+2>>2,t[p+1]=(w>>>16)+2>>2,p+=2}}return}for(let c=r;c<i;c++){let n=(c<<1)*s,a=c*o;for(let f=0;f<o;f++)t[a++]=e[n]+e[n+1]+e[n+s]+e[n+s+1]+2>>2,n+=2}},blocks(e,t,s){let o=e.luma,r=8,i=e.blockWidth,c=e.height-r,n=e.width-r,a=e.blocks;for(let f=t;f<s;f++){let u=Et(f*r,0,c);for(let l=0;l<i;l++){let p=Et(l*r,0,n),g=0,d=255,h=0,w=u*e.width+p;for(let m=0;m<r;m++){let b=o[w],A=o[w+1],k=o[w+2],y=o[w+3],P=o[w+4],B=o[w+5],E=o[w+6],x=o[w+7];g+=b+A+k+y+P+B+E+x,b<d&&(d=b),A<d&&(d=A),k<d&&(d=k),y<d&&(d=y),P<d&&(d=P),B<d&&(d=B),E<d&&(d=E),x<d&&(d=x),b>h&&(h=b),A>h&&(h=A),k>h&&(h=k),y>h&&(h=y),P>h&&(h=P),B>h&&(h=B),E>h&&(h=E),x>h&&(h=x),w+=e.width}let M=Math.floor(g/r**2);if(h-d<=24&&(M=d/2,f>0&&l>0)){let m=a[(f-1)*i+l],b=a[f*i+l-1],A=a[(f-1)*i+l-1],k=(2*m+b+A)/4;d<k&&(M=k)}a[i*f+l]=M>>>0}}},bitmap(e,t,s){let o=e.luma,r=8,i=e.blockWidth,c=e.blockHeight,n=e.height-r,a=e.width-r,f=e.blocks,u=(e.width&3)===0?e.lumaWords:void 0;for(let l=t;l<s;l++){let p=Et(l*r,0,n),g=Et(l,2,c-3),d=i*(g-2),h=f[d]+f[d+i]+f[d+2*i];h+=f[d+3*i]+f[d+4*i];let w=f[d+1]+f[d+1+i]+f[d+1+2*i];w+=f[d+1+3*i]+f[d+1+4*i];let M=f[d+2]+f[d+2+i]+f[d+2+2*i];M+=f[d+2+3*i]+f[d+2+4*i];let m=f[d+3]+f[d+3+i]+f[d+3+2*i];m+=f[d+3+3*i]+f[d+3+4*i];let b=f[d+4]+f[d+4+i]+f[d+4+2*i];b+=f[d+4+3*i]+f[d+4+4*i];let A=h+w+M+m+b;for(let k=0;k<i;k++){let y=Et(k*r,0,a);if(k>2&&k<=i-3){let $=d+k+2;h=w,w=M,M=m,m=b,b=f[$]+f[$+i]+f[$+2*i],b+=f[$+3*i]+f[$+4*i],A=h+w+M+m+b}let P=A/25,B=Math.floor(P);e.cuts[l*i+k]=B;let E=p*e.width+y,x=y&31,v=p*e.words+(y>>>5),O=255<<x,C=u!==void 0&&(E&3)===0&&B>=0,R=B+256<<16|B+256;for(let $=0;$<r;$++){let L=0;if(C){let _=u[E>>2],I=u[(E>>2)+1],U=R-(_&16711935),z=R-(_>>>8&16711935),G=R-(I&16711935),Q=R-(I>>>8&16711935);L=U>>>8&1|z>>>7&2|U>>>22&4|z>>>21&8|G>>>4&16|Q>>>3&32|G>>>18&64|Q>>>17&128}else for(let _=0;_<r;_++)L|=+(o[E+_]<=P)<<_;if(e.bitmap[v]=e.bitmap[v]&~O|L<<x,x>24){let _=(1<<x-24)-1;e.bitmap[v+1]=e.bitmap[v+1]&~_|L>>>32-x}E+=e.width,v+=e.words}}}},find(e,t,s){let o=e.width,r=e.words,i=e.bitmap;for(let c=t;c<s;c+=2){let n=0,a=0,f=0,u=0,l=0,p=0,g=c*r,d=i[g],h=0,w=(d&1)===1;for(let M=0;M<o;){let m=0;for(;;){let k=(w?~d:d)>>h,y=Math.min(32-h,o-M),P=k?31-Math.clz32(k&-k):32,B=Math.min(P,y);if(m+=B,M+=B,h+=B,P<y||M>=o)break;d=i[++g],h=0}n=a,a=f,f=u,u=l,l=m,p++;let b=w;w=!w;t:{if((p|0)<5||f<=a||f<=u)break t;let A=!b,k=ve(n,a,f,u,l);if(!k)break t;let y=(M|0)-n-a-f-u-l,P=Math.round(y+n+a+f/2),B=k*3,E=jt(e,P,c|0,0,1,B,A);if(E<0)break t;let x=jt(e,P,Math.round(E),1,0,B,A);if(x<0)break t;let v=e.patterns,O=+A;for(let $=0;$<e.patternCount;$++){let L=$*4;if((e.inverted[$]&1)!==O||Math.abs(v[L]-x)>=2*k||Math.abs(v[L+1]-E)>=2*k)continue;let _=v[L+3]+1;v[L]=(v[L]*v[L+3]+x)/_,v[L+1]=(v[L+1]*v[L+3]+E)/_,v[L+2]=(v[L+2]*v[L+3]+k)/_,v[L+3]=_;break t}let C=e.patternCount++,R=C*4;R+3>=v.length&&(v=We(e)),v[R]=x,v[R+1]=E,v[R+2]=k,v[R+3]=1,e.inverted[C]=O}}}}},we=e=>Math.round((e-17)/4)*4+17|0,Ge=e=>{let t=e.next();for(;!t.done;)t=e.next(0);return t.value},Ve=()=>{let e=globalThis;return typeof e.scheduler?.yield=="function"?e.scheduler.yield():new Promise(t=>e.setTimeout(t,0))},Xe=async(e,t)=>{let s=Math.min(t,8),o=Date.now();try{let r=e.next();for(;;){if(r.done)return r.value;let i=0;if(Date.now()-o>=s){let c=Date.now();await Ve(),i=Date.now()-c,o=Date.now()}r=e.next(i)}}catch(r){throw e.return(void 0),r}},Jt=class{constructor(t){N(this,"layers");N(this,"opts");N(this,"width");N(this,"height");N(this,"luma");N(this,"grid",new Uint8Array(0));N(this,"tmp8",new Uint8Array(0));N(this,"codewords",new Uint8Array(0));N(this,"tmp32",new Uint32Array(208));N(this,"tmp64",new Float64Array(282));N(this,"remainder",new Int32Array(8));N(this,"payload",Wt.create());N(this,"image");N(this,"input");N(this,"inFlight",!1);N(this,"staged",!1);N(this,"resized",!1);N(this,"triple",{tl:Vt(),tr:Vt(),bl:Vt(),inverted:!1,tlIndex:0,trIndex:0,blIndex:0});N(this,"blocked",0);N(this,"effort");N(this,"timeLimit");N(this,"nativeLimit");N(this,"retryStart",0);N(this,"retries",0);N(this,"points");N(this,"map",new Float64Array(9));N(this,"from",new Float64Array(9));N(this,"to",new Float64Array(9));N(this,"alignPoint",{x:.1,y:.1});N(this,"finePlane",{d:new Uint8Array(0),cut:new Int16Array(0),W:0,H:0,bw:0,sh:0});N(this,"invertedProjection",!1);N(this,"decodedSize",0);xe(t);let s=ge(t.maxSize,'"maxSize"'),o=Object.freeze({...t.maxSize}),r=t.stride===void 0?1:t.stride;if(!Number.isSafeInteger(r)||r<1)throw new RangeError(`"stride" expected positive safe integer, got ${r}`);let i=s*r;if(!Number.isSafeInteger(i)||i>ce)throw new RangeError(`input arena expected <= ${ce} bytes, got ${s}*${r}`);this.effort=t.effort===void 0?1:t.effort,this.timeLimit=t.timeLimit===void 0?1e3/60:t.timeLimit,this.nativeLimit=t.nativeLimit===void 0?1/0:t.nativeLimit,this.opts=Object.freeze({...t,effort:this.effort,maxSize:o,timeLimit:this.timeLimit}),this.width=0,this.height=0,this.luma=new Uint8Array(i),this.image={data:this.luma,height:0,width:0},this.input={data:this.luma,height:0,width:0};let c=[],n=o.width,a=o.height;for(let f=0;f<4&&!(f&&Math.min(n,a)<64);f++){let u=Math.ceil(n/8),l=Math.ceil(a/8),p=Math.min(64,Math.ceil(n/7)*Math.ceil(a/7)),g=f?new Uint8Array(n*a):this.luma,d=new Uint8Array(u*l),h=new Int16Array(u*l),w=f?{luma:this.image,r:f}:void 0;c.push({bitmap:new Int32Array(Math.ceil(n/32)*a),blockHeight:0,blockWidth:0,blocks:d,cuts:h,height:0,luma:g,lumaWords:Rt?new Int32Array(g.buffer,g.byteOffset,g.length>>2):void 0,patternCount:0,patterns:new Float64Array(p*4),used:!1,width:0,words:0,plane:{d:g,cut:h,W:n,H:a,bw:Math.ceil(n/8),sh:Math.log2(8)},context:{opts:this.opts,scale:1<<f,ox:0,oy:0,fine:w},search:!1,found:!1,inverted:new Uint8Array(p),setCount:0,setCursor:0,sets:new Float64Array(256*5),setsReady:!1,pickSum:-1,pickLo:0,pickHi:0}),n>>=1,a>>=1}this.layers=c}beginOperation(){if(this.inFlight)throw new Error("scanner operation already in flight");this.inFlight=!0}endOperation(){this.inFlight=!1}decodePayload(t,s,o){let r=Wt.decode(this.payload,t,s,o,!!this.opts.textDecoder);return r instanceof Error?r:Wt.finish(r,this.opts.textDecoder)}mapQuad(t){Gt(t,this.to),Gt(this.to,this.from),Re(this.from,this.to),Ue(t,t,this.from)}mapFinderQuad(t,s,o,r,i){Ct(this.from,3.5,3.5,s-3.5,3.5,s-6.5,s-6.5,3.5,s-3.5),Ct(this.to,o.tl.x,o.tl.y,o.tr.x,o.tr.y,r,i,o.bl.x,o.bl.y),this.mapQuad(t)}reserve(t){this.grid.length>=t*t||(this.grid=new Uint8Array(t*t),this.tmp8=new Uint8Array(t*t),this.codewords=new Uint8Array(Ft[(t-17)/4-1]))}setAlignments(t){if(t===1)return 0;let s=17+4*t-7,o=Math.ceil((s-6)/28),r=Math.floor((s-6)/o);r&1?r++:(s-6)%o*2>=o&&(r+=2);let i=this.tmp8;i[0]=6;for(let c=1;c<o;c++)i[c]=s-(o-c)*r;return i[o]=s,o+1}addImage(t,s=this.opts.format){this.beginOperation();try{le(this.luma,this.opts.maxSize,t,s),this.stage(t)}finally{this.endOperation()}}stage({width:t,height:s}){this.width=t,this.image.width=t,this.height=s,this.image.height=s;let o=t,r=s;for(let i=0;i<this.layers.length;i++){let c=this.layers[i],n=!i||Math.min(o,r)>=64;c.used=n,c.search=n&&(i>0||Math.min(o,r)<=this.nativeLimit||Math.min(o,r)<128),c.width=n?o:0,c.height=n?r:0,c.words=n?Math.ceil(o/32):0,c.blockWidth=n?Math.ceil(o/8):0,c.blockHeight=n?Math.ceil(r/8):0,c.patternCount=0,c.plane.W=c.width,c.plane.H=c.height,c.plane.bw=c.blockWidth,c.context.ox=0,c.context.oy=0,c.found=!1,c.setCount=0,c.setCursor=0,c.setsReady=!1,c.pickSum=-1,o>>=1,r>>=1}this.staged=!0,this.resized=!1,this.blocked=0,this.retryStart=0,this.retries=0}clean(){this.beginOperation();try{this.payload.position=0,this.payload.bytes.fill(0);for(let t of Object.values(this))ArrayBuffer.isView(t)&&t.fill(0);for(let t of this.layers){for(let s of Object.values(t))ArrayBuffer.isView(s)&&s!==t.lumaWords&&(s!==t.luma||s!==this.luma)&&s.fill(0);t.blockHeight=0,t.blockWidth=0,t.height=0,t.width=0,t.words=0,t.patternCount=0,t.setCount=0,t.setCursor=0,t.used=!1,t.search=!1,t.found=!1,t.setsReady=!1}this.width=0,this.image.width=0,this.height=0,this.image.height=0,this.staged=!1,this.resized=!1,this.blocked=0,this.points=void 0}finally{this.endOperation()}}processImage(t,s="I420",o={offset:0,stride:t.width*(zt(s)?.step||0)}){this.beginOperation();try{this.input.width=t.width,this.input.height=t.height,le(this.luma,this.opts.maxSize,this.input,s,o),this.stage(t)}finally{this.endOperation()}}read(t,s,o,r){let i=Tt(s,o,r),c=Math.floor(i.x),n=Math.floor(i.y);return c<0||n<0||c>=t.W||n>=t.H?0:t.d[n*t.W+c]<=t.cut[(n>>t.sh)*t.bw+(c>>t.sh)]!==this.invertedProjection?1:0}perspective(t,s,o,r){let{tl:i,tr:c,bl:n}=t,a=Math.cbrt(s/o)**2,f=Math.cbrt(s/r)**2,u=a+f-1;if(!u)return!1;let l=(a*c.x+f*n.x-i.x)/u,p=(a*c.y+f*n.y-i.y)/u,g=i.x-c.x+l-n.x,d=i.y-c.y+p-n.y;return(g||d)&&!((c.x-l)*(n.y-p)-(n.x-l)*(c.y-p))?!1:(Ct(this.to,i.x,i.y,c.x,c.y,l,p,n.x,n.y),Gt(this.map,this.to),!0)}searchAlign(t,s,o,r,i,c,n,a){let f=0,u=0,l=a?1/0:6;for(let g=-3;g<=3;g++)for(let d=-3;d<=3;d++){let h=d*n,w=g*n,M=l+ +a,m=0;for(let b=-2;b<=2&&m<M;b++)for(let A=-2;A<=2;A++){let k=!!this.read(t,s,o+(i+h+A)/r,o+(c+w+b)/r),y=Math.abs(A)===2||Math.abs(b)===2;if(k!==(y||A===0&&b===0)&&++m>=M)break}m>l||!a&&m===l||m===l&&h*h+w*w>=f*f+u*u||(f=h,u=w,l=m)}if(l>5)return!1;let p=Tt(s,o+(i+f)/r,o+(c+u)/r);return this.alignPoint.x=p.x,this.alignPoint.y=p.y,!0}excluded(t,s){if(!this.blocked)return!1;let o=t.context.scale,r=(o-1)/2,i=4*s,c=o*t.patterns[i]+r,n=o*t.patterns[i+1]+r;for(let a of this.layers){if(!a.found)continue;let f=a.context.scale,u=(f-1)/2,l=a.patterns;for(let p=0;p<a.patternCount;p++){let g=a.inverted[p];if(!(g&2)||!(g&4))continue;let d=4*p,h=4*l[d+2],w=4*l[d+3],M=f*(l[h]-l[d]),m=f*(l[h+1]-l[d+1]),b=f*(l[w]-l[d]),A=f*(l[w+1]-l[d+1]),k=M*A-m*b,y=c-(f*l[d]+u),P=n-(f*l[d+1]+u),B=(y*A-P*b)/k,E=(P*M-y*m)/k,x=l[h+2];if(B>=-x&&B<=1+x&&E>=-x&&E<=1+x)return!0}}return!1}exclude(t){for(let s=0;s<t.patternCount;s++)t.inverted[s]&2||!this.excluded(t,s)||(t.inverted[s]|=2,this.blocked++)}retain(t,s,o,r,i=0){let c=this.tmp64;if(o<r)return this.tmp32[o]=t,c[i+o]=s,o+1;let n=0;for(let a=1;a<o;a++)c[i+n]<c[i+a]&&(n=a);return s>=c[i+n]||(this.tmp32[n]=t,c[i+n]=s),o}makeTriple(t,s,o,r){let i=t.patterns,c=s*4,n=o*4,a=r*4,f=xt(i,c,n),u=xt(i,n,a),l=xt(i,c,a),p=r,g=s,d=o;u>=f&&u>=l?(p=s,g=o,d=r):l>=u&&l>=f&&(p=o,g=s,d=r),It(t,p,this.triple.tl),It(t,g,this.triple.bl),It(t,d,this.triple.tr);let{tl:h,tr:w,bl:M}=this.triple;if((w.x-h.x)*(M.y-h.y)-(w.y-h.y)*(M.x-h.x)<0){let m=d;d=g,g=m,It(t,d,w),It(t,g,M)}return this.triple.tlIndex=p,this.triple.trIndex=d,this.triple.blIndex=g,this.triple}pickPolarity(t,s){let o=t.patterns,r=this.tmp32,i=0;for(let x=0;x<t.patternCount;x++){let v=t.inverted[x];(v&1)!==s||v&2||o[x*4+3]>=2&&i++}let c=i>=3?2:1,n=0;for(let x=0;x<t.patternCount;x++){let v=t.inverted[x];if((v&1)!==s||v&2)continue;let O=o[x*4+3];O<c||(n=this.retain(x,-O,n,16,8))}if(n<3)return!1;let a=this.tmp32;a.fill(0,16);let f=this.layers.indexOf(t);for(let x=f+1;x<this.layers.length;x++){let v=this.layers[x];if(!v.used||!v.found)continue;let O=v.context.scale/t.context.scale,C=(O-1)/2;for(let R=0;R<n;R++){let $=4*r[R],L=o[$+2],_=-1,I=-1,U=-1,z=1/0,G=1/0,Q=1/0;for(let Y=0;Y<v.patternCount;Y++){if((v.inverted[Y]&1)!==s||v.inverted[Y]&2)continue;let K=4*Y,st=O*v.patterns[K+2],tt=Math.min(L,st),W=Math.max(L,st);if(W>2*tt)continue;let q=O*v.patterns[K]+C-o[$],rt=O*v.patterns[K+1]+C-o[$+1],ct=q*q+rt*rt;ct>=4*W**2||ct>=Q||(ct<z?(U=I,Q=G,I=_,G=z,_=Y,z=ct):ct<G?(U=I,Q=G,I=Y,G=ct):(U=Y,Q=ct))}let D=16+(x*16+R)*3;a[D]=_+1,a[D+1]=I+1,a[D+2]=U+1}}let u=n===3?1.8:1.4,l=-1,p=-1,g=-1,d=0,h=1/0,w=0,M=1/0,m=0,b=-1,A=-1,k=-1,y=1/0;for(let x=0;x<n-2;x++){let v=r[x],O=v*4;for(let C=x+1;C<n-1;C++){let R=r[C],$=R*4,L=xt(o,O,$);for(let _=C+1;_<n;_++){let I=r[_],U=I*4,z=Math.min(o[O+2],o[$+2],o[U+2]),G=Math.max(o[O+2],o[$+2],o[U+2]),Q=Math.min(o[O+3],o[$+3],o[U+3]);if(G>u*z&&(n!==8||Q<4)){let ct=!1;t:for(let S=f+1;S<this.layers.length;S++){let X=0,H=0;for(let F=0;F<3;F++){let j=F?F===1?C:_:x,V=16+(S*16+j)*3,Z=0;for(let et=0;et<3;et++){let ut=a[V+et];if(!(!ut||ut===X||ut===H)){Z=ut;break}}if(!Z)continue t;F?F===1&&(H=Z):X=Z}ct=!0;break}if(!ct)continue}let D=xt(o,$,U),Y=xt(o,O,U),K=Math.min(L,D,Y),st=Math.max(L,D,Y),tt=L+D+Y-K-st,W=Math.abs(st-2*tt)+Math.abs(st-2*K),q=o[O+3]+o[$+3]+o[U+3];if(W<h&&(h=W,d=st,w=q,l=v,p=R,g=I),n>8)continue;let rt=W/st-.01*q;rt>=M||(M=rt,m=q,y=W/st,b=v,A=R,k=I)}}}if(l<0)return!1;let P=h/d;(n<=7&&P>=.08&&P<=.12||n>7&&n<=8&&m>=2*w&&m<=4*w)&&(l=b,p=A,g=k,P=y);let B=s*4,E=this.tmp64;return E[B]=l,E[B+1]=p,E[B+2]=g,E[B+3]=P,!0}timing(t,s,o){let r=0,i=0,c=0,n=o-16,a=6+.5;for(let f=8;f<o-8;f++){let u=f+.5,l=1-(f&1);if(this.read(t,s,u,a)===l&&r++,this.read(t,s,a,u)===l&&i++,c++,100*(r+i+2*(n-c))<150*n&&r!==c&&i!==c)return!1}return 100*(r+i)>=150*n||r===n||i===n}findBasicAlign(t,s,o,r){let i=Math.max(Math.round(5*r),8),c=!1,n=1/0,a=Math.max(1,Math.round(o-i)),f=Math.min(t.height-2,Math.round(o+i)),u=Math.max(1,Math.round(s-i)),l=Math.min(t.width-2,Math.round(s+i)),p=+!this.invertedProjection,g=Math.ceil(3*r)-1;for(let d=a;d<=f;d++){let h=u;for(de(t,h-1,d)===p&&(h+=wt(t,h,d,1,0,p,1/0));h<=l&&(h+=wt(t,h,d,1,0,1-p,1/0),!(h>l));){let w=wt(t,h,d,1,0,p,l+1-h),M=h+w/2,m=Math.round(M);if(h+=w+1,w<.4*r||w>2.5*r)continue;let b=wt(t,m,d-1,0,-1,p,g),A=wt(t,m,d+1,0,1,p,g),k=b+A+1;if(k<.4*r||k>2.5*r)continue;let y=d-b+k/2,P=(M-s)*(M-s)+(y-o)*(y-o);P<n&&(n=P,c=!0,this.alignPoint.x=M,this.alignPoint.y=y)}}return c}report(t,s,o,r,i,c){if(!c.opts.pointsOnDetect)return;let{tl:n,tr:a,bl:f}=t,{scale:u,ox:l,oy:p}=c,g=(E,x)=>{let v={x:E.x*u+l,y:E.y*u+p};return x!==void 0&&(v.moduleSize=x*u),v},d=this.map;this.mapFinderQuad(d,i,t,s.x,s.y);let h=(E,x)=>g(Tt(d,E,x)),w=(E,x,v,O)=>[h(E,x),h(v,x),h(v,O),h(E,O)],M=(E,x,v,O,C)=>{let R=g(E,x),$=h(v,O),L=w(v-C,O-C,v+C,O+C),_=R.x-$.x,I=R.y-$.y;if(_||I)for(let U of L)U.x+=_,U.y+=I;return{...R,corners:L}},m=3.5,b=1,A=w(0,0,i,i),k=A.map(E=>E.x),y=A.map(E=>E.y),P=Math.min(...k),B=Math.min(...y);this.points={tl:M(n,n.ms,m,m,m),tr:M(a,a.ms,i-m,m,m),br:h(i-m,i-m),bl:M(f,f.ms,m,i-m,m),aligners:o.map(({point:E,x,y:v})=>M(E,r,x,v,5/2)),bounds:A,outline:w(-b,-b,i+b,i+b),boundingBox:{x:P,y:B,width:Math.max(...k)-P,height:Math.max(...y)-B}}}upgrade(t,s,o){let r=o.fine;if(!r)return 0;let i=1<<r.r,c=(i-1)/2,n=this.to;for(let u=0;u<6;u++)n[u]=i*s[u]+c*s[6+u%3];n[6]=s[6],n[7]=s[7],n[8]=s[8];let a=this.finePlane,f=t.sh+r.r;return a.d=r.luma.data,a.cut=t.cut,a.W=Math.min(r.luma.width,t.bw<<f),a.H=Math.min(r.luma.height,(t.cut.length/t.bw|0)<<f),a.bw=t.bw,a.sh=f,i}decodeGrid(t){let s=this.decodeOriented(t);if(!(s instanceof Error))return s;let o=this.grid;for(let i=1;i<t;i++)for(let c=0;c<i;c++){let n=i*t+c,a=c*t+i,f=o[n];o[n]=o[a],o[a]=f}let r=this.decodeOriented(t);return r instanceof Error?s:r}decodeOriented(t){let s=it.format;if(!fe(this.grid,t))s=it.version;else{let o=this.grid,r=0,i=0;for(let m=0;m<15;m++){let b=m<6?o[m*t+8]:m<8?o[(m+1)*t+8]:m===8?o[8*t+7]:o[8*t+14-m],A=m<8?o[8*t+t-1-m]:o[(t-15+m)*t+8];r|=b<<m,i|=A<<m}let c=-1,n=-1,a=0,f=0,u=0,l=0;for(let m=0;m<Lt.length;m++)for(let b=0;b<8;b++){let A=se(Lt[m],b),k=kt(A^r),y=kt(A^i);k<=3&&(c=m,a=b,u=k),y<=3&&(n=m,f=b,l=y)}let p=c===n&&a===f,g=n>=0&&(c<0||!p&&l<u),d=c<0?-1:c<<3|a,h=n<0?-1:n<<3|f,w=g?h:d,M=g?d:n>=0&&!p?h:-1;for(let m=w;m>=0;){t:{let b=m>>3,A=m&7,k=(t-17)/4,y=this.tmp8;y.fill(0,0,t*t);for(let S=0;S<3;S++){let X=S===1?t-7:0,H=S===2?t-7:0;for(let F=-1;F<8;F++)for(let j=-1;j<8;j++){let V=X+j,Z=H+F;V>=0&&Z>=0&&V<t&&Z<t&&(y[Z*t+V]=1)}}let P=this.setAlignments(k),B=this.tmp8;for(let S=0;S<P;S++)for(let X=0;X<P;X++){let H=B[X],F=B[S];if(!y[F*t+H])for(let j=-2;j<=2;j++)for(let V=-2;V<=2;V++)y[(F+j)*t+H+V]=1}for(let S=0;S<t;S++)y[6*t+S]=1,y[S*t+6]=1;for(let S=0;S<=8;S++)y[S*t+8]=1,y[8*t+S]=1,S<8&&(y[8*t+t-1-S]=1,y[(t-1-S)*t+8]=1);if(k>=7)for(let S=0;S<18;S++){let X=t-11+S%3,H=S/3|0;y[H*t+X]=1,y[X*t+H]=1}let E=this.codewords,x=Ft[k-1],v=8*x,O=this.grid,C=0,R=0,$=-1,L=t-1;for(let S=t-1;S>0;S-=2){S===6&&(S=5);let X=0,H=0;for(let j=0;j<12;j++)X|=(Ht(S,j)>>A&1)<<j,H|=(Ht(S-1,j)>>A&1)<<j;let F=L%12;for(;;){let j=L*t;for(let V=0;V<2;V++){let Z=S-V;y[j+Z]||(C<v&&(R=R<<1|O[j+Z]^(V?H:X)>>F&1,(C&7)===7&&(E[C>>3]=R,R=0)),C++)}if(L+$<0||L+$>=t)break;L+=$,F+=$,F<0?F=11:F===12&&(F=0)}$=-$}let _=Lt[b],I=ne[_][k-1],U=oe[_][k-1],z=Math.floor(x/U)-I,G=U-x%U,Q=0,D=I,Y=2*I+1,K=3*I+2,st=4*I+3,tt=z+I,W=y,q=0;for(let S=0;S<2;S++)for(let X=0;X<(S?I:z+1);X++)for(let H=0;H<U;H++){let F=tt+ +(H>=G);if(!S&&X>=F-I)continue;let j=st+H*tt+Math.max(0,H-G);W[j+(S?F-I:0)+X]=E[q++]}let rt=x-I*U,ct=E;q=0;for(let S=0;S<U;S++){let X=st+S*tt+Math.max(0,S-G),H=tt+ +(S>=G),F=!1;e:{let V=re(I).mul32,Z=this.remainder,et=I+3>>2,ut=et-1;Z.fill(0,0,et);for(let T=0;T<H;T++){let nt=(W[X+T]^Z[0]&255)*et;for(let ft=0;ft<ut;ft++)Z[ft]=(Z[ft]>>>8|Z[ft+1]<<24)^V[nt+ft];Z[ut]=Z[ut]>>>8^V[nt+ut]}let vt=0;for(let T=0;T<et;T++)vt|=Z[T];if(!vt){F=!0;break e}for(let T=0;T<I;T++)y[K+T]=Z[T>>2]>>(T&3)*8&255;for(let T=0;T<I;T++){let nt=0;for(let ft=0;ft<I;ft++)nt=yt(nt,Ut[T])^y[K+ft];y[Q+T]=yt(nt,Ut[255-T*I%255])}y.fill(0,D,D+I+1),y.fill(0,Y,Y+I+1),y[D]=1,y[Y]=1;let mt=1,Mt=1,ot=0,J=1,at=1;for(let T=0;T<I;T++){let nt=y[Q+T];for(let dt=1;dt<=ot;dt++)nt^=yt(y[D+dt],y[Q+T-dt]);if(!nt){J++;continue}let ft=yt(nt,_t(at)),bt=Math.max(mt,Mt+J);for(let dt=0;dt<bt;dt++)y[K+dt]=(dt<mt?y[D+dt]:0)^(dt>=J&&dt-J<Mt?yt(ft,y[Y+dt-J]):0);2*ot<=T?(y.copyWithin(Y,D,D+mt),Mt=mt,ot=T+1-ot,at=nt,J=1):J++,y.copyWithin(D,K,K+bt),mt=bt}for(;mt>1&&!y[D+mt-1];)mt--;let ht=mt-1;if(!ht||2*ht>I)break e;let gt=Y;y.fill(0,gt,gt+I);for(let T=0;T<mt;T++)for(let nt=0;T+nt<I;nt++)y[gt+T+nt]^=yt(y[D+T],y[Q+nt]);let pt=K,lt=0;for(let T=1;T<256&&lt<ht;T++)pe(y,D,mt,T)||(y[pt+lt++]=_t(T));if(lt!==ht)break e;for(let T=0;T<lt;T++){let nt=y[pt+T],ft=H-1-Dt[nt];if(ft<0)break e;let bt=_t(nt),dt=1;for(let Ot=0;Ot<lt;Ot++)T!==Ot&&(dt=yt(dt,1^yt(y[pt+Ot],bt)));W[X+ft]^=yt(pe(y,gt,I,bt),_t(dt))}F=!0}if(!F){s=it.rs;break t}let j=X+H-I;for(let V=X;V<j;V++)ct[q++]=W[V]}s=this.decodePayload(ct,rt,k)}if(!(s instanceof Error))break;m=m===w?M:-1}}return s}projectQuad(t,s,o,r,i,c,n){let{W:a,H:f,d:u,cut:l,sh:p,bw:g}=t,d=this.grid,h=this.invertedProjection,w=s[0],M=s[1],m=s[2],b=s[3],A=s[4],k=s[5],y=s[6],P=s[7],B=s[8];for(let E=c;E<n;E++){let x=E+.5,v=M*x,O=A*x,C=P*x;for(let R=r;R<i;R++){let $=R+.5,L=y*$+C+B,_=Math.floor((w*$+v+m)/L),I=Math.floor((b*$+O+k)/L),U=0;_>=0&&I>=0&&_<a&&I<f&&(U=u[I*a+_]<=l[(I>>p)*g+(_>>p)]!==h?1:0),d[E*o+R]=U}}}projectMap(t,s,o){let r=this.timing(t,s,o);return r&&this.projectQuad(t,s,o,0,o,0,o),r?this.decodeGrid(o):it.timing}confirm(t,s,o){let r=this.timing(t,s,o);if(r){for(let i=0;i<18;i++){let c=o-11+i%3,n=i/3|0;this.grid[n*o+c]=this.read(t,s,c+.5,n+.5),this.grid[c*o+n]=this.read(t,s,n+.5,c+.5)}r=fe(this.grid,o)}return r}projectWith(t,s,o){let r=s.inverted;this.invertedProjection=r;let i=t.plane,c=s,n=t.context,a=it.dimension;t:{let{tl:f,tr:u,bl:l}=c,p=(f.ms+u.ms+l.ms)/3,g=Math.min(f.ms,u.ms,l.ms),d=Math.max(f.ms,u.ms,l.ms),h=u.x-f.x,w=u.y-f.y,M=l.x-f.x,m=l.y-f.y,b=Math.abs(h*m-w*M),A=Math.max(Math.abs(w),Math.abs(m)),k=f.ms+u.ms+l.ms-g-d,y=A>0&&k>0?b/(A*k)+7:1/0,P=Kt(f,u),B=o?P/o+7:d>10/9*g?P*2/(f.ms+u.ms)+7:y,E=we(B),x=A>0&&p>0?b/(A*p)+7:1/0,v=we(x);for(let O=0;O<4;O++){let C=O===0?E:O===1?v:O===2?E-4:E+4,R=O===1?x:B;if(O>0&&C===E||O>1&&C===v||C<21||C>177||Math.abs(C-R)>6)continue;this.decodedSize=C,this.reserve(C);let $=1-(3.5-.5)/(C-7),L=f.x+(u.x-f.x+l.x-f.x)*$,_=f.y+(u.y-f.y+l.y-f.y)*$,I=!1;if(C>=25)if(r||!this.perspective(c,c.tl.ms,c.tr.ms,c.bl.ms))I=this.findBasicAlign(t,L,_,p);else{let z=u.x+l.x-2*f.x,G=u.y+l.y-2*f.y,Q=(z*(L-f.x)+G*(_-f.y))/(z*z+G*G),D=this.map,Y=(D[6]+D[7])*Q+D[8],K=((D[0]+D[1])*Q+D[2])/Y-L,st=((D[3]+D[4])*Q+D[5])/Y-_;if(K*K+st*st<=9*p*p)I=this.findBasicAlign(t,L,_,p);else{let tt=Qt(t,f),W=Qt(t,u),q=Qt(t,l);if(tt&&W&&q&&this.perspective(c,tt,W,q)){let rt=3/(1-Q);I=this.searchAlign(i,D,Q,rt,0,0,1,!1)}}}a=it.alignment;let U=I?2:1;for(let z=0;z<U;z++){let G=!z&&I,Q=G?this.alignPoint.x:L,D=G?this.alignPoint.y:_,Y=n.opts.pointsOnDetect?{x:Q,y:D}:void 0;if(n.opts.pointsOnDetect){let tt=C-6.5,W=G?[{point:this.alignPoint,x:tt,y:tt}]:[];this.report(c,Y,W,p,C,n)}let K=this.map;this.mapFinderQuad(K,C,c,Q,D);let st=(C-17)/4;if(st<7){if(a=this.projectMap(i,K,C),!(a instanceof Error)||this.upgrade(i,K,n)&&(a=this.projectMap(this.finePlane,this.to,C),!(a instanceof Error)))break t}else{let tt=this.upgrade(i,K,n),W=tt?this.finePlane:i,q=tt?this.to:K,rt=this.confirm(W,q,C);if(!rt&&tt&&(rt=this.confirm(i,K,C)),rt){e:{let S=W===this.finePlane?tt:1,X=(S-1)/2,H=this.setAlignments(st),F=this.tmp8,j=this.tmp64,V=this.tmp64,Z=F[H-1],et=.5,ut=0,vt=0,mt=0,Mt=!1;for(let ot=0;ot<H;ot++)for(let J=0;J<H;J++){let at=F[J],ht=F[ot],gt=at===6&&(ht===6||ht===Z)||at===Z&&ht===6,pt=(ot*H+J)*2;if(!gt&&this.searchAlign(W,q,et,1,at,ht,et,!0)){let lt=98+ut*4;V[lt]=this.alignPoint.x,V[lt+1]=this.alignPoint.y,V[lt+2]=at+et,V[lt+3]=ht+et,ut++,at===Z&&ht===Z&&(Mt=!0,vt=this.alignPoint.x,mt=this.alignPoint.y),j[pt]=this.alignPoint.x,j[pt+1]=this.alignPoint.y}else{let lt=Tt(q,at+et,ht+et);j[pt]=lt.x,j[pt+1]=lt.y}}if(!ut){a=it.alignment;break e}for(let ot=0;ot<H-1;ot++)for(let J=0;J<H-1;J++){let at=F[J],ht=F[J+1],gt=F[ot],pt=F[ot+1],lt=(ot*H+J)*2,T=lt+2,nt=((ot+1)*H+J)*2,ft=nt+2,bt=this.map;Ct(this.from,at+et,gt+et,ht+et,gt+et,ht+et,pt+et,at+et,pt+et),Ct(this.to,j[lt],j[lt+1],j[T],j[T+1],j[ft],j[ft+1],j[nt],j[nt+1]),this.mapQuad(bt),this.projectQuad(W,bt,C,J?at:0,J===H-2?C:ht,ot?gt:0,ot===H-2?C:pt)}if(n.opts.pointsOnDetect){let ot=[];for(let J=0;J<ut;J++){let at=98+J*4;ot.push({point:{x:(V[at]-X)/S,y:(V[at+1]-X)/S},x:V[at+2],y:V[at+3]})}this.report(c,Mt?{x:(vt-X)/S,y:(mt-X)/S}:Y,ot,p,C,n)}a=this.decodeGrid(C)}if(!(a instanceof Error)||(a=this.projectMap(W,q,C),!(a instanceof Error))||tt&&(a=this.projectMap(i,K,C),!(a instanceof Error)))break t}else a=it.version}}}}return this.invertedProjection=!1,a}*scan(t){if(!this.staged)throw new Error("expected addImage before decode");let s=this.layers;this.points=void 0;let o=it.finder;if(!this.resized){for(let r=1;r<s.length;r++){let i=s[r];if(!i.used)break;let c=s[r-1].luma,n=i.luma,a=s[r-1].width,f=t?64:i.height;for(let u=0;u<i.height;u+=f)Bt.resize(c,n,a,i.width,u,Math.min(i.height,u+f)),t&&u+f<i.height&&(this.retryStart+=yield)}this.resized=!0}t:for(let r=!0;;r=!1){let i=!1;for(let c=s.length-1;c>=0;c--){if(!r&&(!this.retries||this.timeLimit!==1/0&&Date.now()-this.retryStart>=this.timeLimit))break t;let n=s[c];if(!n.used||!n.search)continue;if(!n.found){let d=n.blockHeight,h=t?16:d;for(let m=0;m<d;m+=h)Bt.blocks(n,m,Math.min(d,m+h)),t&&m+h<d&&(this.retryStart+=yield);n.bitmap.fill(0,0,n.words*n.height);for(let m=0;m<d;m+=h)Bt.bitmap(n,m,Math.min(d,m+h)),t&&m+h<d&&(this.retryStart+=yield);this.opts.imageOnBitmap&&this.opts.imageOnBitmap(ae(n.width,n.height,(m,b)=>de(n,m,b))),n.patternCount=0;let M=t?32:n.height;for(let m=0;m<n.height;m+=M)Bt.find(n,m,Math.min(n.height,m+M)),t&&m+M<n.height&&(this.retryStart+=yield);n.found=!0}let a;if(r){this.exclude(n);let d=this.pickPolarity(n,0),h=this.pickPolarity(n,1);if(d||h){let w=this.tmp64,M=n.patterns,m=0;if(h){let P=d?M[w[0]*4+3]+M[w[1]*4+3]+M[w[2]*4+3]:0,B=M[w[4]*4+3]+M[w[5]*4+3]+M[w[6]*4+3];(!d||(w[7]+.1)*P<(w[3]+.1)*B)&&(m=1)}let b=m*4,A=w[b]|0,k=w[b+1]|0,y=w[b+2]|0;n.pickSum=A+k+y,n.pickLo=Math.min(A,k,y),n.pickHi=Math.max(A,k,y),a=this.makeTriple(n,A,k,y),a.inverted=m===1}}else{e:{if(n.setsReady)break e;n.setsReady=!0,n.setCount=0,n.setCursor=0;let h=0;for(let b=0;b<n.patternCount;b++)n.inverted[b]&2||h++;if(h<3)break e;let w=n.patterns,M=this.tmp32,m=h>5;for(let b=0;b<n.patternCount-2;b++){t&&b&&!(b&7)&&(this.retryStart+=yield);let A=n.inverted[b];if(A&2)continue;let k=!!(A&1),y=b*4,P=w[y+2]*177*1.5,B=P*P,E=0;for(let x=b+1;x<n.patternCount;x++){let v=n.inverted[x];if(v&2||!!(v&1)!==k)continue;let O=x*4,C=Math.min(w[y+2],w[O+2]),R=Math.max(w[y+2],w[O+2]);if(m&&R>2.4*C+2/7)continue;let $=w[y]-w[O],L=w[y+1]-w[O+1],_=$*$+L*L;if(_>B)continue;let I=_/w[O+3];E=this.retain(x,I,E,15)}for(let x=0;x<E-1;x++){let v=M[x],O=v*4,C=xt(w,y,O);for(let R=x+1;R<E;R++){let $=M[R],L=$*4,_=xt(w,O,L),I=xt(w,y,L),U=Math.min(C,_,I),z=Math.max(C,_,I),G=C+_+I-U-z;if(!U||!G||m&&(U>4*G||G>4*U))continue;let Q=Math.sqrt(U),D=Math.sqrt(G),Y=(Q+D)/(2*((w[y+2]+w[O+2]+w[L+2])/3))+7;if(Y<21*.8||Y>177*1.5)continue;let K=(U+G-z)/(2*Math.sqrt(U*G));if(m&&Math.abs(K)>.5)continue;let st=w[y+3]+w[O+3]+w[L+3],tt=(Q+D+Math.abs(Q-D))/st;n:{let W=n.sets,q=n.setCount;if(q<256)n.setCount++;else{if(tt>=W[0])break n;q=0}let rt=q*5;for(W[rt]=tt,W[rt+1]=+k,W[rt+2]=b,W[rt+3]=v,W[rt+4]=$;q;){let ct=q-1>>1;if(W[ct*5]>=W[q*5])break n;Zt(n,ct,q),q=ct}me(n,n.setCount)}}}}for(let b=n.setCount-1;b>0;b--)Zt(n,0,b),me(n,b)}let d=n.sets;for(;n.setCursor<n.setCount;){let h=n.setCursor++*5,w=d[h+2]|0,M=d[h+3]|0,m=d[h+4]|0;if(!(n.inverted[w]&2||n.inverted[M]&2||n.inverted[m]&2)&&!(w+M+m===n.pickSum&&Math.min(w,M,m)===n.pickLo&&Math.max(w,M,m)===n.pickHi)){a=this.makeTriple(n,w,M,m),a.inverted=!!d[h+1];break}}}if(!a){t&&(this.retryStart+=yield);continue}!r&&this.retries!==1/0&&this.retries--,i=!0;let f=!this.blocked&&Math.abs(a.tr.y-a.tl.y)>Math.abs(a.tr.x-a.tl.x)?ue(n,a.tl,a.tr,a.inverted):0,u=!!(f&&Kt(a.tl,a.tr)/f+7>=45);u&&(Yt(n,a.tl,a.inverted),Yt(n,a.tr,a.inverted),Yt(n,a.bl,a.inverted),he(n,a),f=ue(n,a.tl,a.tr,a.inverted));let l=this.projectWith(n,a,f);l instanceof Error&&!u&&he(n,a)&&(l=this.projectWith(n,a,f));let p=n.context.opts,g=l;if(!(l instanceof Error)){p.imageOnResult&&p.imageOnResult(ae(this.decodedSize,this.decodedSize,(b,A)=>this.grid[A*this.decodedSize+b]));let d=3.5/(this.decodedSize-7),h=n.patterns,w=4*a.tlIndex,M=4*a.trIndex,m=4*a.blIndex;h[w]=a.tl.x,h[w+1]=a.tl.y,h[w+2]=a.trIndex,h[w+3]=a.blIndex,h[M]=a.tr.x,h[M+1]=a.tr.y,h[M+2]=d,h[m]=a.bl.x,h[m+1]=a.bl.y,n.inverted[a.tlIndex]&2||this.blocked++,n.inverted[a.trIndex]&2||this.blocked++,n.inverted[a.blIndex]&2||this.blocked++,n.inverted[a.tlIndex]|=6,n.inverted[a.trIndex]|=10,n.inverted[a.blIndex]|=10;for(let b of s)b.found&&this.exclude(b);this.points&&this.opts.pointsOnDetect?.(this.points,g)}if(!(g instanceof Error))return g;o=g,t&&(this.retryStart+=yield)}if(!r&&!i)break}return this.points&&this.opts.pointsOnDetect?.(this.points,o),o}*walk(t,s){this.retryStart=Date.now(),this.retries=this.effort===1/0?1/0:this.effort-1;let o=[];for(;;){let r=yield*this.scan(t);if(o.push(r),!s||r instanceof Error)return o;t&&(this.retryStart+=yield)}}decode(t=!1){this.beginOperation();try{return Ge(this.walk(!1,t))}finally{this.endOperation()}}async decodeAsync(t=!1){this.beginOperation();try{return await Xe(this.walk(!0,t),this.timeLimit)}finally{this.endOperation()}}},Ye=(e,t={})=>{xe(t),Me(e,t.format);let s=new Jt({...t,maxSize:{height:e.height,width:e.width}});try{s.addImage(e,t.format);let o=s.decode()[0];if(o instanceof Error)throw new Error(o.message);return o}finally{s.clean()}};var Ae=Ye;window.readQR=(e,t,s)=>{try{return Ae({width:t,height:s,data:e})||""}catch{return""}};})();
 </script>
 </body>
 </html>
