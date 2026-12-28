@@ -67,7 +67,6 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
   background:rgba(4,7,12,.88);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:0 6px;
   font-weight:900;font-size:var(--asz,11px);color:#fff;white-space:nowrap;line-height:1.55}
 .atkb.up{color:var(--atkup)} .atkb.dn{color:var(--atkdn)}
-.stbs{position:absolute;top:2%;left:5%;font-size:10px;line-height:1.1;display:flex;flex-direction:column}
 .crown{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-size:12px}
 
 /* decks */
@@ -290,22 +289,34 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 @keyframes usedB{0%,100%{opacity:.25}50%{opacity:.7}}
 .ecard.blocked{opacity:.4}
 .edghost{position:fixed;left:0;top:0;margin:0;pointer-events:none;z-index:80;transform:translate(-50%,-60%) scale(1.08);opacity:.92}
-.cube{display:flex;gap:3px;align-items:center;flex:none}
-.cube .pips{display:flex;gap:2px}
-.cube i{width:6px;height:10px;background:#242E3E;border:1px solid #38455C;border-radius:2px;display:block;transition:background .2s}
-.cube i.on{background:linear-gradient(180deg,#FFE08A,#E0A020);border-color:#FFD166;box-shadow:0 0 5px rgba(255,200,87,.75)}
-.cube b{font-size:11.5px;font-weight:900;color:#6B7688;min-width:24px;text-align:right;letter-spacing:-.02em}
-.cube b.has{color:var(--gold)}
-.cube.pop b{animation:cubP .5s ease}
-@keyframes cubP{0%{transform:scale(1)}40%{transform:scale(1.45);color:#fff}100%{transform:scale(1)}}
-/* リーダーチップ上のキューブ数 */
 .limbadge{position:absolute;top:-6px;left:-4px;z-index:6;background:rgba(6,10,16,.94);
   border:1.5px solid #F2DC94;color:#F2DC94;border-radius:9px;padding:0 4px;
   font-size:9.5px;font-weight:900;line-height:1.5;box-shadow:0 2px 6px rgba(0,0,0,.6)}
-.cubebadge{position:absolute;bottom:-6px;right:-4px;z-index:6;background:rgba(6,10,16,.94);
-  border:1.5px solid var(--gold);color:var(--gold);border-radius:9px;padding:0 4px;
-  font-size:9.5px;font-weight:900;line-height:1.5;white-space:nowrap;
-  box-shadow:0 2px 6px rgba(0,0,0,.6)}
+/* 状態異常の間ずっと出す、控えめな演出（色はかかった時の演出と同じ。コマの輪の内側だけに出す）。長さはどれも60秒を割り切れる値にして、盤面を描き直しても動きがずれないようにする */
+.ail{position:absolute;inset:0;border-radius:50%;overflow:hidden;isolation:isolate;pointer-events:none}.ail::before{content:'';position:absolute;inset:0;border-radius:50%;animation:ailRim 3s ease-in-out infinite;animation-delay:var(--t)}
+.ail i{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;opacity:0;animation-iteration-count:infinite;animation-delay:calc(var(--t) - var(--k))}
+@keyframes ailRim{0%,100%{opacity:.68}50%{opacity:1}}
+.ail.burn{--s:58%}.ail.burn::before{background:radial-gradient(circle closest-side,rgba(110,20,0,0) 52%,rgba(178,34,4,.56) 86%,rgba(112,16,0,.86)),radial-gradient(130% 96% at 50% 116%,rgba(255,120,36,.95),rgba(236,66,12,.72) 46%,rgba(150,26,0,.2) 74%,rgba(130,22,0,0) 90%);animation-name:ailEmber}
+@keyframes ailEmber{0%,100%{opacity:.7}18%{opacity:1}34%{opacity:.78}52%{opacity:.96}70%{opacity:.66}86%{opacity:.92}}
+.ail.burn::after{content:'';position:absolute;inset:0;background:radial-gradient(circle 1.6px at 22% 74%,#FFD08A 40%,rgba(255,130,40,0)),radial-gradient(circle 1.3px at 78% 66%,#FFC070 40%,rgba(255,120,30,0)),radial-gradient(circle 1.4px at 61% 58%,#FFB45E 40%,rgba(255,120,30,0));opacity:0;animation:ailSpark 2.5s linear infinite;animation-delay:var(--t)}
+@keyframes ailSpark{0%{opacity:0;transform:translateY(16%)}20%{opacity:1}65%{opacity:.8}100%{opacity:0;transform:translate(3%,-46%)}}
+.ail.burn i{background:radial-gradient(circle closest-side,rgba(98,89,84,.95),rgba(66,59,56,.74) 48%,rgba(36,33,32,0));animation-name:ailSmoke;animation-duration:4s;animation-timing-function:linear}
+.ail.burn i:nth-child(1){--k:0s;--a:-52%;--b:-26%}.ail.burn i:nth-child(2){--k:1.35s;--a:50%;--b:24%}.ail.burn i:nth-child(3){--k:2.7s;--a:-6%;--b:36%}
+@keyframes ailSmoke{0%{opacity:0;transform:translate(var(--a),58%) scale(.5)}20%{opacity:.82}62%{opacity:.6}100%{opacity:0;transform:translate(var(--b),-84%) scale(1.25)}}
+.ail.antiheal{--s:70%}.ail.antiheal::before{background:radial-gradient(circle closest-side,rgba(14,66,38,.12) 34%,rgba(20,92,52,.62) 82%,rgba(8,50,27,.88))}
+.ail.antiheal i{background:radial-gradient(circle closest-side,rgba(46,134,82,.86),rgba(22,90,53,.62) 48%,rgba(9,46,27,0));animation-name:ailDrift;animation-duration:6s;animation-timing-function:ease-in-out}
+.ail.antiheal i:nth-child(1){--k:0s;--a:-62%;--b:58%;--y:34%}.ail.antiheal i:nth-child(2){--k:2.1s;--a:60%;--b:-56%;--y:4%}.ail.antiheal i:nth-child(3){--k:4.1s;--a:-56%;--b:60%;--y:-32%}
+@keyframes ailDrift{0%{opacity:0;transform:translate(var(--a),var(--y))}35%,65%{opacity:.68}100%{opacity:0;transform:translate(var(--b),var(--y))}}
+.ail.poison{--s:50%}.ail.poison::before{background:radial-gradient(circle closest-side,rgba(120,44,214,.08) 36%,rgba(150,64,240,.6) 82%,rgba(98,26,190,.88))}
+.ail.poison i{background:radial-gradient(circle closest-side,rgba(204,128,255,.88),rgba(142,58,232,.64) 46%,rgba(70,20,132,0));animation-name:ailSwirl;animation-duration:5s;animation-timing-function:linear}
+.ail.poison i:nth-child(1){--k:0s;--r:-90deg}.ail.poison i:nth-child(2){--k:1.7s;--r:30deg}.ail.poison i:nth-child(3){--k:3.35s;--r:150deg}
+@keyframes ailSwirl{0%{opacity:0;transform:rotate(var(--r)) translateX(84%) scale(1.1)}22%{opacity:.8}72%{opacity:.66}100%{opacity:0;transform:rotate(calc(var(--r) + 170deg)) translateX(12%) scale(.5)}}
+@media (prefers-reduced-motion:reduce){.ail::before,.ail::after,.ail i{animation:none!important}.ail i{opacity:.45;transform:translate(var(--a,0),var(--y,20%))}}
+/* キューブ：リーダーのコマの右下（輪の外側で、右下の矢印と攻撃力の数字に重ならない所）。2つ以上なら右に数 */
+.cubebadge{position:absolute;left:75%;top:63.5%;z-index:6;width:1.2em;text-align:center;white-space:nowrap;pointer-events:none;font-size:clamp(12px,17cqw,20px);line-height:1.15;filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))}
+.cubebadge b{position:absolute;left:1.3em;bottom:0;font-size:.84em;font-weight:900;color:#fff;line-height:1;text-shadow:0 0 2px #000,0 0 2px #000,0 0 3px #000,0 1px 3px #000}
+.cubebadge.pop{animation:cubP .5s ease}
+@keyframes cubP{0%,100%{transform:scale(1)}40%{transform:scale(1.4)}}
 /* ビームオーバーレイ */
 .bwrap{position:relative}
 /* 盤面を広げる：盤面の枠が残りの高さを全部使い、その中で盤面を最大に。下の行（HPバー・手札・退出）は画面下へ */
@@ -1085,7 +1096,7 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
     <div class="b-pl op" id="plOp"><span class="ic" id="plOpI"></span><div class="tx"><span class="tg" id="plOpT"></span><b id="cpuName">CPU</b></div></div></div>
   <div class="row lrow"><span class="turnpill" id="cPill">後攻</span>
     <div class="hpw"><div class="hpbar" id="cBar"><div class="hpfill" id="cHp" style="background:#9DDB2E"></div></div><b class="lprot" id="cPr"></b></div>
-    <b id="cHpN" style="font-size:13px;min-width:36px;text-align:right"></b><span class="cube" id="cCube"></span></div>
+    <b id="cHpN" style="font-size:13px;min-width:36px;text-align:right"></b></div>
   <div class="panel" id="infoBar"><div class="artmap" id="infoArt"></div>
     <div class="txt"><div class="l1" id="infoL1"></div><div class="l2" id="infoL2"></div></div></div>
   <div class="bwrap" id="bwrap"><div class="board" id="board"></div>
@@ -1100,7 +1111,7 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
   <div id="cMsg"></div>
   <div class="row lrow"><span class="turnpill" id="pPill">先攻</span>
     <div class="hpw"><div class="hpbar" id="pBar"><div class="hpfill" id="pHp" style="background:#9DDB2E"></div></div><b class="lprot" id="pPr"></b></div>
-    <b id="pHpN" style="font-size:13px;min-width:36px;text-align:right"></b><span class="cube" id="pCube"></span></div>
+    <b id="pHpN" style="font-size:13px;min-width:36px;text-align:right"></b></div>
   <div class="msg" id="bMsg" style="height:14px;overflow:hidden"></div>
   <div id="handBox">
     <div class="hand" id="hand"></div></div>
@@ -1445,7 +1456,7 @@ const ASK=[
 {k:'a037',b:'ask',n:'波乗りジェニー・ハーミット',r:'S',hp:400,atk:400,a:['N','NE','SE'],t:'n',sk:'登場：強化ドリンクを３つおく(飲むと攻撃力１００アップ、プロテクター１００プラス)',e:{tr:'deploy',ops:[{op:'drinkPut',n:3}]},fbn:'ノリノリ　ヤドルフィンスルー',fb:'強化ドリンクを４つおく(飲むと攻撃力１００アップ、プロテクター１００プラス)',f:{ops:[{op:'drinkPut',n:4}]}},
 {k:'a038',b:'ask',n:'ビーチフラッグ馬鹿　KABA',r:'S',hp:500,atk:200,a:['N','NE','S','SW','NW'],t:'n',sk:'登場：自分のマスを含む、周囲のすべての強化ドリンクを飲む(飲むと攻撃力１００アップ、プロテクター１００プラス)',e:{tr:'deploy',ops:[{op:'drinkTake'}]},fbn:'血と汗のライフセービング',fb:'強化ドリンクを４つおく(飲むと攻撃力１００アップ、プロテクター１００プラス)',f:{ops:[{op:'drinkPut',n:4}]}},
 {k:'a039',b:'ask',n:'ぼーっディビルダー　ミーア',r:'S',hp:600,atk:200,a:['N','NE','SE','S','W','NW'],t:'n',sk:'登場：登場したマスに強化ドリンクがあるとき攻撃力２００アップ(飲むと攻撃力１００アップ、プロテクター１００プラス)',e:{tr:'onDrinkCell',ops:[{op:'b',tg:'self',v:200}]},fbn:'キレキレバリバリプロテイン',fb:'強化ドリンクを４つおく(飲むと攻撃力１００アップ、プロテクター１００プラス)',f:{ops:[{op:'drinkPut',n:4}]}},
-{k:'a040',b:'ask',n:'性悪ストローカー　ヴァルチャ',r:'S',hp:400,atk:300,a:['N','NE','E','W','NW'],t:'n',sk:'登場：ＨＰが３００以下の敵メンバー１体に３００ダメージ',e:{tr:'deploy',ops:[{op:'d',tg:'eM',n:1,v:300}]},fbn:'ルール順守のボディ・ショット',fb:'敵リーダーに４００ダメージ',f:{ops:[{op:'d',tg:'eL',v:400}]}},
+{k:'a040',b:'ask',n:'性悪ストローカー　ヴァルチャ',r:'S',hp:400,atk:300,a:['N','NE','E','W','NW'],t:'n',sk:'登場：ＨＰが３００以下の敵メンバー１体に３００ダメージ',e:{tr:'deploy',ops:[{op:'d',tg:'eM',n:1,v:300,filt:'hpLE300'}]},fbn:'ルール順守のボディ・ショット',fb:'敵リーダーに４００ダメージ',f:{ops:[{op:'d',tg:'eL',v:400}]}},
 {k:'a041',b:'ask',n:'射撃場の貴公子　ジェイド',r:'S',hp:100,atk:400,a:['E','W','NW'],t:'n',sk:'味方ターン終了：JPの味方メンバーがいるとＨＰが８００になる',e:{tr:'turnEndAlly',cond:{allyBrand:'jp'},ops:[{op:'setHpMax',tg:'self',v:800}]},fbn:'フィールドトラップで腕試し',fb:'すべてのメンバーを移動させる',f:{ops:[{op:'mv',tg:'anyMS'}]}},
 {k:'a042',b:'ask',n:'ロードレーサー　ダルメッシ',r:'S',hp:500,atk:200,a:['N','NE','W','NW'],t:'n',sk:'選択：選択したメンバー１体を移動させる',e:{tr:'deploy',ops:[{op:'mv',tg:'anyM',n:1,sel:1}]},fbn:'ツール・ド・フクラハギ',fb:'すべてのメンバーを移動させる',f:{ops:[{op:'mv',tg:'anyMS'}]}},
 {k:'a043',b:'ask',n:'チアフルリーダー　ムーたん',r:'S',hp:500,atk:100,a:['N','NE','NW'],t:'n',sc:'moo',sk:'登場：味方メンバー１体にダブルを与える(２回攻撃をする)',e:{tr:'deploy',ops:[{op:'dbl',tg:'aMall',n:1}]},fbn:'ビクトリービクトリー',fb:'手番が終わるまで味方メンバー１体にダブルを与える',f:{ops:[{op:'dbl',tg:'aMall',n:1,dur:'teban'}]}},
@@ -1608,7 +1619,7 @@ const JP=[
 {k:'j088',b:'jp',n:'クレア・ロー　ｗａｙ　ｔｏ　ｗｏｒｋ',r:'US',hp:900,atk:200,a:['N','E','SE','S','SW','W','NW'],t:'n',sc:'clea',sk:'登場：すべてのメンバーに４００ダメージ',e:{tr:'deploy',ops:[{op:'d',tg:'anyM',v:400}]},fbn:'即決の判例　４００略式',fb:'すべての敵メンバーをクリーンし、４００ダメージ',f:{ops:[{op:'clean',tg:'eMall'},{op:'d',tg:'eMall',v:400}]}},
 {k:'j089',b:'jp',n:'Ｇｌａｍ　Ｐｒｉｎｃｅｓｓ　スズカ',r:'US',hp:1000,atk:200,a:['N','NE','E','SE','S','SW','NW'],t:'n',sk:'受けたダメージぶん攻撃力アップ',e:{tr:'selfDmgBuff'},fbn:'Ｕｌｔｉｍａｔｅ　Ｖｉｃｔｏｒｙ　プロテクター',fb:'味方リーダーにプロテクター７００プラス',f:{ops:[{op:'pr',tg:'aL',v:700}]}},
 {k:'j090',b:'jp',n:'偏執長　トゥルー・ゴシップ',r:'US',hp:800,atk:200,a:['N','NE','S','SW','W','NW'],t:'n',sk:'登場：すべての味方メンバーのリミットを２減らし、減らしたリミット数ぶん攻撃力２００アップ',e:{tr:'deploy',ops:[{op:'limDown',tg:'aMall',v:2},{op:'b',tg:'self',v:{limCut:200}}]},fbn:'不滅の免罪符　「表現の自由」',fb:'すべての味方メンバーのリミットを０にする',f:{ops:[{op:'limZero',tg:'aMall'}]}},
-{k:'j091',b:'jp',n:'チカ・ブラック・コクーン',r:'US',hp:600,atk:300,a:['N','NE','E','SW','W','NW'],t:'n',sk:'登場：すべてのメンバーに１００ダメージを与えそのダメージぶん味方リーダーにプロテクター１００プラス',e:{tr:'deploy',ops:[{op:'d',tg:'anyM',v:100},{op:'pr',tg:'aL',v:{hit:100}}]},fbn:'ＣＰＨＤＵ　Ｆａｎａｔｉｃ　ｖｅｒ．',fb:'すべてのメンバーに５００ダメージ、攻撃力５００アップ',f:{ops:[{op:'d',tg:'anyMS',v:500},{op:'b',tg:'self',v:500}]}},
+{k:'j091',b:'jp',n:'チカ・ブラック・コクーン',r:'US',hp:600,atk:300,a:['N','NE','E','SW','W','NW'],t:'n',sk:'登場：すべてのメンバーに１００ダメージを与えそのダメージぶん味方リーダーにプロテクター１００プラス',e:{tr:'deploy',ops:[{op:'d',tg:'anyM',v:100},{op:'pr',tg:'aL',v:{dealt:1}}]},fbn:'ＣＰＨＤＵ　Ｆａｎａｔｉｃ　ｖｅｒ．',fb:'すべてのメンバーに５００ダメージ、攻撃力５００アップ',f:{ops:[{op:'d',tg:'anyMS',v:500},{op:'b',tg:'self',v:500}]}},
 {k:'j092',b:'jp',n:'レインボー・パレット',r:'US',hp:600,atk:200,a:['N','NE','E','S','SW','W'],t:'n',sk:'登場：自分を含む、すべての味方ファイターにプロテクター５００を振り分ける',e:{tr:'deploy',ops:[{op:'prDist',tg:'aFallS',v:500}]},fbn:'筆殺ヒロイックペインティング',fb:'自分を含む、すべての味方ファイターにプロテクター６００を振り分ける',f:{ops:[{op:'prDist',tg:'aFallS',v:600}]}},
 {k:'j093',b:'jp',n:'リスク・デストロイヤー',r:'US',hp:900,atk:200,a:['N','NE','E','SE','S','SW','W'],t:'n',sk:'登場！何が出るかな！！！（ランダムでモノスゴイことが起こる）',e:{tr:'deploy',ops:[{op:'randOne',ops:[{op:'d',tg:'eL',v:500},{op:'b',tg:'self',v:200},{op:'pr',tg:'aFall',n:1,v:300},{op:'d',tg:'eMall',v:300},{op:'smDeck'},{op:'seq',ops:[{op:'ar',tg:'self',n:8},{op:'lg',tg:'self',dur:'perm'}]},{op:'st',tg:'eL',s:'burn'}]}]},fbn:'未加入者への最後通告',fb:'敵の手札３体をクリーンする（あらゆるスキルと効果を消す）',f:{ops:[{op:'cleanHand',side:'foe',n:3}]}},
 {k:'j094',b:'jp',n:'服飾のフィクサー　ウィッチ',r:'US',hp:900,atk:200,a:['N','E','S','SW','W','NW'],t:'n',sk:'すべてのＪＰの敵味方メンバーの攻撃力１００アップ',e:{tr:'auraBrand',brand:'jp',v:100},fbn:'針辣な最新モード',fb:'【選択】［すべての敵味方メンバーの攻撃力とＨＰを入れ替える］［味方リーダーのＨＰを１６００にする］',f:{choice:[{label:'すべての敵味方メンバーの攻撃力とHPを入れ替える',ops:[{op:'swapAH',tg:'anyMS'}]},{label:'味方リーダーのHPを1600にする',ops:[{op:'setHp',tg:'aL',v:1600}]}]}},
@@ -1734,7 +1745,7 @@ const J18=[
 {k:'h103',b:'j18',n:'異端なる求道者　七星',r:'US',hp:700,atk:300,a:['N','NE','E','SE','SW','W','NW'],t:'n',sk:'すべての十八番街の敵味方メンバーの攻撃力１００アップ',e:{tr:'auraBrand',brand:'j18',v:100},fbn:'二色に光る妖霊星',fb:'【選択】［味方リーダーのＨＰを８００回復］［味方デッキメンバーを２体呼ぶ］',f:{choice:[{label:'味方リーダーのHPを800回復',ops:[{op:'h',tg:'aL',v:800}]},{label:'味方デッキメンバーを2体呼ぶ',ops:[{op:'smDeck',cnt:2}]}]}},
 {k:'h104',b:'j18',n:'秘境の預言者 コトハ',r:'US',hp:800,atk:300,a:['N','NE','E','SE','SW','NW'],t:'n',sk:'味方ターン終了：自分が［敵陣］［自陣］にいるとき［敵陣］味方メンバー２体を「魂きつね」に変身させる［自陣］敵メンバー１体を味方の「こんこん」に変身させる',e:{tr:'turnEndAlly',zone:{foe:[{op:'tfTo',tg:'aMall',n:2,key:'h109'}],own:[{op:'tfTo',tg:'eM',n:1,key:'h117',mine:1}]}},fbn:'暗涙の幾星霜',fb:'味方リーダーの左右に「魂きつね」を呼ぶ、味方リーダーのＨＰを４００回復',f:{ops:[{op:'smSideKey',key:'h109'},{op:'h',tg:'aL',v:400}]}},
 {k:'h105',b:'j18',n:'猫磨　風靡',r:'US',hp:800,atk:100,a:A8H.slice(),t:'n',sk:'登場：「一刻ニャニャコロビ」を２体呼ぶ手番が終わるまで自分を含む、すべての味方メンバーの攻撃力２００',e:{tr:'deploy',ops:[{op:'sm',key:'h107',cnt:2},{op:'b',tg:'aMallS',v:200,dur:'teban'}]},fbn:'激励の猫磨乱舞',fb:'味方メンバーの数ぶん味方リーダーのＨＰを３００回復',f:{ops:[{op:'h',tg:'aL',v:{allyMem:300}}]}},
-{k:'h106',b:'j18',n:'十八番街の傾奇者　ゴドウ',r:'US',hp:700,atk:300,a:['N','NE','S','W'],t:'l',sk:'登場：味方メンバー数ぶん攻撃力１００アップ、プロテクター１００プラス、アーツを１増やす',e:{tr:'deploy',ops:[{op:'b',tg:'self',v:{allyMem:100}},{op:'pr',tg:'self',v:100},{op:'ar',tg:'self',n:1}]},fbn:'バカ親父の宝物',fb:'「十八番街のヤジ」を１体呼ぶ',f:{ops:[{op:'sm',key:'h007',cnt:1}]}},
+{k:'h106',b:'j18',n:'十八番街の傾奇者　ゴドウ',r:'US',hp:700,atk:300,a:['N','NE','S','W'],t:'l',sk:'登場：味方メンバー数ぶん攻撃力１００アップ、プロテクター１００プラス、アーツを１増やす',e:{tr:'deploy',ops:[{op:'b',tg:'self',v:{allyMem:100}},{op:'pr',tg:'self',v:{allyMem:100}},{op:'ar',tg:'self',v:{allyMem:1}}]},fbn:'バカ親父の宝物',fb:'「十八番街のヤジ」を１体呼ぶ',f:{ops:[{op:'sm',key:'h007',cnt:1}]}},
 {k:'h107',b:'j18',n:'一刻ニャニャコロビ',r:'T',hp:100,atk:100,a:A8H.slice(),t:'n',grp:'nyanya',nodeck:true,sk:'ターン終了：退場する',e:{tr:'turnEnd',ops:[{op:'killSelf'}]}},
 {k:'h108',b:'j18',n:'半刻ニャニャコロビ',r:'T',hp:100,atk:100,a:A8H.slice(),t:'n',grp:'nyanya',nodeck:true,sk:'手番終了：退場する',e:{tr:'tebanEnd',ops:[{op:'killSelf'}]}},
 {k:'h109',b:'j18',n:'魂きつね',r:'T',hp:700,atk:500,a:['N','NE','E','W','NW'],t:'n',nodeck:true,sk:'なし'},
@@ -2053,7 +2064,25 @@ function transform(g,f,key,toOwner){
 }
 
 //---------- damage / heal / status ----------
-function dmg(g,f,n,kind,src){
+// ダメージに反応する効果（ドレインと「味方リーダーがダメージを受けたとき」）。プロテクターへのダメージも通常のダメージと同じに数える（ゲーム全体の決まり）ので、
+// プロテクターで全部受けたときもここを通す。got＝プロテクターで減ったぶん＋減ったHP（残りHPを超えたぶんは含まない）
+function onDealt(g,f,got,kind,src){
+  if(got<=0) return;
+  // ドレイン: 与えたダメージぶん味方リーダーを回復
+  { const sd=skl(src);
+    if(sd&&sd.tr==='drain'&&src.owner!==f.owner) heal(g,lead(g,src.owner),got); }
+  // 自リーダーが被弾したときのトリガー。onLeaderDmg＝味方ターン中だけ、onLeaderNoFight＝ファイトダメージ以外ならいつでも
+  // 重複よけは陣営ごと（こちらの被弾で相手リーダーにダメージを返し、相手側の回復が動くことがあるため）
+  { const own=f.owner===g.act, nf=kind!=='fight', gk='_inLdr'+f.owner;
+    if(f.lead&&(own||nf)&&!g[gk]){
+      g[gk]=1;
+      for(const m of bySeq(g)){ if(!onBoard(g,m)) continue;
+        const me4=skl(m); if(!me4||m.owner!==f.owner) continue;
+        if((me4.tr==='onLeaderDmg'&&own)||(me4.tr==='onLeaderNoFight'&&nf)) fire(g,m,resolveOps(g,m,me4),{dmg:got},me4.tr); }
+      g[gk]=0;
+    } }
+}
+function dmg(g,f,n,kind,src){      // 戻り値＝実際に与えたダメージ。プロテクターで減ったぶんを含み、バリアで防がれたときは0、残りHPを超えたぶんは数えない
   if(!f||g.win||n<=0) return;
   // 味方ターン中はリーダー無敵（長靴を履いた決闘士）
   if(f.lead&&f.owner===g.act&&has(g,f.owner,'immuneOwnTurn')){ ev(g,'immune',{uid:f.uid}); return; }
@@ -2092,33 +2121,24 @@ function dmg(g,f,n,kind,src){
     if(red>0) n=Math.max(0,n-red);
     if(n<=0){ ev(g,'floor',{uid:f.uid}); return; } }
   if(f.barrier){ f.barrier=false; ev(g,'barrier',{uid:f.uid}); return; }
-  if(f.prot>0){ const a=Math.min(f.prot,n); f.prot-=a; n-=a; ev(g,'prot',{uid:f.uid,amt:a,kind});
+  let pa=0;
+  if(f.prot>0){ const a=pa=Math.min(f.prot,n); f.prot-=a; n-=a; ev(g,'prot',{uid:f.uid,amt:a,kind});
     // プロテクターが吸ったぶんも「受けたダメージ」として数える
     { const sd0=skl(f); if(sd0&&sd0.tr==='selfDmgBuff'&&a>0){ f.pB+=a; ev(g,'buff',{n:1,v:a,u:[f.uid]}); } }
-    if(n<=0)return; }
+    if(n<=0){ onDealt(g,f,pa,kind,src); return pa; } }
   if(f.lead&&has(g,f.owner,'hpFloor')){
     const fl=alive(g).filter(x=>x.owner===f.owner&&skl(x)&&skl(x).tr==='hpFloor')
       .reduce((a,x)=>Math.max(a,skl(x).v||100),0);
     if(f.hp-n<fl) n=Math.max(0,f.hp-fl);
-    if(n<=0){ ev(g,'floor',{uid:f.uid}); return; }
+    if(n<=0){ ev(g,'floor',{uid:f.uid}); onDealt(g,f,pa,kind,src); return pa; }
   }
+  const got=pa+Math.min(n,Math.max(0,f.hp));
   f.hp-=n; ev(g,'dmg',{uid:f.uid,amt:n,kind,lead:f.lead,owner:f.owner});
   { const sd2=skl(f); if(sd2&&sd2.tr==='selfDmgBuff'){ f.pB+=n; ev(g,'buff',{n:1,v:n,u:[f.uid]}); } }
-  // ドレイン: 与えたダメージぶん味方リーダーを回復
-  { const sd=skl(src);
-    if(sd&&sd.tr==='drain'&&src.owner!==f.owner) heal(g,lead(g,src.owner),n); }
-  // 自リーダーが被弾したときのトリガー。onLeaderDmg＝味方ターン中だけ、onLeaderNoFight＝ファイトダメージ以外ならいつでも
-  // 重複よけは陣営ごと（こちらの被弾で相手リーダーにダメージを返し、相手側の回復が動くことがあるため）
-  { const own=f.owner===g.act, nf=kind!=='fight', gk='_inLdr'+f.owner;
-    if(f.lead&&(own||nf)&&!g[gk]){
-      g[gk]=1;
-      for(const m of bySeq(g)){ if(!onBoard(g,m)) continue;
-        const me4=skl(m); if(!me4||m.owner!==f.owner) continue;
-        if((me4.tr==='onLeaderDmg'&&own)||(me4.tr==='onLeaderNoFight'&&nf)) fire(g,m,resolveOps(g,m,me4),{dmg:n},me4.tr); }
-      g[gk]=0;
-    } }
+  onDealt(g,f,got,kind,src);
   if(f.lead){ if(f.hp<=2000)g.fb[f.owner].on=true; if(f.hp<=0){f.hp=0;(g.dead=g.dead||{})[f.owner]=1;} }
-  else if(f.hp<=0){ removeFighter(g,f); } }
+  else if(f.hp<=0){ removeFighter(g,f); }
+  return got; }
 // メンバーの退場（撃破・強制退場 共通）
 function removeFighter(g,f,depth,fx){      // fx＝HPが0になったのではなく、効果で退場した
   if(!f||f.lead) return;   // リーダーは退場しない（HP0での敗北のみ）
@@ -2267,7 +2287,7 @@ function amount(g,src,v,ctx){
   if(typeof v==='number') return v;
   if(!v) return 0;
   if(v.link!=null) return (ctx.link||0)*v.link;
-  if(v.hit!=null) return (ctx.hit||0)*v.hit;          // 直前のダメージを与えた体数ぶん
+  if(v.dealt!=null) return (ctx.dealt||0)*v.dealt;      // 直前の効果で実際に与えたダメージの合計
   if(v.selfAtk) return eff(g,src);
   if(v.leaderAtk) return eff(g,src);
   if(v.arts!=null) return src.arts.length*v.arts;
@@ -2403,8 +2423,8 @@ function runInner(g,src,ops,ctx){
       if(!t0.length||t0[0].hp>op.ifHpLE){ continue; } }
     if(op.rep&&op.rep>1){
       for(let i=0;i<op.rep;i++){ const one=resolveTargets(g,src,op.tg,src.owner,ctx,opFilt(op),op.n||1);
-        for(const f of one){ const v=amount(g,src,op.v,ctx); dmg(g,f,v,'effect',src);
-          if(op.drainSelf) heal(g,lead(g,src.owner),v); } settle(g); if(g.win) return; }
+        for(const f of one){ const v=amount(g,src,op.v,ctx); const got=dmg(g,f,v,'effect',src)||0;
+          if(op.drainSelf&&got>0) heal(g,lead(g,src.owner),got); } settle(g); if(g.win) return; }
       continue;
     }
     if(op.sel&&op.tg&&ctx.selUid!=null){
@@ -2419,7 +2439,7 @@ function runInner(g,src,ops,ctx){
         if(T.length)ev(g,'buff',{n:T.length,v,u:T.map(f=>f.uid)}); break; }      // u＝攻撃力が変わった駒
       case 'sa': { const sv=amount(g,src,op.v,ctx), a0=T.map(f=>eff(g,f)); for(const f of T){ f.base=sv; f.pB=0; f.tB=0; f.hB=0; }
         const c=atkCmp(g,T,a0); if(c.up.length||c.dn.length) ev(g,'buff',{n:T.length,v:0,...c}); break; }
-      case 'd': { const v=amount(g,src,op.v,ctx); ctx.hit=T.length; for(const f of T) dmg(g,f,v,'effect'); settle(g); break; }
+      case 'd': { const v=amount(g,src,op.v,ctx); ctx.dealt=0; for(const f of T) ctx.dealt+=dmg(g,f,v,'effect')||0; settle(g); break; }
       case 'h': { const hv=amount(g,src,op.v,ctx);
         for(const f of T) heal(g,f,hv); break; }
       case 'p': for(const f of T) setSt(g,f,'poison'); break;
@@ -2489,7 +2509,7 @@ function runInner(g,src,ops,ctx){
           if(!alive(g).some(x=>x.uid===f.uid)) pool.splice(pool.indexOf(f),1);
           if(g.win) break; }
         settle(g); break; }
-      case 'dbl': for(const f of T){ f.dbl=true; ev(g,'dbl',{uid:f.uid}); } break;
+      case 'dbl': for(const f of T){ if(!op.dur) f.dblDur=null; else if(!f.dbl) f.dblDur=op.dur; f.dbl=true; ev(g,'dbl',{uid:f.uid}); } break;      // dblDur＝期限（無ければ、ずっと）
       case 'swapAH': for(const f of T){ const a=eff(g,f), h=f.hp;
         // 攻撃力とHPを交換する。HPは最大値ごと入れ替えないと頭打ちになるため max も更新
         f.base=h; f.pB=0; f.tB=0; f.hB=0;
@@ -2714,7 +2734,7 @@ function runInner(g,src,ops,ctx){
         break; }
 
       case 'clean': { for(const f of T){ f.noSk=true; f.lim=null; f.pB=0; f.tB=0; f.hB=0; f.prot=0; f.barrier=false;
-          f.st=null; f.stN=0; f.tyOv=null; f.tyOvDur=null; f.dbl=false; f.ldrUp=0; f.ldrUpDur=null; f.artsTmp=null;
+          f.st=null; f.stN=0; f.tyOv=null; f.tyOvDur=null; f.dbl=false; f.dblDur=null; f.ldrUp=0; f.ldrUpDur=null; f.artsTmp=null;
           const d0=ROSTER[f.key]; f.arts=f.lead?LEAD_ARTS.slice():(d0?d0.a.slice():f.arts); }   // 陣営変更は状態異常ではないので、クリーンでは戻さない
         ev(g,'clean',{n:T.length,u:T.map(f=>f.uid)}); break; }
       case 'saRnd': { const a0=T.map(f=>eff(g,f)); for(const f of T){ const steps=Math.floor((op.hi-op.lo)/100)+1;
@@ -3245,7 +3265,7 @@ function play(g,key,idx,selUid){
   // g.turn が動くと、置いたあとでは判定が変わってしまうため
   const single=isFirstSingle(g);
   place(g,key,g.act,idx,0,selUid);
-  for(const f of alive(g)){ f.hB=0; dropTmpArts(g,f,'teban'); if(f.ldrUp&&f.ldrUpDur==='teban'){ f.ldrUp=0; f.ldrUpDur=null; }
+  for(const f of alive(g)){ f.hB=0; dropTmpArts(g,f,'teban'); if(f.ldrUp&&f.ldrUpDur==='teban'){ f.ldrUp=0; f.ldrUpDur=null; } if(f.dblDur){ f.dbl=false; f.dblDur=null; }
     // 手番までの寝返りはここで戻す（endTurnだけだとターン単位になってしまう）
     if(f.conv&&f.conv.tmp==='teban'){ f.owner=f.conv.orig; f.conv=null; ev(g,'convBack',{uid:f.uid}); } }
   for(const f of bySeq(g)){ if(!onBoard(g,f)) continue;
@@ -3270,7 +3290,7 @@ function endTurn(g){
     else if(e2&&e2.tr==='turnEndAlly'&&f.owner===g.act&&(!e2.cond||checkCond(g,f,e2.cond,{}))) fire(g,f,resolveOps(g,f,e2),{},'turnEndAlly');
     if(f.endExit&&alive(g).some(x=>x.uid===f.uid)) fire(g,f,[{op:'killSelf'}],{},'turnEnd'); }
   settle(g); if(g.win){ ev(g,'end',{r:'ko'}); return; }
-  for(const f of alive(g)){ f.tB=0; f.hB=0; dropTmpArts(g,f,'teban'); dropTmpArts(g,f,'turn'); if(f.ldrUp&&f.ldrUpDur==='turn'){ f.ldrUp=0; f.ldrUpDur=null; } if(f.tyOv&&f.tyOvDur!=='perm'){f.tyOv=null;f.tyOvDur=null;}
+  for(const f of alive(g)){ f.tB=0; f.hB=0; dropTmpArts(g,f,'teban'); dropTmpArts(g,f,'turn'); if(f.dblDur){ f.dbl=false; f.dblDur=null; } if(f.ldrUp&&f.ldrUpDur==='turn'){ f.ldrUp=0; f.ldrUpDur=null; } if(f.tyOv&&f.tyOvDur!=='perm'){f.tyOv=null;f.tyOvDur=null;}
     if(f.conv&&f.conv.tmp){ f.owner=f.conv.orig; f.conv=null; ev(g,'convBack',{uid:f.uid}); } }
   // 状態異常
   const pUpOf=o=>alive(g).reduce((s,x)=>{const d=skl(x);return s+((d&&d.tr==='poisonUp'&&x.owner!==o)?d.v:0);},0);
@@ -3589,6 +3609,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ARN=v=>({'-1,0':'N','-1,1':'NE','0,1':'E','1,1':'SE','1,0':'S','1,-1':'SW','0,-1':'W','-1,-1':'NW'})[v[0]+','+v[1]];
 
+// 状態異常の間ずっと出す演出。盤面は何度も描き直すので、時計に合わせて動きの途中から始める（--t）。駒ごとに少しずらす
+const ailFx=(st,uid)=>`<span class="ail ${st}" style="--t:-${Math.round(performance.now()%60000)+uid%8*730}ms"><i></i><i></i><i></i></span>`;
 function chip(d,o){
   o=o||{};
   if(!d) d={n:'?',k:null,a:[],t:'n',atk:0,hp:0,r:'B'};
@@ -3599,9 +3621,8 @@ function chip(d,o){
   const ac=o.atkState==='up'?' up':o.atkState==='dn'?' dn':'';
   return `<div class="${cls.join(' ')}"${o.style?` style="${o.style}"`:''}>
     ${(window.IMG||{})[d.k]?`<img class="cimg" src="${window.IMG[d.k]}" alt="">`:`<span class="art">${shortName(d.n,d.k)}</span>`}
-    ${arrows.map(a=>`<i class="cArr ${a}${long?' long':''}"></i>`).join('')}
+    ${o.ail||''}${arrows.map(a=>`<i class="cArr ${a}${long?' long':''}"></i>`).join('')}
     <span class="atkb${ac}">⚔${o.atk!=null?o.atk:d.atk}</span>
-    ${o.badges&&o.badges.length?`<span class="stbs">${o.badges.map(b=>`<span>${b}</span>`).join('')}</span>`:''}
     ${o.lead?'<span class="crown">👑</span>':''}</div>`;
 }
 // チップ用の短縮ラベル: 5文字以内で全カード一意になるよう候補から選ぶ
@@ -3727,6 +3748,10 @@ function show(id){ const was=scrNow(), seg=k=>k==='scrDecks'||k==='scrTag';
 // お知らせ（アップデート履歴）。新しい版を上に足す
 // v＝版、d＝日付、l＝ホームに出す要点、s＝タップで開く詳しい内容［見出し, 文, ファイターごとの変更］
 const NEWS=[
+  {v:'ver 2.6',d:'2026年12月28日',l:['状態異常の間、駒に演出が出続けるようになりました','キューブを、リーダーの駒の右下に表示するようにしました','プロテクターで受けたダメージも、効果で数えるようにしました'],
+   s:[['対戦中の表示',['ポイズン・バーン・アンチヒールの間は、駒に控えめな演出が出続けます。駒の左上のアイコンはなくしました。','プロテクターが付いたときは「プロテクター」、ダブルが付いたときは「ダブル」と表示します。どちらも、駒をタップすると説明欄で確かめられます。','キューブは、リーダーの駒の右下に🧊で表示します。2つ以上あるときは、右に数が出ます。HPの横の表示はなくしました。']],
+      ['ダメージの数え方',['プロテクターで受けたダメージも、通常のダメージと同じように数えます。「味方リーダーがダメージを受けたとき」の効果は、プロテクターですべて受けたときも発動します。','「そのダメージぶん」の量は、実際に与えたダメージで決まります。バリアで防がれたときは0です。残りHPを超えたぶんは数えません。','変わるカードは「お口で恋するドラキュラン」「チカ・ブラック・コクーン」「スイーツばいてぃんぐニロ」「鳴かず飛ばずの月給鳥」「紙上最強の総大将」「うかぶせきぞう」「切り裂きパペット」の7枚です。']],
+      ['カードの修正',['「十八番街の傾奇者　ゴドウ」の登場スキルで、攻撃力だけでなく、プロテクターとアーツも味方メンバーの数ぶん増えるようにしました。','「チアフルリーダー　ムーたん」のファイティングバーストで付けたダブルが、手番の終わりで消えるようにしました。','「性悪ストローカー　ヴァルチャ」の登場スキルが、HPが300以下の敵メンバーだけに当たるようにしました。']]]},
   {v:'ver 2.5',d:'2026年12月28日',l:['勝ったときと負けたときの画面を新しくしました'],
    s:[['勝利・敗北の画面',['負けた方のリーダーが砕けて、YOU WIN！／YOU LOSE… が出るようになりました。','勝ったときは、使ったデッキのブランドに合わせた背景が盤面の上に流れます。','両者のHPが同時に0になったときは、両方のリーダーが砕けて DRAW になります。']]]},
   {v:'ver 2.4',d:'2026年12月28日',l:['対戦が始まるときに、両者のリーダーと名前、先攻・後攻が出る演出を追加しました','対人戦を選ぶと、いまファイトリーグを開いている人数が見られるようになりました'],
@@ -4526,7 +4551,7 @@ function infoFighter(f){
   if(f.st==='poison')st.push('ポイズン残'+f.stN); if(f.st==='burn')st.push('バーン残'+f.stN);
   if(f.st==='antiheal')st.push('アンチヒール残'+f.stN);
   if(f.conv)st.push('陣営変換中'); if(f.tyOv)st.push('長射化中');
-  if(f.lead) st.unshift(`キューブ ◆${G.cube[f.owner]}`);
+  if(f.lead) st.unshift(`キューブ 🧊${G.cube[f.owner]}`);
   $('infoL1').innerHTML=`${esc(f.name)}${f.lead?' <span class="tag S">リーダー</span>':` <span class="tag ${f.rar}">${f.rar}</span>`} <span class="mutx">${TYJA(E.ty(f))}／${at} ♥${hpHide()?'???':f.hp}</span>`;
   const fbU=f.lead&&G.fb[f.owner].used;
   const body=f.lead
@@ -4534,13 +4559,12 @@ function infoFighter(f){
     : (f.noSk?'クリーン':(d.sk&&d.sk!=='なし'?esc(d.sk):'スキルなし'));
   $('infoL2').innerHTML=body+(f.endExit?`<br><span style="color:#FFD166">＋ターン終了：退場する</span>`:'')+(st.length?`<br>状態: ${st.join('・')}`:''); infoShow('f'+f.uid);
 }
-function cubes(el,n){
-  const cap=Math.max(5,n);
-  el.innerHTML=`<span class="pips">`+Array.from({length:cap},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')+
-    `</span><b class="${n>0?'has':''}">◆${n}</b>`;
-  if(el._n!=null&&el._n!==n){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
-  el._n=n;
-}
+
+// リーダーのコマの右下に出すキューブ。数が変わったときは少し弾ませる（描き直しても途切れないように、経過した時間から続ける）
+const CUBN={};
+function cubeTag(o){ const n=G.cube[o]||0, c=CUBN[o]||(CUBN[o]={n,t:-1e4}), T=performance.now();
+  if(c.n!==n){ c.n=n; c.t=T; } const e=Math.round(T-c.t);
+  return n>0?`<span class="cubebadge${e<500?` pop" style="animation-delay:-${e}ms`:''}">🧊${n>1?`<b>${n}</b>`:''}</span>`:''; }
 
 function curBoard(){ return G? E.snap(G) : []; }
 let VIEW=null;           // アニメ中に表示するスナップショット
@@ -4588,7 +4612,6 @@ function render(bd){
   $('cHp').style.width=(HID?100:Math.min(100,Math.max(0,cLead.hp)/LHP*100))+'%'; $('cHpN').textContent=HID?'???':cLead.hp;
   $('pBar').classList.toggle('hid',HID); $('cBar').classList.toggle('hid',HID);
   setBar('pBar',HID?3000:pLead.hp); setBar('cBar',HID?3000:cLead.hp); protHud('pPr',pLead.prot); protHud('cPr',cLead.prot);
-  cubes($('pCube'),G.cube[ME]); cubes($('cCube'),G.cube[OPP]);
   const pFirst=G.first===ME;
   $('pPill').textContent=pFirst?'先攻':'後攻'; $('cPill').textContent=pFirst?'後攻':'先攻';
   $('pPill').className='turnpill'+(G.act===ME?' act':''); $('cPill').className='turnpill'+(G.act===OPP?' act':'');
@@ -4607,16 +4630,12 @@ function render(bd){
     if(G.mines[i]&&!f) h+=MINEMK;
     if(G.items&&G.items[i]&&!f) h+=`<span class="mineic" style="left:4px;right:auto">${G.items[i]==='drink'?'🥤':'🎃'}</span>`;
     if(f){
-      const fe=RO[f.key]&&RO[f.key].e;
-      const bdg=[]; if(f.dbl||(!f.lead&&!f.noSk&&fe&&fe.tr==='dblSelf'))bdg.push('×2');
-      if(f.prot>0)bdg.push('🛡'); if(f.st==='poison')bdg.push('☠');
-      if(f.st==='burn')bdg.push('🔥'); if(f.st==='antiheal')bdg.push('🚫');
       h+=chip(RO[f.key],{owner:f.owner,lead:f.lead,barrier:f.barrier,
         arrows:artNames(f),type:f.type,atk:f.atk,
-        atkState:f.atk>f.base?'up':f.atk<f.base?'dn':null,badges:bdg});
+        atkState:f.atk>f.base?'up':f.atk<f.base?'dn':null,ail:f.st&&ailFx(f.st,f.uid)});
       const pr=Math.max(0,f.hp)/f.max;
       h+=`<span class="hpn">${HID?'???':f.hp}</span>`+hpBar(f,HID)+protBar(f);
-      if(f.lead&&G.cube[f.owner]>0) h+=`<span class="cubebadge">◆${G.cube[f.owner]}</span>`;
+      if(f.lead) h+=cubeTag(f.owner);
       if(f.lim!=null) h+=`<span class="limbadge">${f.limDone?'s':'L'+f.lim}</span>`;
       cell.innerHTML=h;
       const uid=f.uid;   // 相手ターン中・演出中もタップで情報を出す（表示中の駒を uid で引く）
@@ -5203,7 +5222,7 @@ function fxWhat(e,a,b){ const ar=x=>x.type+x.arts.slice().sort().join(), d=a&&b?
     case 'arts': case 'long': return a&&b&&ar(a)===ar(b)?null:[e.d==null?1:e.d,'方向変化'];
     case 'setHp': case 'hp': return e.sp?[0,'コピー']:d?[d,'HP変化']:null;
     case 'swapAH': return [0,'能力変化'];
-    case 'protOn': { const n=a&&b?b.prot-a.prot:e.v; return n>0?[1,'🛡 +'+n]:n<0?[-1,'🛡 '+n]:null; }      // 増えた量（はずされたときは、減った量）
+    case 'protOn': { const n=a&&b?b.prot-a.prot:e.v; return n>0?[1,'プロテクター']:n<0?[-1,'🛡 '+n]:null; }      // 付いたときは文字だけ、はずされたときは減った量
     case 'barrierOn': return [1,'バリア'];
     case 'dbl': return [1,'ダブル'];
     case 'conv': return [0,'寝返り']; } }
@@ -5366,7 +5385,7 @@ async function anim(){
     if(e.t==='move'){ if(q&&q.t==='move'&&!q.list.some(x=>x.uid===e.uid)){ q.list.push(e); q.s=e.s; } else evs.push({...e,list:[e]}); continue; }   // 続けて起きる移動は同時に見せる
     if(FXG[e.t]){ const a=pend[pi-1]||{}, b=pend[pi+1]||{};      // 専用の演出がない効果。続けて起きるものは、まとめて同時に見せる
       if(e.t==='protOn'&&b.t==='barrierOn'&&b.uid===e.uid) continue;      // バリアを付けたときの知らせ。次の「バリア」で出す
-      if(e.t==='protOn'&&(a.t==='drink'||a.t==='place')&&a.uid===e.uid){ evs.push({...e,t:'protNum'}); continue; }      // ドリンクで付いたぶんと、コピーがはじめから持っているぶんは、数字だけ
+      if(e.t==='protOn'&&(a.t==='drink'||a.t==='place')&&a.uid===e.uid){ evs.push({...e,t:'protTxt'}); continue; }      // ドリンクで付いたぶんと、コピーがはじめから持っているぶんは、文字だけ（渦の演出は出さない）
       if(q&&q.t==='gath'&&q.k===FXG[e.t]){ const i=q.list.findIndex(x=>x.uid===e.uid); if(i<0) q.list.push(e); else q.list[i]=e; if(e.s) q.s=e.s; } else evs.push({t:'gath',k:FXG[e.t],s:e.s,list:[e]});
       continue; }
     if(e.t==='st'){ if(q&&q.t==='st'&&q.k===e.k){ q.u.push(e.uid); q.s=e.s; } else evs.push({...e,u:[e.uid]}); continue; }   // 同じ状態異常が続くときは同時に出す
@@ -5465,7 +5484,7 @@ async function anim(){
       case 'gath': {      // 専用の演出がない効果：光が渦を巻いて集まり、光った瞬間に変わる
         const f=(b,u)=>(b||[]).find(x=>x&&x.uid===u), L=[]; for(const x of e.list){ const r=fxWhat(x,f(prevView,x.uid),f(VIEW,x.uid)); if(r) L.push([uidCellIn(VIEW,x.uid),...r]); }
         await gather(L); break; }
-      case 'protNum': { const f=b=>(b||[]).find(x=>x&&x.uid===e.uid), a=f(prevView), b=f(VIEW); render(); fxText(uidCellIn(VIEW,e.uid),'🛡 +'+((a&&b&&b.prot-a.prot)||e.v),1); await pace(180); break; }
+      case 'protTxt': render(); fxText(uidCellIn(VIEW,e.uid),'プロテクター',1); await pace(180); break;
       case 'limCut': await gather((e.u||[]).map(u=>[uidCellIn(VIEW,u),1])); break;      // リミットは数字が変わるだけなので、文字は出さない
       case 'fbLock': case 'timeLimit': await gather((e.both?['P','C']:[e.o==='P'?'C':'P']).map(o=>[uidCellIn(VIEW||curBoard(),E.lead(G,o).uid),-1,e.t==='fbLock'?'FB使用不可':'はやく！'])); break;
       case 'clean': { const cs=(e.u||[]).map(u=>uidCellIn(VIEW,u)).filter(c=>c>=0); for(const c of cs){ cleanFx(c,cs.length>3?.65:1); fxText(c,'クリーン',0); }
@@ -5925,7 +5944,7 @@ const ADIR=['N','NE','E','SE','S','SW','W','NW'];
 function encF(f){ if(!f) return 0;
   return [f.uid,f.key,f.owner==='P'?0:1,f.lead?1:0,f.hp,f.max,f.base,f.pB,f.tB,f.hB,
     f.arts.reduce((m,d)=>m|(1<<ADIR.indexOf(d)),0), f.type==='l'?1:0, f.barrier?1:0, f.prot,
-    f.st||0, f.stN||0, f.conv?[f.conv.orig==='P'?0:1,f.conv.tmp||0]:0, f.dbl?1:0, f.seq||0,
+    f.st||0, f.stN||0, f.conv?[f.conv.orig==='P'?0:1,f.conv.tmp||0]:0, f.dbl?(f.dblDur?2:1):0, f.seq||0,
     f.tyOv==='l'?(f.tyOvDur==='perm'?3:f.tyOvDur==='teban'?2:1):0, (f.lim==null?-1:f.lim), f.limDone?1:0, (f.ldrUp||0)*(f.ldrUpDur==='teban'?-1:1), f.noSk?1:0,
     (f.artsTmp&&f.artsTmp.teban||[]).reduce((m,d)=>m|(1<<ADIR.indexOf(d)),0),
     (f.artsTmp&&f.artsTmp.turn||[]).reduce((m,d)=>m|(1<<ADIR.indexOf(d)),0)]; }
@@ -5936,7 +5955,7 @@ function decF(a){ if(!a) return null;
     hp:a[4],max:a[5],base:a[6],pB:a[7],tB:a[8],hB:a[9],arts,type:a[11]?'l':'n',
     barrier:!!a[12],prot:a[13],st:a[14]||null,stN:a[15]||0,
     conv:a[16]?{orig:a[16][0]?'C':'P',tmp:a[16][1]||null}:null,
-    dbl:!!a[17],seq:a[18],tyOv:a[19]?'l':null,tyOvDur:a[19]===3?'perm':a[19]===2?'teban':a[19]?'turn':null,
+    dbl:!!a[17],dblDur:a[17]===2?'teban':null,seq:a[18],tyOv:a[19]?'l':null,tyOvDur:a[19]===3?'perm':a[19]===2?'teban':a[19]?'turn':null,
     lim:(a[20]==null||a[20]<0)?null:a[20],limDone:!!a[21],ldrUp:Math.abs(a[22]||0),ldrUpDur:a[22]?(a[22]<0?'teban':'turn'):null,noSk:!!a[23],
     artsTmp:(a[24]||a[25])?{teban:ADIR.filter((d,i)=>(a[24]||0)&(1<<i)),turn:ADIR.filter((d,i)=>(a[25]||0)&(1<<i))}:null}; }
 function encState(g){
