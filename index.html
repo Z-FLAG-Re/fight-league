@@ -267,6 +267,11 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 .ldm{position:absolute;left:-7px;top:-7px;width:calc(100% + 14px);height:calc(100% + 14px);pointer-events:none;z-index:0}
 .ldm path{fill:none;stroke:rgba(255,85,140,.68);stroke-width:6;stroke-linecap:round}
 .ldm polygon{fill:rgba(255,85,140,.68)}
+/* グランド：18枠を3×6で並べる。2×5のときと同じくらいの高さに収めて、説明欄と一覧の大きさを変えない */
+.edslots.g18{grid-template-columns:repeat(6,1fr);gap:5px 4px}
+.edslots.g18 .eslot{width:min(46px,100%);justify-self:center}
+.edslots.g18 .eslot .chip{width:82%;--gsz:10px;--asz:7.2px}.edslots.g18 .eslot .ph{font-size:8px}
+.edslots.g18 .ldm{left:-5px;top:-5px;width:calc(100% + 10px);height:calc(100% + 10px)}
 /* デッキ編成は上下2つの層。説明文が伸びたぶんは上の層の余白（スロットと検索窓の間）で受け、検索窓から下は動かさない */
 .edtop{flex:0 1 330px;min-height:0;position:relative;display:flex;flex-direction:column}
 .edtop>.row,.edtop>.edslots{flex:none}
@@ -694,6 +699,8 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
   gap:10px;color:var(--text);font-family:inherit;cursor:pointer;aspect-ratio:6/5}
 .blogo.big{width:92px;height:92px;border-width:2px}
 .bcell .bnm{font-size:12px;font-weight:800;line-height:1.3;text-align:center;word-break:keep-all}
+.bcell.on{border-color:var(--bc);box-shadow:0 0 0 2px var(--bc) inset}.bcell.on .bnm::before{content:'✓ '}
+@media (max-height:620px){.bgrid.g2 .bcell{aspect-ratio:1.5;gap:5px;padding:4px}.bgrid.g2 .blogo.big{width:66px;height:66px}}      /* 背の低い画面でも「〜で作る」が見えるように */
 .bcell.rnd .qm{font-size:48px;font-weight:900;color:#5a6884}
 /* ===== v2.0 ホーム・部屋・ファイター =====
    角の落とし方はHPバーのブロックと同じ（右上と左下）。銀はコインの裏面の色 */
@@ -721,13 +728,14 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 #tabBar .on::before{content:'';position:absolute;top:-1px;left:26%;right:26%;height:3px;background:var(--gold);transform:skewX(-30deg)}
 /* 起動時のルール選択 */
 .n-rhd{flex:none;padding:4px 2px 11px}.n-rhd b{font-size:21px}
-.n-rl{appearance:none;font:inherit;cursor:pointer;flex:1;min-height:0;display:flex;flex-direction:column;border:0;padding:17px 18px 15px;text-align:left;clip-path:var(--cut);overflow:hidden}
+.n-rl{appearance:none;font:inherit;cursor:pointer;flex:1;min-height:0;display:flex;flex-direction:column;border:0;padding:14px 18px 13px;text-align:left;clip-path:var(--cut);overflow:hidden}
 .n-rl+.n-rl{margin-top:11px}
-.n-rl h2{margin:0 0 7px;font-size:31px;line-height:1.15}.n-rl p{margin:0;font-size:14px;line-height:1.65}
-.n-rl .sm{margin-top:6px;font-size:12.5px;line-height:1.6}
-.n-rl .cap{margin-top:auto;font-size:11.5px;font-weight:700;opacity:.85;padding-bottom:5px}
-.n-rl .cs{display:flex}.n-rl.classic .cs{margin-top:auto;flex-wrap:wrap;gap:6px 5px}
+.n-rl h2{margin:0 0 5px;font-size:28px;line-height:1.15}.n-rl p{margin:0;font-size:14px;line-height:1.65}
+.n-rl .sm{margin-top:4px;font-size:12px;line-height:1.55}
+.n-rl .cs{display:flex;margin-top:auto;container-type:inline-size}.n-rl .cs>*{position:relative;flex:none;margin-right:min(4px,calc((100cqw - var(--w))/var(--n) - var(--w)))}
+@media (max-height:610px),(max-width:380px) and (max-height:680px){.n-rl .cs{display:none}.n-rl h2{font-size:24px}.n-rl p{font-size:13px}}
 .n-rl.classic{background:linear-gradient(165deg,#F4F6FA,#C3CDDB);color:#121926}
+.n-rl.grand{background:linear-gradient(165deg,#80601A,#3B2B0A 58%,#1B1305);color:var(--text)}.n-rl.grand h2{color:#FFE09A}
 .n-rl.orig{background:linear-gradient(165deg,#3A2A88,#1A1140 62%,#120B2B);color:var(--text)}
 .n-rl:active,.n-big:active{filter:brightness(1.12)}
 /* ホーム */
@@ -792,6 +800,7 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 .n-w.solo .n-pl{--cp:polygon(0 0,100% 0,91% 100%,0 100%);--edge:linear-gradient(180deg,#A8C5FF,#3465C4);--fill:linear-gradient(180deg,#2C68E6,#11307A)}
 .n-w.tag2{right:0;width:52.6%;height:116px;top:2px}
 .n-w.tag2 .n-pl{--cp:polygon(9% 0,100% 0,100% 100%,0 100%);--edge:linear-gradient(180deg,#E0B8FF,#7A3FC0);--fill:linear-gradient(180deg,#8443DB,#371467)}
+.n-room .one .n-w.solo{width:100%}.n-room .one .n-pl{--cp:polygon(0 0,100% 0,100% 100%,0 100%)}.n-room .one .n-tags{right:10px}
 .n-w.off{opacity:.42}.n-w.mine .n-pl{--edge:#fff}
 .n-tags{position:absolute;top:-8px;display:flex;gap:4px;z-index:2}.n-w.solo .n-tags{right:26px}.n-w.tag2 .n-tags{right:12px}
 .n-tags span{font-size:11px;font-weight:800;padding:2px 9px;border-radius:4px;transform:skewX(-10deg)}
@@ -997,15 +1006,18 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
   <div id="rmBar">部屋<span id="rmCode" class="hv"></span><span id="rmSt"></span></div>
 
 <section id="scrRule" class="screen on">
-  <div class="n-rhd"><b class="hv">ファイトリーグ</b><div class="mutx">ルールを選んでください。ホームからいつでも変えられます。</div></div>
+  <div class="n-rhd"><b class="hv">ファイトリーグ</b><div class="mutx">ルールを選んでください。ホームからいつでも変えられます。<br>対人戦は、同じルールの人とだけ当たります。</div></div>
   <button class="n-rl classic" onclick="dim(()=>setRule('canon'))"><h2 class="hv">クラシック</h2>
     <p>原作のカード性能どおりに遊ぶルールです。<b>597枚</b>。</p>
-    <p class="sm">対人戦は、クラシックの人とだけ当たります。</p>
     <div class="cs" id="rlC"></div></button>
   <button class="n-rl orig" onclick="dim(()=>setRule('re'))"><h2 class="hv">オリジナル</h2>
-    <p>33枚の性能を調整し、9枚を追加したルールです。<b>606枚</b>。</p>
-    <p class="sm">追加した9枚を入れたデッキは、このルールでだけ使えます。対人戦は、オリジナルの人とだけ当たります。</p>
-    <div class="cap">追加した9枚</div><div class="cs" id="rlO"></div></button>
+    <p>33枚の性能を調整し、9枚を追加しました。<b>606枚</b>。</p>
+    <p class="sm">追加した9枚は、クラシックでは使えません。</p>
+    <div class="cs" id="rlO"></div></button>
+  <button class="n-rl grand" onclick="dim(()=>setRule('grand'))"><h2 class="hv">グランド</h2>
+    <p>デッキは18枚。性能は原作どおりです。<b>606枚</b>。</p>
+    <p class="sm">US級2体、ブランド2種類まで。オーバーバーストは15ターン目の終わりから。最長25ターン。2on2はありません。</p>
+    <div class="cs" id="rlG"></div></button>
 </section>
 
 
@@ -1061,12 +1073,13 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 
 <section id="scrBrand" class="screen">
   <div class="row"><button class="btn sm" onclick="dim(()=>show('scrDecks'))">← 戻る</button><h1 style="margin:0">ブランド選択</h1></div>
-  <div class="mutx" style="margin:8px 0">デッキは1ブランドのみで構築します（混成不可）</div>
+  <div class="mutx" style="margin:8px 0" id="bHint">デッキは1ブランドのみで構築します（混成不可）</div>
   <div class="bgrid" id="bgrid"></div>
-  <div class="mutx" style="margin-top:12px;line-height:1.7">
+  <div class="mutx" id="bNote" style="margin-top:12px;line-height:1.7">
     メインブランドを選ぶと、その下に<b style="color:#8FE9BB">フリーランス</b>のカードも表示されます。<br>
     フリーランスはどのブランドとも一緒に編成できます。</div>
-  <div class="mutx" style="margin-top:auto">全6ブランド実装済み</div>
+  <div class="mutx" id="bAll" style="margin-top:auto">全6ブランド実装済み</div>
+  <button class="btn sec" id="bGo" style="display:none;margin-top:auto" onclick="dim(()=>pickBrand(BSEL[0],BSEL[1]))"></button>
 </section>
 
 <section id="scrEdit" class="screen">
@@ -1897,13 +1910,17 @@ const CANON_PATCH={
 const ROSTER={}; R.forEach(c=>ROSTER[c.k]=c);
 // クラシック（原作準拠版）／オリジナル（独自調整版）の切り替え：調整されているカードだけを差し替える
 const RE_CARDS={}; for(const k in CANON_PATCH) if(ROSTER[k]) RE_CARDS[k]=ROSTER[k];
+// ルールごとの決まり。size＝デッキの枚数（リーダーを含む）、us＝US級の上限、br＝ブランドの種類の上限（フリーランスは数えない）、
+// ob＝何ターン目の終わりからオーバーバーストが始まるか、max＝決着がつかないときに引き分けになるターン、all＝追加の9枚も使えるか、tag＝2on2があるか。グランドのカードの性能はクラシックと同じ
+const RULES={canon:{size:10,us:1,br:1,ob:10,max:20,all:false,tag:true},re:{size:10,us:1,br:1,ob:10,max:20,all:true,tag:true},grand:{size:18,us:2,br:2,ob:15,max:25,all:true,tag:false}};
 // 独自調整版で追加された9枚。原作準拠版では選べない（データは残すので既存の対戦ログは壊れない）
 const RE_ONLY=['t105','t106','t107','j097','j098','h118','h119','h120','h121'];
 let RULE_NOW='canon';
+const rule=()=>RULES[RULE_NOW];
 const reOnly=k=>RE_ONLY.indexOf(k)>=0;
-const cardUsable=k=>!!ROSTER[k]&&(RULE_NOW==='re'||!reOnly(k));
-function applyRule(rule){
-  RULE_NOW=(rule==='re')?'re':'canon';
+const cardUsable=k=>!!ROSTER[k]&&(rule().all||!reOnly(k));
+function applyRule(r){
+  RULE_NOW=Object.keys(RULES).includes(r)?r:'canon';
   for(const k in CANON_PATCH){
     const c=(RULE_NOW==='re')?RE_CARDS[k]:CANON_PATCH[k]; if(!c) continue;
     ROSTER[k]=c; const i=R.findIndex(x=>x.k===k); if(i>=0) R[i]=c;
@@ -1915,15 +1932,15 @@ function deckList(brand){ return Object.keys(ROSTER).filter(k=>brandOf(k)===bran
 
 //---------- deck validation ----------
 function validateDeck(keys,leaderKey){
-  const errs=[];
-  if(keys.length!==10) errs.push('デッキは10枚');
+  const errs=[], N=rule();
+  if(keys.length!==N.size) errs.push(`デッキは${N.size}枚`);
   const bs=[...new Set(keys.filter(k=>ROSTER[k]).map(brandOf))].filter(b=>b!=='free');
-  if(bs.length>1) errs.push('ブランドを混成できません（'+bs.map(b=>BRANDS[b]||b).join(' / ')+'）※フリーランスのみ併用可');
+  if(bs.length>N.br) errs.push((N.br>1?`ブランドは${N.br}種類まで（`:'ブランドを混成できません（')+bs.map(b=>BRANDS[b]||b).join(' / ')+(N.br>1?'）※フリーランスは数えません':'）※フリーランスのみ併用可'));
   if(keys.some(k=>ROSTER[k]&&(ROSTER[k].r==='T'||ROSTER[k].nodeck))) errs.push('トークン・進化先はデッキに入れられません');
-  if(keys.some(reOnly)&&RULE_NOW!=='re') errs.push('オリジナルだけのカードが入っています（クラシックでは使えません）');
+  if(keys.some(reOnly)&&!N.all) errs.push('追加した9枚のカードが入っています（クラシックでは使えません）');
   if(new Set(keys).size!==keys.length) errs.push('同名カードの重複');
   const us=keys.filter(k=>ROSTER[k]&&ROSTER[k].r==='US');
-  if(us.length>1) errs.push('US級はデッキに1枚まで');
+  if(us.length>N.us) errs.push(`US級はデッキに${N.us}枚まで`);
   const seen={};
   for(const k of keys){ const c=ROSTER[k]; if(!c||!c.sc) continue;
     if(seen[c.sc]) errs.push(`スタイルチェンジ重複: ${ROSTER[seen[c.sc]].n} と ${c.n}`);
@@ -3298,11 +3315,12 @@ function endTurn(g){
     if(f.st==='poison'){ dmg(g,f,100+pUpOf(f.owner),'poison'); }
     if(f.st&&--f.stN<=0){ f.st=null; ev(g,'stOff',{uid:f.uid}); } }
   settle(g); if(g.win){ ev(g,'end',{r:'ko'}); return; }
-  { const left=10-g.turn; if(left>=1&&left<=3) ev(g,'obCount',{n:left}); }   // オーバーバーストの予告（画面の演出用）
-  if(g.turn>=10){ const ob=(g.turn-9)*100;   // オーバーバーストは10ターン目の終わりから（100ずつ増える）
+  const OB=rule().ob;                         // オーバーバーストは10ターン目（グランドは15ターン目）の終わりから（100ずつ増える）
+  { const left=OB-g.turn; if(left>=1&&left<=3) ev(g,'obCount',{n:left}); }   // オーバーバーストの予告（画面の演出用）
+  if(g.turn>=OB){ const ob=(g.turn-OB+1)*100;
     dmg(g,lead(g,'P'),ob,'effect'); dmg(g,lead(g,'C'),ob,'effect'); ev(g,'ob',{amt:ob}); settle(g); }
   if(g.win){ ev(g,'end',{r:'ko'}); return; }
-  if(g.turn>=20){ g.win='draw'; ev(g,'end',{r:'t20'}); return; }
+  if(g.turn>=rule().max){ g.win='draw'; ev(g,'end',{r:'t20'}); return; }      // t20＝ターン数の上限で引き分け
   // 手札は自分のターンが終わった直後（ターン終了スキル・状態異常の処理後）に引く。
   // こうすると相手ターン中に撃たれた手札干渉スキルが、次に自分が実際に使う手札に乗る
   { const o=g.act, d=g.decks[o];
@@ -3473,16 +3491,20 @@ const ART_SIDES=[['N','NE','E','W','NW'],['E','SE','S','SW','W'],['N','NE','E','
 function sideVec(c){ const a=c.a||[]; return ART_SIDES.map(S=>a.filter(d=>S.includes(d)).length); }
 function sideSpread(v){ return Math.max.apply(null,v)-Math.min.apply(null,v); }
 function buildDeck(rng,brand){
-  const BR=['ggg','toys','ask','jp','j18'];
+  const BR=['ggg','toys','ask','jp','j18'], N=rule();
   brand=brand||BR[Math.floor(rng()*BR.length)];
+  // グランド：ブランドを2種類使い、それぞれのUS級1枚ずつを種にする
+  const brand2=N.br>1?pick({rng},BR.filter(b=>b!==brand)):null, more=brand2?{brand2}:{};
   const okSc=(k,sel)=>{ const c=ROSTER[k]; return !c.sc||!sel.some(x=>ROSTER[x].sc===c.sc); };
   for(let t=0;t<60;t++){
-    const bl=deckList(brand), fl=deckList('free');
+    const bl=brand2?deckList(brand).concat(deckList(brand2)):deckList(brand), fl=deckList('free');
     // 種はUS級1枚。スキルの有無は問わない（スキル無しならFBのopでシナジーを見る）
-    const seeds=bl.filter(k=>ROSTER[k].r==='US');
+    const seeds=bl.filter(k=>ROSTER[k].r==='US'&&brandOf(k)===brand);
     if(!seeds.length) break;
     const seedK=seeds[Math.floor(rng()*seeds.length)], seedC=ROSTER[seedK];
     let sel=[seedK];
+    const seed2=brand2&&N.us>1?pick({rng},bl.filter(k=>ROSTER[k].r==='US'&&brandOf(k)===brand2&&okSc(k,sel)&&(seedC.e||ROSTER[k].e))):null;
+    const synSeed=c=>Math.max(synPair(c,seedC),seed2?synPair(c,ROSTER[seed2]):0);
     let tot=sideVec(seedC).slice(), noSk=seedC.e?0:1;     // 種がスキル無しなら1枚として数える
     const recalc=()=>{ tot=sel.reduce((a,k)=>{ const v=sideVec(ROSTER[k]); return a.map((x,i)=>x+v[i]); },ART_SIDES.map(()=>0));
       noSk=sel.filter(k=>!ROSTER[k].e).length; };
@@ -3495,15 +3517,16 @@ function buildDeck(rng,brand){
       const scored=src.map(k=>{ const c=ROSTER[k], v=sideVec(c);
         const bal=(sideSpread(tot)-sideSpread(tot.map((x,i)=>x+v[i])))*1;   // 方向バランスは弱め
         // 参照は種＋（3枚目以降は）既に選んだ中からランダムに1枚。候補ごとに引き直す
-        let base=synPair(c,seedC);
+        let base=synSeed(c);
         if(sel.length>=2) base+=synPair(c,ROSTER[sel[1+Math.floor(rng()*(sel.length-1))]]);
         return {k,s:Math.max(0,base+bal)}; });
       return wpick(rng,scored);
     };
     const add=pk=>{ const pc=ROSTER[pk]; if(!pc.e) noSk++;
       const pv=sideVec(pc); tot=tot.map((x,i)=>x+pv[i]); sel.push(pk); };
-    while(sel.length<10){ const pk=draw(); if(!pk) break; add(pk); }
-    if(sel.length<10) continue;
+    if(seed2) add(seed2);
+    while(sel.length<N.size){ const pk=draw(); if(!pk) break; add(pk); }
+    if(sel.length<N.size) continue;
     // リーダーは最後に決める。リーダーはスキルが働かないので、スキル無しのS/US級がいればそれを充てる
     const noSkSU=()=>sel.filter(k=>!ROSTER[k].e&&(ROSTER[k].r==='S'||ROSTER[k].r==='US')&&ROSTER[k].f);
     let ld=null, guard=0;
@@ -3518,11 +3541,13 @@ function buildDeck(rng,brand){
     }
     if(!ld){
       const lc=sel.filter(k=>(ROSTER[k].r==='S'||ROSTER[k].r==='US')&&ROSTER[k].f);
-      ld=lc.length?wpick(rng,lc.map(k=>({k,s:synPair(ROSTER[k],seedC)}))):(sel.find(k=>ROSTER[k].f)||sel[0]);
+      ld=lc.length?wpick(rng,lc.map(k=>({k,s:synSeed(ROSTER[k])}))):(sel.find(k=>ROSTER[k].f)||sel[0]);
     }
-    if(sel.length!==10) continue;
-    if(ld&&!validateDeck(sel,ld).length) return {brand,leader:ld,members:sel.filter(k=>k!==ld)};
+    if(sel.length!==N.size) continue;
+    if(ld&&!validateDeck(sel,ld).length) return {brand,...more,leader:ld,members:sel.filter(k=>k!==ld)};
   }
+  if(N.size>10){ const m=[]; for(const k of deckList('ggg')) if(m.length<N.size-1&&k!=='g098'&&ROSTER[k].r!=='US'&&okSc(k,['g098',...m])) m.push(k);
+    return {brand:'ggg',leader:'g098',members:m}; }
   return {brand:'ggg',leader:'g098',members:['g011','g030','g036','g056','g080','g010','g024','g029','g009']};
 }
 
@@ -3573,7 +3598,7 @@ function cpuFB(g,o){
   return gain>=(lead(g,o).hp<=1200?FB_MARGIN_PINCH:FB_MARGIN);
 }
 
-const API={isTag,guideFor,ROSTER,applyRule,reOnly,deckList,cardUsable,COLS,ROWS,CELLS,ALLD,DIR,LEAD_ARTS,other,validateDeck,mk,eff,ty,absA,at,alive,mem,lead,
+const API={isTag,guideFor,ROSTER,rule,RULES,applyRule,reOnly,deckList,cardUsable,COLS,ROWS,CELLS,ALLD,DIR,LEAD_ARTS,other,validateDeck,mk,eff,ty,absA,at,alive,mem,lead,
   empties,rangeSet,around,dmg,heal,chain,place,useFB,drawHands,openingOptions,chooseOpening,
   newGame,startTurn,isFirstSingle,legal,play,endTurn,clone,cpuMove,cpuFB,fbUsable,buildDeck,synScore,pick,pickN,applyPassives,snap,cardView,cardKey,cardMod,selSpecPlace,selSpecFB,cpuPickSel,BRANDS,brandOf,deckList,removeFighter,transform,timeLimitFor,limitTick,limitFire,inOwnZone,moveTo,moveRandom,moveNear,evolve};
 if(typeof window!=='undefined') window.FL=API;
@@ -3586,22 +3611,26 @@ if(typeof window!=='undefined') window.FL=API;
 const $=id=>document.getElementById(id);
 const E=window.FL, RO=E.ROSTER;
 // クラシック（原作準拠版）／オリジナル（独自調整版）の切り替え。カードの中身だけが入れ替わる（枚数・エンジンは共通）
+// グランドは、性能はクラシックと同じで、デッキの枚数などの決まりが違う（決まりはエンジンの RULES）
+const RULEN={canon:'クラシック',re:'オリジナル',grand:'グランド'};
 let RULE='canon';
-try{ const r=localStorage.getItem('fl_rule'); if(r==='re'||r==='canon') RULE=r; }catch(e){}
+try{ const r=localStorage.getItem('fl_rule'); if(RULEN.hasOwnProperty(r)) RULE=r; }catch(e){}
 E.applyRule(RULE);
-const RULEJA=()=>RULE==='re'?'オリジナル':'クラシック';
+const RULEJA=()=>RULEN[RULE], GR=()=>RULE==='grand';
 let BOOTED=0;
 function ruleLabel(){ if(BOOTED) renderHome(); }
-function setRule(r){ RULE=(r==='re')?'re':'canon';
+function ruleTo(r){ const g=GR(); RULE=RULEN.hasOwnProperty(r)?r:'canon'; if(GR()!==g) selSwap();
   try{ localStorage.setItem('fl_rule',RULE); }catch(e){}
-  E.applyRule(RULE); fixSel(); ruleLabel(); goTab(0); }
+  E.applyRule(RULE); fixSel(); }
+function setRule(r){ ruleTo(r); ruleLabel(); goTab(0); }
+const okSel=(A,id)=>{ const d=A.find(d=>d.id===id); return !!d&&ruleOK(d); };
 // いま使えないデッキが選ばれていたら、使えるものに付け替える
 function fixSel(){
   for(const d of DECKS) d._err=E.validateDeck([d.leader,...d.members],d.leader);
   for(const d of CDECKS) d._err=E.validateDeck([d.leader,...d.members],d.leader);
-  if(!ruleOK(DECKS.find(d=>d.id===SEL))) SEL=(DECKS.filter(ruleOK)[0]||{}).id??null;
-  if(!ruleOK(CDECKS.find(d=>d.id===CSEL))) CSEL=null;
-  if(!pairRuleOK(TPAIRS.find(p=>p.id===TSEL))) TSEL=(TPAIRS.filter(pairRuleOK)[0]||{}).id??null;
+  if(!okSel(DECKS,SEL)) SEL=(DECKS.filter(ruleOK)[0]||{}).id??null;
+  if(!okSel(CDECKS,CSEL)) CSEL=null;
+  if(E.rule().tag&&!pairRuleOK(TPAIRS.find(p=>p.id===TSEL))) TSEL=(TPAIRS.filter(pairRuleOK)[0]||{}).id??null;
 }
 const RORD={US:0,S:1,A:2,B:3,T:4};
 const TYJA=t=>t==='l'?'長射':'単射';
@@ -3661,18 +3690,21 @@ function shortName(n,key){
 
 //====== storage ======
 let DECKS=[], SEL=null, CDECKS=[], CSEL=null, LISTM='my';   // CDECKS/CSEL＝CPUデッキ、LISTM＝一覧と編集の対象
+let SEL2=null, CSEL2=null;                        // デッキの枚数が違うほうのルール（グランド⇔ほかの2つ）で選んでいるデッキ。ルールを変えると SEL・CSEL と入れ替わる
+const selSwap=()=>{ [SEL,SEL2]=[SEL2,SEL]; [CSEL,CSEL2]=[CSEL2,CSEL]; };
 let TAGM=false, TPAIRS=[], TSEL=null, TED=null;   // TAGM＝タッグを選んだか（起動のたびに選ぶので保存しない）、TPAIRS＝組み合わせ{id,s:先手用デッキID,g:後手用デッキID}、TED＝作成中
 let LOADED=false, SAVED='', SYNC=null;            // LOADED＝読み込めたか、SAVED＝サーバーにあるはずの内容、SYNC＝取り込みの途中
 function takeDecks(d){
   if(d.decks)DECKS=JSON.parse(d.decks);
-  if(d.sel)SEL=JSON.parse(d.sel);
+  const J=(x,v)=>x?JSON.parse(x):v, two=(n,g,a,b)=>GR()?[J(g,a),J(n,b)]:[J(n,a),J(g,b)];      // 選んでいるデッキは、10枚のルールの分とグランドの分を別に保存している
+  [SEL,SEL2]=two(d.sel,d.selg,SEL,SEL2); [CSEL,CSEL2]=two(d.csel,d.cselg,CSEL,CSEL2);
   if(d.cdecks)CDECKS=JSON.parse(d.cdecks);
-  if(d.csel)CSEL=JSON.parse(d.csel);
   if(d.tpairs)TPAIRS=JSON.parse(d.tpairs);
   if(d.tsel)TSEL=JSON.parse(d.tsel);
 }
 function packDecks(){ const j=a=>JSON.stringify(a,(k,v)=>k==='_err'?undefined:v);
-  return {decks:j(DECKS), sel:j(SEL), cdecks:j(CDECKS), csel:j(CSEL), tpairs:j(TPAIRS), tsel:j(TSEL)}; }
+  const [a,a2,c,c2]=GR()?[SEL2,SEL,CSEL2,CSEL]:[SEL,SEL2,CSEL,CSEL2];
+  return {decks:j(DECKS), sel:j(a), selg:j(a2), cdecks:j(CDECKS), csel:j(c), cselg:j(c2), tpairs:j(TPAIRS), tsel:j(TSEL)}; }
 // デッキを読み込めるまでは、ルール選択より先へ進ませない（読み込む前の空の一覧が「デッキが消えた」ように見えるのを防ぐ）
 let LDFAIL=false, LDGO=null;                       // LDFAIL＝直前の読み込みに失敗した、LDGO＝すぐに読み直す
 function loadGate(){ const on=!LOADED&&!$('scrRule').classList.contains('on'); $('ldOv').classList.toggle('on',on); if(!on) return;
@@ -3701,8 +3733,15 @@ function syncDecks(){
     const on=i=>$(i).classList.contains('on'); if(on('scrDecks')) renderDeckList(); if(on('scrTag')) renderTagList(); if(on('scrFig')) renderFig();
   }).catch(()=>{}).then(()=>{ SYNC=null; }); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) syncDecks(); });
-// 独自調整版だけのカードを含むデッキは、原作準拠版では使わない（一覧にも出さない）
-const ruleOK=d=>!d||RULE==='re'||![d.leader,...(d.members||[])].some(k=>E.reOnly(k));
+// いまのルールで使えるデッキか（使えないものは一覧にも出さない）。グランドは18枚のデッキだけ、ほかの2つは10枚のデッキだけ。追加した9枚を含むデッキは、クラシックでは使わない
+const deckG=d=>(d.members||[]).length>9;          // グランドのデッキか
+const ruleOK=d=>!d||(deckG(d)===GR()&&(E.rule().all||![d.leader,...(d.members||[])].some(k=>E.reOnly(k))));
+// ブランドの表示。グランドのデッキは、入っているブランドを2種類まで並べる
+const BRSH={j18:'十八番街',ggg:'GGG',toys:'トイズ',ask:'アスクリ',jp:'JP'};
+const deckBr=d=>{ const a=[...new Set([d.leader,...d.members].map(k=>E.brandOf(k)))].filter(b=>b!=='free'); return a.length?a.sort((x,y)=>(y===d.brand)-(x===d.brand)):[d.brand||'ggg']; };
+const brTxt=d=>deckG(d)?deckBr(d).map(b=>BRSH[b]).join('＋'):(E.BRANDS[d.brand]||'');
+const brTags=d=>deckG(d)?deckBr(d).map(b=>`<span class="bbadge ${b}">${BRSH[b]}</span>`).join(' '):`<span class="bbadge ${d.brand||'ggg'}">${esc(E.BRANDS[d.brand||'ggg'])}</span>`;
+const brName=(a,b)=>b?BRSH[a]+'＋'+BRSH[b]:E.BRANDS[a];
 const selDeck=()=>{ const d=DECKS.find(d=>d.id===SEL)||null; return ruleOK(d)?d:null; };
 const selCpuDeck=()=>{ const d=CDECKS.find(d=>d.id===CSEL)||null; return ruleOK(d)?d:null; };
 const cpuMode=()=>LISTM==='cpu';
@@ -3710,8 +3749,7 @@ const listArr=()=>cpuMode()?CDECKS:DECKS;
 const listSel=()=>cpuMode()?CSEL:SEL;
 const setListSel=id=>{ if(cpuMode())CSEL=id; else SEL=id; };
 function openDeckList(m){ LISTM=(m==='cpu')?'cpu':'my'; const c=cpuMode();
-  $('deckTitle').textContent=c?'CPUのデッキ':'デッキ選択'; $('dkBack').style.display=$('dkSeg').style.display=c?'none':'';
-  $('deckHint').textContent=c?'タップで設定します。選ばなければ毎回ランダムです。':''; $('deckHint').style.display=c?'':'none';
+  $('deckTitle').textContent=c?'CPUのデッキ':'デッキ選択'; $('dkBack').style.display=c?'none':'';
   renderDeckList(); show('scrDecks'); }
 // 画面の切り替えの演出。ホーム・ファイター・CPUは横スライド（tabTo）、ほかは短い暗転（dim）。
 // dim() を通らずに show() で画面が変わったときも、暗いところから明るくする。デッキと2on2の組み合わせの切り替えだけは、同じ画面の中なのでそのまま
@@ -3748,6 +3786,9 @@ function show(id){ const was=scrNow(), seg=k=>k==='scrDecks'||k==='scrTag';
 // お知らせ（アップデート履歴）。新しい版を上に足す
 // v＝版、d＝日付、l＝ホームに出す要点、s＝タップで開く詳しい内容［見出し, 文, ファイターごとの変更］
 const NEWS=[
+  {v:'ver 3.0',d:'2026年12月29日',l:['新しいルール「グランド」を追加しました','デッキ18枚、US級2体、ブランド2種類までのルールです'],
+   s:[['グランドのルール',['デッキは、リーダーを含めて18枚です。リーダーは今までどおり1体です。','US級は2体まで、ブランドは2種類まで入れられます。フリーランスは、ブランドの数に入りません。','カードの性能はクラシックと同じです。オリジナルで追加した9枚も使えます。','オーバーバーストは、10ターン目ではなく15ターン目の終わりから始まります。','決着がつかないときは、20ターンではなく25ターンで引き分けになります。','2on2マッチはありません。']],
+      ['デッキ',['グランドのデッキは、クラシックやオリジナルのデッキとは別に表示されます。使うデッキも、別に覚えます。','デッキコードとQRコードも使えます。']]]},
   {v:'ver 2.6',d:'2026年12月28日',l:['状態異常の間、駒に演出が出続けるようになりました','キューブを、リーダーの駒の右下に表示するようにしました','プロテクターで受けたダメージも、効果で数えるようにしました'],
    s:[['対戦中の表示',['ポイズン・バーン・アンチヒールの間は、駒に控えめな演出が出続けます。駒の左上のアイコンはなくしました。','プロテクターが付いたときは「プロテクター」、ダブルが付いたときは「ダブル」と表示します。どちらも、駒をタップすると説明欄で確かめられます。','キューブは、リーダーの駒の右下に🧊で表示します。2つ以上あるときは、右に数が出ます。HPの横の表示はなくしました。']],
       ['ダメージの数え方',['プロテクターで受けたダメージも、通常のダメージと同じように数えます。「味方リーダーがダメージを受けたとき」の効果は、プロテクターですべて受けたときも発動します。','「そのダメージぶん」の量は、実際に与えたダメージで決まります。バリアで防がれたときは0です。残りHPを超えたぶんは数えません。','変わるカードは「お口で恋するドラキュラン」「チカ・ブラック・コクーン」「スイーツばいてぃんぐニロ」「鳴かず飛ばずの月給鳥」「紙上最強の総大将」「うかぶせきぞう」「切り裂きパペット」の7枚です。']],
@@ -3819,8 +3860,9 @@ function note(t){ const e=$('nTst'); e.textContent=t; e.classList.add('on'); e.c
 
 // 起動時に1回だけ組み立てるもの
 function renderStatic(){
-  $('rlC').innerHTML=[...LINEUP,'g011','a093','h075','j027','t074','h084'].map(k=>coin(k,53)).join('');
-  $('rlO').innerHTML=Object.keys(RO).filter(k=>E.reOnly(k)).map(k=>coin(k,45,'margin-right:-7px')).join('');
+  $('rlC').innerHTML=[...LINEUP,'g011','a093','h075'].map(k=>coin(k,45,'--w:45px;--n:8')).join('');
+  $('rlG').innerHTML=[...LINEUP,'j097','g011','t107','a093','h120','j027','t074','h118','h075','j098','h084','t105'].map(k=>coin(k,37,'--w:37px;--n:17')).join('');
+  $('rlO').innerHTML=Object.keys(RO).filter(k=>E.reOnly(k)).map(k=>coin(k,45,'--w:45px;--n:8')).join('');
   $('feedNews').innerHTML=NEWS.map((n,i)=>`<div class="n-nw" ${newsTap(i)}><div class="h"><b class="hv">${n.v}</b><span>${n.d}</span><i class="n-go">詳しく</i></div><ul>${n.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
   $('figA').innerHTML=[...LINEUP,'g011','h075','a093','j027','t074','h084'].map((k,i)=>coin(k,74,`left:${(i%6)*17.2-3+(i>5?8:0)}%;top:${i>5?86:16}px`)).join('');
 }
@@ -3851,6 +3893,9 @@ function roomAct(d,pr){
   const tags=m=>{ const t=(RS.me===m?'<span class="m">あなた</span>':'')+(RS.op===m?'<span class="o">相手</span>':''); return t?`<div class="n-tags">${t}</div>`:''; };
   const ja=m=>m==='tag'?'2on2マッチ':'ソロマッチ', off=RS.opp?'':' off', dis=RS.opp?'':' disabled';
   const ms=!RS.opp?'友達が入ると選べます':RS.me&&RS.me===RS.op?'対戦を始めます':RS.me?(RS.op?`相手は${ja(RS.op)}を選んでいます`:'相手が選ぶのを待っています'):RS.op?`相手は${ja(RS.op)}を選びました。同じほうを選ぶと始まります`:'2人が同じほうを選ぶと始まります';
+  if(!E.rule().tag) return `<div class="n-room"><div class="ms">${!RS.opp?'友達が入ると選べます':RS.me&&RS.op?'対戦を始めます':RS.me?'相手がソロマッチを押すのを待っています':RS.op?'相手はソロマッチを選びました。押すと始まります':'2人ともソロマッチを押すと始まります'}</div><div class="two one">
+  <div class="n-w solo${off}${RS.me?' mine':''}"><button class="n-pl"${dis} onclick="roomPick('solo')"><span style="left:calc(50% - 158px);top:22px">${leadChip(d,68)}</span><span style="left:calc(50% - 78px);top:22px">${coinBack(68)}</span><span class="lb hv" style="left:calc(50% + 14px);top:40px;font-size:27px">ソロマッチ</span></button>${tags('solo')}</div></div>
+  <button class="n-out" onclick="roomLeave()">${nIc('out')}部屋を出る</button></div>`;
   return `<div class="n-room"><div class="ms">${ms}</div><div class="two">
   <div class="n-w solo${off}${RS.me==='solo'?' mine':''}"><button class="n-pl"${dis} onclick="roomPick('solo')"><span style="left:28px;top:14px">${leadChip(d,48)}</span><span style="left:112px;top:14px">${coinBack(48)}</span><span class="lb hv" style="bottom:13px;font-size:20px;right:12px">ソロマッチ</span></button>${tags('solo')}</div>
   <div class="n-w tag2${off}${RS.me==='tag'?' mine':''}"><button class="n-pl"${dis} onclick="roomPick('tag')"><span style="left:30px;top:14px;display:flex">${leadChip(pr&&pr[0],48)}<span style="margin-left:-14px">${leadChip(pr&&pr[1],48)}</span></span><span style="right:16px;top:14px;display:flex">${coinBack(48)}${coinBack(48,'margin-left:-26px')}</span><span class="lb hv" style="bottom:13px;font-size:20px;left:12px">2on2マッチ</span></button>${tags('tag')}</div></div>
@@ -3863,7 +3908,7 @@ function renderFig(){
   $('figN').textContent=`全${Object.keys(RO).filter(k=>E.cardUsable(k)).length}体の性能を見る`;
   const d=selDeck();
   $('figD').textContent=d?`${d.name}を使用中`:'デッキがまだありません';
-  $('figB').innerHTML=d?[d.leader,...d.members].map((k,i)=>coin(k,i?58:92,i?`left:calc(29% + (71% - 64px)*${((i-1)%5)/4});top:${i>5?88:22}px`:'left:4%;top:34px')).join(''):'';
+  $('figB').innerHTML=d?[d.leader,...d.members].map((k,i)=>coin(k,!i?92:deckG(d)?46:58,!i?'left:4%;top:34px':deckG(d)?`left:calc(29% + (71% - 52px)*${((i-1)%6)/5});top:${14+47*Math.floor((i-1)/6)}px`:`left:calc(29% + (71% - 64px)*${((i-1)%5)/4});top:${i>5?88:22}px`)).join(''):'';
 }
 
 //---- 下から出る選択画面（対人戦・CPU戦・友達とプレイ・相手探し） ----
@@ -3885,9 +3930,9 @@ function modeOpt(k,m){
 function renderSheet(){
   const hd=(t,x,m='')=>`<div class="n-sh"><b class="hv">${t}</b>${m}${x===0?'':'<button class="n-x" aria-label="閉じる" onclick="closeSheet()">×</button>'}</div>`;
   let h='';
-  if(SH==='vs') h=hd('対人戦',1,`<span class="n-on${ONN>1?' on':''}" id="onN">${onTxt()}</span>`)+modeOpt('vs','solo')+modeOpt('vs','tag')+'<div class="n-nt" id="shMsg">選ぶと相手を探し始めます。先攻と後攻はランダムです。</div>';
+  if(SH==='vs') h=hd('対人戦',1,`<span class="n-on${ONN>1?' on':''}" id="onN">${onTxt()}</span>`)+modeOpt('vs','solo')+(E.rule().tag?modeOpt('vs','tag'):'')+'<div class="n-nt" id="shMsg">選ぶと相手を探し始めます。先攻と後攻はランダムです。</div>';
   else if(SH==='cpu'){ const c=selCpuDeck();
-    h=hd('CPU戦')+modeOpt('cpu','solo')+modeOpt('cpu','tag')+`<div class="n-nt" id="shMsg">${c?`ソロマッチのCPUは「${esc(c.name)}」を使います。2on2マッチは毎回ランダムです。`:'CPUのデッキは毎回ランダムです。'}</div>`; }
+    h=hd('CPU戦')+modeOpt('cpu','solo')+(E.rule().tag?modeOpt('cpu','tag'):'')+`<div class="n-nt" id="shMsg">${c?!E.rule().tag?`CPUは「${esc(c.name)}」を使います。`:`ソロマッチのCPUは「${esc(c.name)}」を使います。2on2マッチは毎回ランダムです。`:'CPUのデッキは毎回ランダムです。'}</div>`; }
   else if(SH==='friend') h=hd('友達とプレイ')+`<button class="n-op" style="--of:linear-gradient(100deg,#A47C22,#4B380F)" onclick="roomCreate()"><span class="tt"><b class="hv">部屋を作る</b><span>4文字のコードが出るので、友達に伝えてください</span></span></button>`+
     `<div style="font-weight:800;font-size:14px;margin:15px 0 8px">友達の部屋に入る</div><div class="n-cdin hv"><i></i><i></i><i></i><i></i>`+
     `<input type="text" id="rmIn" maxlength="4" inputmode="text" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="部屋のコード" oninput="codeDraw()"><button class="btn sec" onclick="roomJoinUI()">入る</button></div>`+
@@ -3924,18 +3969,18 @@ function dcHash(t){ let a=0xdeadbeef, b=0x41c6ce57;    // 同じデッキ（中�
   a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909); b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);
   let n=4294967296*(2097151&b)+(a>>>0), s=''; for(let i=0;i<6;i++){ s+=DCA[n%31]; n=Math.floor(n/31); } return s; }
 async function dcIssue(d){
-  const v={kind:'deck',name:d.name,brand:d.brand||E.brandOf(d.leader),leader:d.leader,members:d.members,at:Date.now()};
+  const v={kind:'deck',name:d.name,brand:d.brand||E.brandOf(d.leader),...(d.brand2?{brand2:d.brand2}:{}),leader:d.leader,members:d.members,at:Date.now()};
   for(let i=0;i<4;i++){ const c=dcHash(dcKey(d)+i);    // 別のデッキと番号が重なったら、次の番号にする
     const r=await db.runTransaction(async tx=>{ const s=await tx.get(dcRef(c)); if(s.exists) return dcKey(s.data()||{})===dcKey(d); tx.set(dcRef(c),v); return true; });
     if(r) return c; }
   return ''; }
-const dcCard=d=>`<div class="n-dc"><div class="h"><div style="flex:none">${leadChip(d,52)}</div><div class="dn"><div class="t">${esc(d.name)}</div><div class="s"><span class="bbadge ${d.brand}">${esc(E.BRANDS[d.brand]||'')}</span> ${esc(RO[d.leader].n)}</div></div></div><div class="m">${d.members.map(k=>coin(k,36)).join('')}</div></div>`;
+const dcCard=d=>`<div class="n-dc"><div class="h"><div style="flex:none">${leadChip(d,52)}</div><div class="dn"><div class="t">${esc(d.name)}</div><div class="s">${brTags(d)} ${esc(RO[d.leader].n)}</div></div></div><div class="m">${d.members.map(k=>coin(k,36)).join('')}</div></div>`;
 function dcBox(o){ if(!o.code) return `<div class="n-code dk w">${o.err?'発行できませんでした':'発行しています…'}</div>`;
   const q=qrImg(dcUrl(o.code,o.d)), f=36-2*(o.code.match(/[mw]/g)||[]).length;      // 幅の広い m と w が多いコードは、少し小さくして枠に収める
   return `<div class="n-code dk">${q?`<img class="qr" src="${q}" alt="デッキのQRコード">`:''}<div class="cc"><div class="a">デッキコード</div><b class="hv" style="font-size:min(${f}px,${(f/4.02).toFixed(1)}vw)">${o.code}</b><div class="n-nt">スマホのカメラで読むと<br>このデッキが開きます</div></div></div>`; }
 function dcCopyView(){
   if(!DCS){ const A=listArr().filter(ruleOK); return A.length?`<div class="n-nt">コードを発行するデッキを選んでください。</div><div class="n-dls">${A.map(d=>{ const ng=deckBad(d);
-      return `<button class="deckrow"${ng?' disabled':''} onclick="dcPick('${d.id}')">${leadChip(d,40)}<div class="dn"><div class="t">${esc(d.name)}</div><div class="s">${ng?'条件を満たしていないので発行できません':esc((E.BRANDS[d.brand]||'')+' '+RO[d.leader].n)}</div></div></button>`; }).join('')}</div>`
+      return `<button class="deckrow"${ng?' disabled':''} onclick="dcPick('${d.id}')">${leadChip(d,40)}<div class="dn"><div class="t">${esc(d.name)}</div><div class="s">${ng?'条件を満たしていないので発行できません':esc(brTxt(d)+' '+RO[d.leader].n)}</div></div></button>`; }).join('')}</div>`
     :'<div class="n-nt">デッキがまだありません。先に「デッキ作成」で作ってください。</div>'; }
   const o=DCS; return dcCard({...o.d,brand:o.d.brand||E.brandOf(o.d.leader)})+dcBox(o)+
     `<div class="row" style="gap:8px">${o.err?`<button class="btn sec" onclick="dcPick('${o.d.id}')">もう一度発行する</button>`:`<button class="btn sec" id="dcBtn" onclick="dcCopy()"${o.code?'':' disabled'}>コードをコピー</button>`}<button class="btn" onclick="DCS=null;renderSheet()">ほかのデッキ</button></div>`+
@@ -3947,8 +3992,8 @@ async function dcCopy(){ const b=$('dcBtn'); if(!DCS||!DCS.code||!b) return;
   try{ await navigator.clipboard.writeText(DCS.code); b.textContent='コピーしました'; setTimeout(()=>{ b.textContent='コードをコピー'; },2000); }catch(e){ shMsg('コードを長押しして、コピーしてください。',1); } }
 // コードで受け取った内容は、そのまま使わずに確かめてから表示する
 function dcClean(x){ const own=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k), ks=[x.leader,...(Array.isArray(x.members)?x.members:[])];
-  if(x.kind!=='deck'||ks.length!==10||ks.some(k=>!own(RO,k))) return null;
-  return {name:String(x.name||'').slice(0,16)||'デッキ',brand:own(E.BRANDS,x.brand)?x.brand:E.brandOf(ks[0]),leader:ks[0],members:ks.slice(1)}; }
+  if(x.kind!=='deck'||(ks.length!==10&&ks.length!==18)||ks.some(k=>!own(RO,k))) return null;
+  return {name:String(x.name||'').slice(0,16)||'デッキ',brand:own(E.BRANDS,x.brand)?x.brand:E.brandOf(ks[0]),...(own(BRSH,x.brand2)?{brand2:x.brand2}:{}),leader:ks[0],members:ks.slice(1)}; }
 function dcDraw(){ const b=$('dcRes'); if(!b) return;
   b.innerHTML=DCL?dcCard(DCL)+'<button class="btn sec" onclick="dcAdd()">このデッキを追加</button>'
     :'<button class="btn sec" onclick="dcLoad()">デッキを読み込む</button><label class="btn n-file"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM20 14v2.5M14 20h2.5M20 20h-.5"/></svg>QRコードの画像から読み込む<input type="file" accept="image/*" aria-label="QRコードの画像を選ぶ" onchange="dcImage(this)"></label>'+
@@ -3974,18 +4019,19 @@ async function dcLoad(){
   const d=x&&dcClean(x);
   if(d&&!deckBad(d)){ DCL=d; dcDraw(); return; }
   shMsg(!x?(ng==='none'?'そのコードのデッキがありません。コードを確かめてください。':'読み込めませんでした。通信できる場所でもう一度押してください。')
-    :d&&!ruleOK(d)?'オリジナルだけのファイターが入ったデッキです。ホームの右上でルールをオリジナルに切り替えてから入れてください。'
+    :d&&deckG(d)!==GR()?(GR()?'10枚のデッキです。ホームの右上でルールをクラシックかオリジナルに切り替えてから入れてください。':'グランドのデッキです。ホームの右上でルールをグランドに切り替えてから入れてください。')
+    :d&&!ruleOK(d)?'追加した9枚のファイターが入ったデッキです。ホームの右上でルールをオリジナルに切り替えてから入れてください。'
     :'このデッキは使えませんでした。ページを開き直してから、もう一度入れてください。',1); }
 function dcAdd(){ if(!DCL) return; const n={id:(cpuMode()?'c':'d')+Date.now(),...DCL};
   listArr().push(n); setListSel(n.id); save(); closeSheet(); renderDeckList(); renderHome(); const L=$('deckList'); L.scrollTop=L.scrollHeight; note(`「${n.name}」を追加しました`); $('nTst').classList.add('top'); }
 
-// QRコードの中身＝このページのアドレス＋デッキコード。r=re はオリジナルで開く印。
+// QRコードの中身＝このページのアドレス＋デッキコード。r=re はオリジナル、r=grand はグランドで開く印。
 // openExternalBrowser は、LINEで読んでも普段のブラウザで開かせる印（LINEの中のブラウザではGoogleログインが通らないことがあるため）
-const dcUrl=(c,d)=>location.href.split(/[?#]/)[0].replace(/index\.html$/,'')+'?deck='+c+([d.leader,...d.members].some(k=>E.reOnly(k))?'&r=re':'')+'&openExternalBrowser=1';
+const dcUrl=(c,d)=>location.href.split(/[?#]/)[0].replace(/index\.html$/,'')+'?deck='+c+(deckG(d)?'&r=grand':[d.leader,...d.members].some(k=>E.reOnly(k))?'&r=re':'')+'&openExternalBrowser=1';
 // QRコードで開いたとき：ルール選択を飛ばして、そのデッキの中身を見せる
-const DCQ=(()=>{ const q=new URLSearchParams(location.search), c=q.get('deck')||''; return /^[a-z0-9]{6}$/.test(c)?{c,re:q.get('r')==='re'}:null; })();
+const DCQ=(()=>{ const q=new URLSearchParams(location.search), c=q.get('deck')||''; return /^[a-z0-9]{6}$/.test(c)?{c,r:q.get('r')||''}:null; })();
 function dcOpenQR(){ try{ history.replaceState(null,'',location.pathname); }catch(e){}      // 開き直したときに、また同じデッキが出ないように
-  setRule(DCQ.re?'re':RULE); openDeckList('my'); openSheet('dcode'); $('rmIn').value=DCQ.c; codeDraw(); dcLoad(); }
+  setRule(DCQ.r==='re'||DCQ.r==='grand'?DCQ.r:GR()?'canon':RULE); openDeckList('my'); openSheet('dcode'); $('rmIn').value=DCQ.c; codeDraw(); dcLoad(); }
 // QRコードを作る（バイトモード・誤り訂正M・型番1〜6＝106バイトまで）。戻り値は黒いマスを1とした表
 function qrBits(text){
   const B=[...new TextEncoder().encode(text)], TOT=[0,26,44,70,100,134,172], EC=[0,10,16,26,18,24,16], BL=[0,1,1,1,2,2,4];
@@ -4145,7 +4191,7 @@ const roomJoinUI=()=>roomOnce(async()=>{
     p.guestId=CID; p.guest=myUid(); p.phase='lobby'; p.selP=p.selC=null; return 'ok'; });
   if(r==='ok'||r==='back'){ roomEnter(code,side,false,r==='ok'?TXSEQ:0); return; }
   shMsg(r==='none'?'そのコードの部屋がありません。コードを確かめてください。':r==='full'?'その部屋にはもう2人入っています。':
-    r==='rule'?`その部屋は${rule==='re'?'オリジナル':'クラシック'}です。ホームの右上でルールを切り替えてから入ってください。`:'部屋に入れませんでした。通信できる場所でもう一度押してください。',1); });
+    r==='rule'?`その部屋は${RULEN[rule]||'別のルール'}です。ホームの右上でルールを切り替えてから入ってください。`:'部屋に入れませんでした。通信できる場所でもう一度押してください。',1); });
 // ソロマッチ・2on2マッチを選ぶ。同じほうをもう一度押すと取り消し
 async function roomPick(m){
   if(!RS||(m&&!RS.opp)) return;
@@ -4202,16 +4248,18 @@ async function roomResume(){
   if(!code||!hasStore2||!myUid()) return;
   const p=await rget(code), side=p&&p.kind==='room'?(p.hostId===CID?'P':p.guestId===CID?'C':null):null;
   if(!side){ roomMemo(null); return; }
-  if((p.rule||'canon')!==RULE){ RULE=p.rule||'canon'; try{ localStorage.setItem('fl_rule',RULE); }catch(e){} E.applyRule(RULE); fixSel(); }
+  if((p.rule||'canon')!==RULE) ruleTo(p.rule||'canon');
   roomEnter(code,side,p.guestId); if(p.phase==='over') RS.done=p.mid; }
 
 //====== deck list ======
 function renderDeckList(){
   const box=$('deckList'); box.innerHTML='';
+  const hint=cpuMode()?'タップで設定します。選ばなければ毎回ランダムです。':GR()?'グランドの18枚のデッキだけを表示しています。':'';
+  $('deckHint').textContent=hint; $('deckHint').style.display=hint?'':'none'; $('dkSeg').style.display=cpuMode()||!E.rule().tag?'none':'';
   if(!cpuMode()) DECKS=DECKS.filter(d=>!/^s\d/.test(d.id));
   const A=listArr().filter(ruleOK), S=listSel();
   if(!A.length){ box.innerHTML='<div class="mutx">'+(cpuMode()?'CPUのデッキはまだありません。':'デッキがありません。')+
-    (listArr().length?'<br>（オリジナルだけのカードを含むデッキは、クラシックでは表示されません）':'')+'</div>'; return; }
+    (GR()?'<br>「デッキ作成」から、グランド用の18枚のデッキを作れます。':listArr().length?'<br>（ほかのルールのデッキは、ここには表示されません）':'')+'</div>'; return; }
   for(const d of A){
     const L=RO[d.leader]||{n:'(リーダー未設定)',a:[],t:'n',atk:0,r:'B'};
     const row=document.createElement('div');
@@ -4219,12 +4267,12 @@ function renderDeckList(){
     row.className='deckrow'+(d.id===S?' cur':'')+(dErr.length?' bad':'');
     row.innerHTML=`<div style="width:40px">${chip(L,{lead:true,atk:200,style:'width:40px;--gsz:11px;--asz:8px',arrows:E.LEAD_ARTS,type:'n'})}</div>
       <div class="dn"><div class="t">${esc(d.name)} ${d.id===S?'✓':''}${dErr.length?' <span style="color:var(--atkup)">⚠</span>':''}</div>
-      <div class="s"><span class="bbadge ${d.brand||'ggg'}">${esc(E.BRANDS[d.brand||'ggg'])}</span>${(()=>{const n=[d.leader,...d.members].filter(x=>E.brandOf(x)==='free').length;return n?` <span class="bbadge free">FL${n}</span>`:'';})()} ${esc(L.n)}</div></div>`;
+      <div class="s">${brTags(d)}${(()=>{const n=[d.leader,...d.members].filter(x=>E.brandOf(x)==='free').length;return n?` <span class="bbadge free">FL${n}</span>`:'';})()} ${esc(L.n)}</div></div>`;
     row.onclick=()=>{ setListSel((cpuMode()&&d.id===S)?null:d.id); save(); renderDeckList(); renderHome(); if(BACKSH&&!cpuMode()) deckBack(); };
     const be=document.createElement('button'); be.className='n-ib'; be.innerHTML=nIc('pen'); be.setAttribute('aria-label','編集');
     be.onclick=e=>{ e.stopPropagation(); dim(()=>openEditor(d)); };
     const bd=document.createElement('button'); bd.className='n-ib del'; bd.innerHTML=nIc('del'); bd.setAttribute('aria-label','削除');
-    bd.onclick=e=>{ e.stopPropagation(); if(confirm(`「${d.name}」を削除しますか？`)){ const A2=listArr(); A2.splice(A2.findIndex(x=>x.id===d.id),1); if(listSel()===d.id) setListSel(cpuMode()?null:(A2[0]?.id??null)); save(); renderDeckList(); renderHome(); } };
+    bd.onclick=e=>{ e.stopPropagation(); if(confirm(`「${d.name}」を削除しますか？`)){ const A2=listArr(); A2.splice(A2.findIndex(x=>x.id===d.id),1); if(listSel()===d.id) setListSel(cpuMode()?null:(A2.filter(ruleOK)[0]?.id??null)); save(); renderDeckList(); renderHome(); } };
     row.appendChild(be); row.appendChild(bd); box.appendChild(row);
   }
 }
@@ -4247,7 +4295,7 @@ function renderTagList(){
   const box=$('tagList'); box.innerHTML='';
   const PL=TPAIRS.filter(pairRuleOK);
   if(!PL.length){ box.innerHTML='<div class="mutx">組み合わせがありません。'+
-    (TPAIRS.length?'<br>（オリジナルだけのカードを含む組み合わせは、クラシックでは表示されません）':'')+'</div>'; return; }
+    (TPAIRS.length?'<br>（追加した9枚を含む組み合わせは、クラシックでは表示されません）':'')+'</div>'; return; }
   for(const p of PL){
     const row=document.createElement('div');
     row.className='deckrow'+(p.id===TSEL?' cur':'')+(pairDecks(p)?'':' bad');
@@ -4269,8 +4317,9 @@ function renderTagEdit(){
     sl.appendChild(row);
   }
   const box=$('tagDecks'); box.innerHTML='';
-  if(!DECKS.length) box.innerHTML='<div class="mutx">デッキがありません。先に「デッキ編成」で作ってください。</div>';
-  for(const d of DECKS){
+  const DL=DECKS.filter(d=>!deckG(d));      // グランドの18枚のデッキは、2on2では使えない
+  if(!DL.length) box.innerHTML='<div class="mutx">デッキがありません。先に「デッキ編成」で作ってください。</div>';
+  for(const d of DL){
     const row=document.createElement('div'); row.className='deckrow'+(deckBad(d)?' bad':'');
     row.innerHTML=`<div style="flex:1;min-width:0">${deckLine(d,'')}</div>`;
     row.onclick=()=>{ if(deckBad(d)) return; TED[TED.slot]=d.id; if(TED.slot==='s'&&!TED.g) TED.slot='g'; renderTagEdit(); };
@@ -4287,13 +4336,14 @@ function toggleSMode(){ SMODE=(SMODE==='and')?'or':'and';
   const b=$('smBtn'); if(b) b.textContent=(SMODE==='and')?'AND':'OR';
   renderGrid(); }
 function openEditor(deck){
-  if(deck){ ED={id:deck.id,sel:[deck.leader,...deck.members],leader:deck.leader,brand:deck.brand||E.brandOf(deck.leader)};
+  if(deck){ ED={id:deck.id,sel:[deck.leader,...deck.members],leader:deck.leader,brand:deck.brand||E.brandOf(deck.leader),brand2:null};
+    if(GR()) ED.brand2=deck.brand2||deckBr(deck).find(b=>b!==ED.brand)||null;
     $('deckName').value=deck.name; $('editMsg').textContent=''; $('searchBox').value=''; RFILT='ALL';
     renderFilt(); renderGrid(); show('scrEdit'); }
-  else { show('scrBrand'); }
+  else { BSEL=[]; renderBrandGrid(); show('scrBrand'); }
 }
-function pickBrand(b){
-  ED={id:null,sel:[],leader:null,brand:b};
+function pickBrand(b,b2){
+  ED={id:null,sel:[],leader:null,brand:b,brand2:b2||null};
   $('deckName').value=''; $('editMsg').textContent=''; $('searchBox').value=''; RFILT='ALL';
   renderFilt(); renderGrid(); show('scrEdit');
 }
@@ -4335,12 +4385,12 @@ function cardFilter(list,o){
       return v||(RORD[A.r]-RORD[B.r])||a.localeCompare(b); }); }
 function normQ(s){ return (s||'').normalize('NFKC').toLowerCase(); }
 //====== デッキ編成（スロット2×5・一覧3×4・ドラッグ）======
-// ED.slots[0] がリーダー、1〜9 がメンバー（空きは null）。ED.sel と ED.leader は edSync() で slots から作る（saveDeck はそのまま使う）
+// ED.slots[0] がリーダー、1〜9（グランドは1〜17で、スロットは3×6）がメンバー（空きは null）。ED.sel と ED.leader は edSync() で slots から作る（saveDeck はそのまま使う）
 let EDPG=0, EDSIG='', EDLAST=null, EDMODE='sk', EDCUR=null, EDRG=null;
 // リーダー枠の印：🔄のように、円いスロットを時計回りの2本の弧矢印で囲む（赤みの強い明るい色・半透明）
 const LDMARK='<svg class="ldm" viewBox="0 0 100 100"><path d="M7.71 34.61 A45 45 0 0 1 92.29 34.61"/><polygon points="95.71,44.01 98.87,32.22 85.71,37.00"/><path d="M92.29 65.39 A45 45 0 0 1 7.71 65.39"/><polygon points="4.29,55.99 1.13,67.78 14.29,63.00"/></svg>';
 function edSlots(){
-  if(!ED.slots){ const m=ED.sel.filter(k=>k!==ED.leader); ED.slots=[ED.leader||null,...m].concat(Array(10).fill(null)).slice(0,10); }
+  if(!ED.slots){ const m=ED.sel.filter(k=>k!==ED.leader); ED.slots=[ED.leader||null,...m].concat(Array(E.rule().size).fill(null)).slice(0,E.rule().size); }
   return ED.slots; }
 function edSync(){ ED.sel=ED.slots.filter(Boolean); ED.leader=ED.slots[0]||null; }
 // この並びが成り立つか。成り立たなければ理由を返す
@@ -4348,10 +4398,10 @@ function edCheck(S){
   const L=S[0]; if(L&&!(RO[L].r==='US'||RO[L].r==='S')) return 'リーダーにできるのはUS級・S級だけです';
   const ks=S.filter(Boolean);
   if(new Set(ks).size!==ks.length) return '同じカードは1枚まで';
-  if(ks.filter(k=>RO[k].r==='US').length>1) return 'US級はデッキに1枚まで';
+  const N=E.rule(); if(ks.filter(k=>RO[k].r==='US').length>N.us) return `US級はデッキに${N.us}枚まで`;
   for(const k of ks){ const c=RO[k], o=c.sc&&ks.find(x=>x!==k&&RO[x].sc===c.sc); if(o) return `スタイルチェンジ: ${RO[o].n} と同一キャラのため同時編成できません`; }
   const bs=[...new Set(ks.map(k=>E.brandOf(k)).filter(b=>b!=='free'))];
-  if(bs.length>1) return `ブランド混成不可: ${bs.map(b=>E.BRANDS[b]).join(' と ')} は一緒に編成できません`;
+  if(bs.length>N.br) return N.br>1?`ブランドは${N.br}種類まで: ${bs.map(b=>BRSH[b]).join('・')} は一緒に編成できません`:`ブランド混成不可: ${bs.map(b=>E.BRANDS[b]).join(' と ')} は一緒に編成できません`;
   return null; }
 function edMsg(t,bad){ $('editMsg').innerHTML=t?(bad?`<span style="color:var(--atkup)">${esc(t)}</span>`:esc(t)):''; }
 // 空いているメンバー枠に入れると成り立たないカード（一覧で薄く出す）
@@ -4360,9 +4410,9 @@ function renderGrid(){
   if(ED!==EDLAST){ EDLAST=ED; EDCUR=null; EDPG=0; }
   edSlots();
   const q=normQ($('searchBox').value).trim();
-  const sig=q+'|'+RFILT+'|'+SORT+'|'+SORTDIR+'|'+SMODE+'|'+ED.brand; if(sig!==EDSIG){ EDSIG=sig; EDPG=0; }
+  const sig=q+'|'+RFILT+'|'+SORT+'|'+SORTDIR+'|'+SMODE+'|'+ED.brand+'|'+ED.brand2; if(sig!==EDSIG){ EDSIG=sig; EDPG=0; }
   const filt=list=>cardFilter(list,{q,rf:RFILT,sort:SORT,dir:SORTDIR,mode:SMODE});
-  const keys=filt(E.deckList(ED.brand)).concat(ED.brand!=='free'?filt(E.deckList('free')):[]);
+  const keys=filt(E.deckList(ED.brand).concat(ED.brand2?E.deckList(ED.brand2):[])).concat(ED.brand!=='free'?filt(E.deckList('free')):[]);
   const PER=12, np=Math.max(1,Math.ceil(keys.length/PER)); EDPG=Math.max(0,Math.min(EDPG,np-1));
   const g=$('cardGrid'); g.innerHTML='';
   if(!keys.length) g.innerHTML='<div class="mutx" style="grid-column:1/-1;font-size:11px">該当なし</div>';
@@ -4374,7 +4424,7 @@ function renderGrid(){
     g.appendChild(c);
   }
   $('edPageN').textContent=`${EDPG+1} / ${np}（${keys.length}枚）`;
-  $('editCount').textContent=ED.sel.length+'/10';
+  $('editCount').textContent=ED.sel.length+'/'+E.rule().size;
   edRenderSlots(); edInfo(); fitEdGrid();
 }
 function edPage(dv){ EDPG+=dv; renderGrid(); }
@@ -4391,7 +4441,7 @@ function fitEdGrid(){
 window.addEventListener('resize',fitEdGrid);
 try{ new ResizeObserver(()=>fitEdGrid()).observe($('scrEdit')); }catch(e){}
 function edRenderSlots(){
-  const b=$('edSlots'); b.innerHTML='';
+  const b=$('edSlots'); b.innerHTML=''; b.classList.toggle('g18',E.rule().size>10);
   edSlots().forEach((k,i)=>{
     const s=document.createElement('div'); s.className='eslot'+(k?' fill':'')+(i===0?' lead':''); s.dataset.si=i;
     s.innerHTML=(i===0?LDMARK:'')+(k?chip(RO[k],{}):(i===0?'<span class="ph">リーダー</span>':''));
@@ -4456,8 +4506,8 @@ function saveDeck(){
   try{
     const errs=E.validateDeck(ED.sel,ED.leader);
     if(errs.length){ m.innerHTML='<span style="color:var(--atkup)">'+errs.map(esc).join('<br>')+'</span>'; return; }
-    const name=$('deckName').value.trim()||((cpuMode()?'CPU ':'')+E.BRANDS[ED.brand]+'デッキ');
-    const deck={id:ED.id||((cpuMode()?'c':'d')+Date.now()),name,brand:ED.brand,leader:ED.leader,members:ED.sel.filter(k=>k!==ED.leader)};
+    const name=$('deckName').value.trim()||((cpuMode()?'CPU ':'')+brName(ED.brand,ED.brand2)+'デッキ');
+    const deck={id:ED.id||((cpuMode()?'c':'d')+Date.now()),name,brand:ED.brand,...(ED.brand2?{brand2:ED.brand2}:{}),leader:ED.leader,members:ED.sel.filter(k=>k!==ED.leader)};
     const A=listArr();
     const i=A.findIndex(x=>x.id===deck.id);
     if(i>=0)A[i]=deck; else A.push(deck);
@@ -4473,7 +4523,7 @@ function saveDeck(){
 // CPUと同じ基準で1つ組み、編集画面に流し込む（そのまま保存できる）
 function randomPick(){
   const d=E.buildDeck(Math.random);
-  openEditor({id:null,name:(cpuMode()?'CPU ':'')+E.BRANDS[d.brand]+'デッキ',brand:d.brand,leader:d.leader,members:d.members});
+  openEditor({...d,id:null,name:(cpuMode()?'CPU ':'')+brName(d.brand,d.brand2)+'デッキ'});
   $('editMsg').textContent='CPUと同じ基準でランダムに選びました。このまま保存できます。';
 }
 function randomDeck(brand){
@@ -4616,9 +4666,9 @@ function render(bd){
   $('pPill').textContent=pFirst?'先攻':'後攻'; $('cPill').textContent=pFirst?'後攻':'先攻';
   $('pPill').className='turnpill'+(G.act===ME?' act':''); $('cPill').className='turnpill'+(G.act===OPP?' act':'');
   $('turnInfo').innerHTML=`<span class="turnbig">ターン <i>${G.turn}</i></span>`+
-    `<span class="turnsub"> / 20</span>`+
+    `<span class="turnsub"> / ${E.rule().max}</span>`+
     '';
-  $('obI').textContent=G.turn>=11?`⚠OB ${(G.turn-10)*100}`:'';      // オーバーバーストの追加ダメージ（中央の幅が変わらないように、左の空きに出す）
+  const OB=E.rule().ob; $('obI').textContent=G.turn>OB?`⚠OB ${(G.turn-OB)*100}`:'';      // オーバーバーストの追加ダメージ（中央の幅が変わらないように、左の空きに出す）
   $('tebanI').textContent=G.turn?(E.isFirstSingle(G)?'手番 1/1':'手番 '+G.teban+'/2'):'';
   $('plMe').classList.toggle('act',!!G.turn&&G.act===ME&&!G.win); $('plOp').classList.toggle('act',!!G.turn&&G.act===OPP&&!G.win);
   const b=$('board'); b.innerHTML='';
@@ -5551,7 +5601,7 @@ function fin(){
   const dn=o=>E.lead(G,o).hp<=0, both=G.win==='draw'&&dn('P')&&dn('C'), kind=G.win==='draw'?'draw':G.win===ME?'win':'lose';      // both＝両方のHPが同時に0。両方のリーダーが砕けて、引き分け
   $('resBig').textContent=RSC[kind].t;
   const last=G.log.filter(e=>e.t==='end').pop();
-  $('resSub').textContent=last?.r==='surrender'?(G.win===ME?'相手が降参':'降参しました'):last?.r==='t20'?'20ターン経過':last?.r==='full'?'盤面満杯':(last?.r==='special'?'特殊勝利':both?'両者同時にHP0':'リーダー撃破');
+  $('resSub').textContent=last?.r==='surrender'?(G.win===ME?'相手が降参':'降参しました'):last?.r==='t20'?`${E.rule().max}ターン経過`:last?.r==='full'?'盤面満杯':(last?.r==='special'?'特殊勝利':both?'両者同時にHP0':'リーダー撃破');
   const online=(MODE==='online'||MODE==='p2p'||MODE==='paste');
   $('rematchBox').style.display=online?'block':'none';
   $('btnQuitRes').textContent=RS?'ホームへ（部屋に残ります）':online?'終了してホームへ':'ホームへ';
@@ -5620,7 +5670,7 @@ function rsText(k){ const c=RSC[k], {d,w}=rsWord(c.t), g=(id,s)=>`<linearGradien
     st(31,'#05070F',.55,' transform="translate(0 5)"')+st(27,'#0B0E1A')+st(22,'url(#rsS)')+st(8,'#1B1F2E')+`<path d="${d}" fill="url(#rsF)" fill-rule="evenodd"/></svg>`}; }
 // 使ったデッキのブランド（2on2は2つのデッキぶん）。フリーランスだけのデッキは free
 const rsBrands=()=>{ const d=G.decks[ME], L=d.tagSub?d.tagSub.map((s,i)=>[d.tagLds[i],...s.all]):[[E.lead(G,ME).key,...d.all]];
-  return [...new Set(L.map(ks=>{ const n={}; ks.forEach(k=>{ const b=E.brandOf(k); if(b&&b!=='free') n[b]=(n[b]||0)+1; }); return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]||'free'; }))]; };
+  return [...new Set(L.map(ks=>{ const n={}; ks.forEach(k=>{ const b=E.brandOf(k); if(b&&b!=='free') n[b]=(n[b]||0)+1; }); const a=Object.keys(n).sort((a,b)=>n[b]-n[a]).slice(0,E.rule().br); return a.length?a:['free']; }).flat())]; };
 
 //---- ヒビと破片 ----
 // ガラスの割れ方：当たった点から伸びるヒビと、それをつなぐヒビで、円を不ぞろいな破片に分ける。R＝コマの半径
@@ -6074,7 +6124,7 @@ async function joinCode(code,d,msg){
       tx.set(ref,roomFields(p)); SEQ=p.seq; return 'ok';
     });
   }catch(e){ res='err'; }
-  if(res!=='ok'){ msg(res==='none'?'部屋が見つかりません':res==='full'?'その部屋は満室です':res==='rule'?'相手とルール（クラシック／オリジナル）が違います':res==='mix'?TAGMIX:'参加に失敗しました',1); return false; }
+  if(res!=='ok'){ msg(res==='none'?'部屋が見つかりません':res==='full'?'その部屋は満室です':res==='rule'?'相手とルールが違います':res==='mix'?TAGMIX:'参加に失敗しました',1); return false; }
   stopScan(); MODE='online'; ME='C'; OPP='P'; ROOM=code; OPPGONE=false;
   msg('参加しました。準備中…'); startPoll(); return true;
 }
@@ -6695,10 +6745,18 @@ const BLOGO={j18:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADD
 const BFULL={j18:'十八番街',ggg:'Gear Gadget Generators',toys:'TOYS of the DEAD',
   ask:'アスリートクリーチャーズ',jp:'JUSTICE PROFESSIONALS',free:'フリーランス'};
 // ブランド選択：ロゴの上下にロゴと正式名称。最後の枠はランダム
-function renderBrandGrid(){ const g=$('bgrid'); if(!g) return;
-  g.innerHTML=['j18','ggg','toys','ask','jp'].map(b=>
-    `<button class="bcell" onclick="dim(()=>pickBrand('${b}'))"><span class="blogo big" style="--bc:${BRC[b]}">`+
-    `<img src="${BLOGO[b]}" alt=""></span><span class="bnm">${esc(BFULL[b])}</span></button>`).join('')
+// グランドは、タップで2種類まで選んでから「〜で作る」を押す
+let BSEL=[];
+function tapBrand(b){ const i=BSEL.indexOf(b), n=E.rule().br; if(i>=0) BSEL.splice(i,1); else if(BSEL.length<n) BSEL.push(b);
+  else { note(`ブランドは${n}種類までです。外すときは、もう一度押してください`); return; }
+  renderBrandGrid(); }
+function renderBrandGrid(){ const g=$('bgrid'); if(!g) return; const two=E.rule().br>1, n=BSEL.length, go=$('bGo');
+  g.classList.toggle('g2',two); $('bHint').textContent=two?'ブランドを2種類まで選べます。':'デッキは1ブランドのみで構築します（混成不可）';
+  $('bNote').style.display=$('bAll').style.display=two?'none':''; go.style.display=two?'':'none'; go.disabled=!n;
+  go.textContent=n>1?`${BSEL.map(b=>BRSH[b]).join('＋')}で作る`:n?`${BRSH[BSEL[0]]}だけで作る`:'ブランドを選んでください';
+  g.innerHTML=['j18','ggg','toys','ask','jp'].map(b=>{ const i=BSEL.indexOf(b);
+    return `<button class="bcell${two&&i>=0?' on':''}" style="--bc:${BRC[b]}" ${two?`aria-pressed="${i>=0}" onclick="tapBrand('${b}')"`:`onclick="dim(()=>pickBrand('${b}'))"`}><span class="blogo big">`+
+    `<img src="${BLOGO[b]}" alt=""></span><span class="bnm">${esc(BFULL[b])}</span></button>`; }).join('')
    +`<button class="bcell rnd" onclick="dim(randomPick)"><span class="blogo big" style="--bc:#8FA2BE">`+
     `<span class="qm">？</span></span><span class="bnm">ランダム</span></button>`;
 }
@@ -6789,7 +6847,6 @@ async function bootGame(){ renderStatic(); renderMe(); profMe();
   for(const d of CDECKS){ d._err=E.validateDeck([d.leader,...d.members],d.leader); }
   if(CSEL&&!CDECKS.some(d=>d.id===CSEL)) CSEL=null;
   if(!TPAIRS.some(p=>p.id===TSEL)) TSEL=TPAIRS[0]?.id??null;
-  if(!DECKS.some(d=>d.id===SEL)) SEL=DECKS[0]?.id??null;
   if(!DECKS.length||DECKS.some(d=>/^s\d/.test(d.id))){
     DECKS=DECKS.filter(d=>!/^s\d/.test(d.id));
     DECKS=[
@@ -6803,8 +6860,9 @@ async function bootGame(){ renderStatic(); renderMe(); profMe();
       {id:'t8',name:'リミットデッキ',brand:'jp',leader:'j050',members:['j090','j045','j046','j048','j061','j062','j076','j081','j080']},
       {id:'t9',name:'猫磨デッキ',brand:'j18',leader:'h091',members:['h105','h044','h046','h058','h063','h084','h087','h088','h089']},
       {id:'t10',name:'回復デッキ',brand:'j18',leader:'h093',members:['h035','h056','h067','h073','h076','h078','h080','h081','f009']}];
-    SEL='t1'; save();
+    if(GR()) SEL2='t1'; else SEL='t1'; save();
   }
+  fixSel();
   renderBrandGrid(); renderHome(); SAVED=JSON.stringify(packDecks()); loadGate();
   if(DCQ) dcOpenQR(); else await roomResume();   // QRコードで開いた画面は部屋に戻さない（元のタブが部屋にいることがあるため）
 }
