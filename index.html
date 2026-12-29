@@ -267,11 +267,11 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 .ldm{position:absolute;left:-7px;top:-7px;width:calc(100% + 14px);height:calc(100% + 14px);pointer-events:none;z-index:0}
 .ldm path{fill:none;stroke:rgba(255,85,140,.68);stroke-width:6;stroke-linecap:round}
 .ldm polygon{fill:rgba(255,85,140,.68)}
-/* グランド：18枠を3×6で並べる。2×5のときと同じくらいの高さに収めて、説明欄と一覧の大きさを変えない */
-.edslots.g18{grid-template-columns:repeat(6,1fr);gap:5px 4px}
-.edslots.g18 .eslot{width:min(46px,100%);justify-self:center}
-.edslots.g18 .eslot .chip{width:82%;--gsz:10px;--asz:7.2px}.edslots.g18 .eslot .ph{font-size:8px}
-.edslots.g18 .ldm{left:-5px;top:-5px;width:calc(100% + 10px);height:calc(100% + 10px)}
+/* グランド：14枠を2×7で並べる */
+.edslots.grd{grid-template-columns:repeat(7,1fr);gap:9px 4px;margin-top:9px}
+.edslots.grd .eslot{width:min(50px,100%);justify-self:center}
+.edslots.grd .eslot .chip{width:82%;--gsz:10.5px;--asz:7.6px}.edslots.grd .eslot .ph{font-size:8px}
+.edslots.grd .ldm{left:-5px;top:-5px;width:calc(100% + 10px);height:calc(100% + 10px)}
 /* デッキ編成は上下2つの層。説明文が伸びたぶんは上の層の余白（スロットと検索窓の間）で受け、検索窓から下は動かさない */
 .edtop{flex:0 1 330px;min-height:0;position:relative;display:flex;flex-direction:column}
 .edtop>.row,.edtop>.edslots{flex:none}
@@ -1015,8 +1015,8 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
     <p class="sm">追加した9枚は、クラシックでは使えません。</p>
     <div class="cs" id="rlO"></div></button>
   <button class="n-rl grand" onclick="dim(()=>setRule('grand'))"><h2 class="hv">グランド</h2>
-    <p>デッキは18枚。性能は原作どおりです。<b>606枚</b>。</p>
-    <p class="sm">US級2体、ブランド2種類まで。オーバーバーストは15ターン目の終わりから。最長25ターン。2on2はありません。</p>
+    <p>デッキは14枚、リーダーのHPは4500。<b>606枚</b>。</p>
+    <p class="sm">性能は原作どおり。US級2体、ブランド2種類まで。オーバーバーストは15ターン目の終わりから。最長25ターン。2on2なし。</p>
     <div class="cs" id="rlG"></div></button>
 </section>
 
@@ -1911,8 +1911,11 @@ const ROSTER={}; R.forEach(c=>ROSTER[c.k]=c);
 // クラシック（原作準拠版）／オリジナル（独自調整版）の切り替え：調整されているカードだけを差し替える
 const RE_CARDS={}; for(const k in CANON_PATCH) if(ROSTER[k]) RE_CARDS[k]=ROSTER[k];
 // ルールごとの決まり。size＝デッキの枚数（リーダーを含む）、us＝US級の上限、br＝ブランドの種類の上限（フリーランスは数えない）、
-// ob＝何ターン目の終わりからオーバーバーストが始まるか、max＝決着がつかないときに引き分けになるターン、all＝追加の9枚も使えるか、tag＝2on2があるか。グランドのカードの性能はクラシックと同じ
-const RULES={canon:{size:10,us:1,br:1,ob:10,max:20,all:false,tag:true},re:{size:10,us:1,br:1,ob:10,max:20,all:true,tag:true},grand:{size:18,us:2,br:2,ob:15,max:25,all:true,tag:false}};
+// ob＝何ターン目の終わりからオーバーバーストが始まるか、max＝決着がつかないときに引き分けになるターン、all＝追加の9枚も使えるか、tag＝2on2があるか、
+// hp＝リーダーのHP、fb＝FBが使えるようになるHP（これ以下）、pinch＝ピンチになるHP（これ以下）。グランドのカードの性能はクラシックと同じ
+const RULES={canon:{size:10,us:1,br:1,ob:10,max:20,all:false,tag:true,hp:3500,fb:2000,pinch:1500},
+  re:{size:10,us:1,br:1,ob:10,max:20,all:true,tag:true,hp:3500,fb:2000,pinch:1500},
+  grand:{size:14,us:2,br:2,ob:15,max:25,all:true,tag:false,hp:4500,fb:3000,pinch:2000}};
 // 独自調整版で追加された9枚。原作準拠版では選べない（データは残すので既存の対戦ログは壊れない）
 const RE_ONLY=['t105','t106','t107','j097','j098','h118','h119','h120','h121'];
 let RULE_NOW='canon';
@@ -1958,7 +1961,7 @@ function validateDeck(keys,leaderKey){
 function mk(g,key,owner,isLead){
   const d=ROSTER[key];
   return {uid:g.uid++,key,owner,lead:!!isLead,name:d.n,rar:d.r,
-    type:isLead?'n':d.t, base:isLead?200:d.atk, hp:isLead?3500:d.hp, max:isLead?3500:d.hp,
+    type:isLead?'n':d.t, base:isLead?200:d.atk, hp:isLead?rule().hp:d.hp, max:isLead?rule().hp:d.hp,
     arts:isLead?LEAD_ARTS.slice():d.a.slice(),
     pB:0,tB:0,hB:0, barrier:false, prot:0, st:null, stN:0,
     conv:null, tyOv:null, tyOvDur:null, seq:0, artsTmp:null,
@@ -2153,7 +2156,7 @@ function dmg(g,f,n,kind,src){      // 戻り値＝実際に与えたダメージ
   f.hp-=n; ev(g,'dmg',{uid:f.uid,amt:n,kind,lead:f.lead,owner:f.owner});
   { const sd2=skl(f); if(sd2&&sd2.tr==='selfDmgBuff'){ f.pB+=n; ev(g,'buff',{n:1,v:n,u:[f.uid]}); } }
   onDealt(g,f,got,kind,src);
-  if(f.lead){ if(f.hp<=2000)g.fb[f.owner].on=true; if(f.hp<=0){f.hp=0;(g.dead=g.dead||{})[f.owner]=1;} }
+  if(f.lead){ if(f.hp<=rule().fb)g.fb[f.owner].on=true; if(f.hp<=0){f.hp=0;(g.dead=g.dead||{})[f.owner]=1;} }
   else if(f.hp<=0){ removeFighter(g,f); }
   return got; }
 // メンバーの退場（撃破・強制退場 共通）
@@ -2536,7 +2539,7 @@ function runInner(g,src,ops,ctx){
       case 'hpCut': { const cv=amount(g,src,op.v,ctx);
         for(const f of T){ if(f.hp<=0) continue;
           f.hp=Math.max(0,f.hp-cv); ev(g,'setHp',{uid:f.uid,v:f.hp});
-          if(f.lead){ if(f.hp<=2000)g.fb[f.owner].on=true; if(f.hp<=0)(g.dead=g.dead||{})[f.owner]=1; }
+          if(f.lead){ if(f.hp<=rule().fb)g.fb[f.owner].on=true; if(f.hp<=0)(g.dead=g.dead||{})[f.owner]=1; }
           else if(f.hp<=0) removeFighter(g,f); }
         break; }
       case 'setHp': { const hv=amount(g,src,op.v,ctx); for(const f of T){ f.hp=Math.min(f.max,hv); ev(g,'setHp',{uid:f.uid,v:f.hp}); } break; }
@@ -3056,7 +3059,7 @@ function checkCond(g,f,c,ctx){
   if(c.trigAtkGE!=null&&(!ctx.trigger||eff(g,ctx.trigger)<c.trigAtkGE)) return false;
   if(c.foeArts8&&!mem(g,other(f.owner)).some(m=>m.arts.length>=8)) return false;
   if(c.turnLE!=null&&g.turn>c.turnLE) return false;
-  if(c.pinch&&lead(g,f.owner).hp>1500) return false;
+  if(c.pinch&&lead(g,f.owner).hp>rule().pinch) return false;
   if(c.hpLE!=null&&f.hp>c.hpLE) return false;
   if(c.hpEQ!=null&&f.hp!==c.hpEQ) return false;
   if(c.trigLong&&(!ctx.trigger||ty(ctx.trigger)!=='l')) return false;
@@ -3733,7 +3736,7 @@ function syncDecks(){
     const on=i=>$(i).classList.contains('on'); if(on('scrDecks')) renderDeckList(); if(on('scrTag')) renderTagList(); if(on('scrFig')) renderFig();
   }).catch(()=>{}).then(()=>{ SYNC=null; }); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) syncDecks(); });
-// いまのルールで使えるデッキか（使えないものは一覧にも出さない）。グランドは18枚のデッキだけ、ほかの2つは10枚のデッキだけ。追加した9枚を含むデッキは、クラシックでは使わない
+// いまのルールで使えるデッキか（使えないものは一覧にも出さない）。グランドは14枚のデッキだけ、ほかの2つは10枚のデッキだけ。追加した9枚を含むデッキは、クラシックでは使わない
 const deckG=d=>(d.members||[]).length>9;          // グランドのデッキか
 const ruleOK=d=>!d||(deckG(d)===GR()&&(E.rule().all||![d.leader,...(d.members||[])].some(k=>E.reOnly(k))));
 // ブランドの表示。グランドのデッキは、入っているブランドを2種類まで並べる
@@ -3786,6 +3789,9 @@ function show(id){ const was=scrNow(), seg=k=>k==='scrDecks'||k==='scrTag';
 // お知らせ（アップデート履歴）。新しい版を上に足す
 // v＝版、d＝日付、l＝ホームに出す要点、s＝タップで開く詳しい内容［見出し, 文, ファイターごとの変更］
 const NEWS=[
+  {v:'ver 3.1',d:'2026年12月29日',l:['グランドのデッキを14枚、HPを4500に変えました','グランドのFBとピンチのHPを変えました','対戦が始まった瞬間の降参の不具合を修正しました'],
+   s:[['グランドの変更',['デッキは、18枚から14枚になりました（リーダーを含みます）。18枚で作ったデッキは、編集で開くと14枚に直せます。','リーダーのHPは、3500から4500になりました。','FBは、リーダーのHPが3000以下になると使えます（今までは2000以下）。','ピンチになるのは、リーダーのHPが2000以下のときです（今までは1500以下）。']],
+      ['不具合の修正',['オンライン対戦が始まった瞬間に降参すると、結果画面が出なかったり、相手に降参が伝わらなかったりすることがありました。どちらも直しました。']]]},
   {v:'ver 3.0',d:'2026年12月29日',l:['新しいルール「グランド」を追加しました','デッキ18枚、US級2体、ブランド2種類までのルールです'],
    s:[['グランドのルール',['デッキは、リーダーを含めて18枚です。リーダーは今までどおり1体です。','US級は2体まで、ブランドは2種類まで入れられます。フリーランスは、ブランドの数に入りません。','カードの性能はクラシックと同じです。オリジナルで追加した9枚も使えます。','オーバーバーストは、10ターン目ではなく15ターン目の終わりから始まります。','決着がつかないときは、20ターンではなく25ターンで引き分けになります。','2on2マッチはありません。']],
       ['デッキ',['グランドのデッキは、クラシックやオリジナルのデッキとは別に表示されます。使うデッキも、別に覚えます。','デッキコードとQRコードも使えます。']]]},
@@ -3861,7 +3867,7 @@ function note(t){ const e=$('nTst'); e.textContent=t; e.classList.add('on'); e.c
 // 起動時に1回だけ組み立てるもの
 function renderStatic(){
   $('rlC').innerHTML=[...LINEUP,'g011','a093','h075'].map(k=>coin(k,45,'--w:45px;--n:8')).join('');
-  $('rlG').innerHTML=[...LINEUP,'j097','g011','t107','a093','h120','j027','t074','h118','h075','j098','h084','t105'].map(k=>coin(k,37,'--w:37px;--n:17')).join('');
+  $('rlG').innerHTML=[...LINEUP,'j097','g011','t107','a093','h120','j027','j098','h118'].map(k=>coin(k,39,'--w:39px;--n:13')).join('');
   $('rlO').innerHTML=Object.keys(RO).filter(k=>E.reOnly(k)).map(k=>coin(k,45,'--w:45px;--n:8')).join('');
   $('feedNews').innerHTML=NEWS.map((n,i)=>`<div class="n-nw" ${newsTap(i)}><div class="h"><b class="hv">${n.v}</b><span>${n.d}</span><i class="n-go">詳しく</i></div><ul>${n.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
   $('figA').innerHTML=[...LINEUP,'g011','h075','a093','j027','t074','h084'].map((k,i)=>coin(k,74,`left:${(i%6)*17.2-3+(i>5?8:0)}%;top:${i>5?86:16}px`)).join('');
@@ -3908,7 +3914,7 @@ function renderFig(){
   $('figN').textContent=`全${Object.keys(RO).filter(k=>E.cardUsable(k)).length}体の性能を見る`;
   const d=selDeck();
   $('figD').textContent=d?`${d.name}を使用中`:'デッキがまだありません';
-  $('figB').innerHTML=d?[d.leader,...d.members].map((k,i)=>coin(k,!i?92:deckG(d)?46:58,!i?'left:4%;top:34px':deckG(d)?`left:calc(29% + (71% - 52px)*${((i-1)%6)/5});top:${14+47*Math.floor((i-1)/6)}px`:`left:calc(29% + (71% - 64px)*${((i-1)%5)/4});top:${i>5?88:22}px`)).join(''):'';
+  $('figB').innerHTML=d?[d.leader,...d.members].map((k,i)=>coin(k,!i?92:deckG(d)?46:58,!i?'left:4%;top:34px':deckG(d)?`left:calc(29% + (71% - 52px)*${((i-1)%7)/6});top:${26+54*Math.floor((i-1)/7)}px`:`left:calc(29% + (71% - 64px)*${((i-1)%5)/4});top:${i>5?88:22}px`)).join(''):'';
 }
 
 //---- 下から出る選択画面（対人戦・CPU戦・友達とプレイ・相手探し） ----
@@ -3992,7 +3998,7 @@ async function dcCopy(){ const b=$('dcBtn'); if(!DCS||!DCS.code||!b) return;
   try{ await navigator.clipboard.writeText(DCS.code); b.textContent='コピーしました'; setTimeout(()=>{ b.textContent='コードをコピー'; },2000); }catch(e){ shMsg('コードを長押しして、コピーしてください。',1); } }
 // コードで受け取った内容は、そのまま使わずに確かめてから表示する
 function dcClean(x){ const own=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k), ks=[x.leader,...(Array.isArray(x.members)?x.members:[])];
-  if(x.kind!=='deck'||(ks.length!==10&&ks.length!==18)||ks.some(k=>!own(RO,k))) return null;
+  if(x.kind!=='deck'||(ks.length!==10&&ks.length!==E.RULES.grand.size)||ks.some(k=>!own(RO,k))) return null;
   return {name:String(x.name||'').slice(0,16)||'デッキ',brand:own(E.BRANDS,x.brand)?x.brand:E.brandOf(ks[0]),...(own(BRSH,x.brand2)?{brand2:x.brand2}:{}),leader:ks[0],members:ks.slice(1)}; }
 function dcDraw(){ const b=$('dcRes'); if(!b) return;
   b.innerHTML=DCL?dcCard(DCL)+'<button class="btn sec" onclick="dcAdd()">このデッキを追加</button>'
@@ -4021,6 +4027,7 @@ async function dcLoad(){
   shMsg(!x?(ng==='none'?'そのコードのデッキがありません。コードを確かめてください。':'読み込めませんでした。通信できる場所でもう一度押してください。')
     :d&&deckG(d)!==GR()?(GR()?'10枚のデッキです。ホームの右上でルールをクラシックかオリジナルに切り替えてから入れてください。':'グランドのデッキです。ホームの右上でルールをグランドに切り替えてから入れてください。')
     :d&&!ruleOK(d)?'追加した9枚のファイターが入ったデッキです。ホームの右上でルールをオリジナルに切り替えてから入れてください。'
+    :x.kind==='deck'&&(x.members||[]).length===17?'グランドのデッキが18枚だったときのコードです。いまは14枚なので使えません。'
     :'このデッキは使えませんでした。ページを開き直してから、もう一度入れてください。',1); }
 function dcAdd(){ if(!DCL) return; const n={id:(cpuMode()?'c':'d')+Date.now(),...DCL};
   listArr().push(n); setListSel(n.id); save(); closeSheet(); renderDeckList(); renderHome(); const L=$('deckList'); L.scrollTop=L.scrollHeight; note(`「${n.name}」を追加しました`); $('nTst').classList.add('top'); }
@@ -4254,12 +4261,12 @@ async function roomResume(){
 //====== deck list ======
 function renderDeckList(){
   const box=$('deckList'); box.innerHTML='';
-  const hint=cpuMode()?'タップで設定します。選ばなければ毎回ランダムです。':GR()?'グランドの18枚のデッキだけを表示しています。':'';
+  const hint=cpuMode()?'タップで設定します。選ばなければ毎回ランダムです。':GR()?`グランドの${E.rule().size}枚のデッキだけを表示しています。`:'';
   $('deckHint').textContent=hint; $('deckHint').style.display=hint?'':'none'; $('dkSeg').style.display=cpuMode()||!E.rule().tag?'none':'';
   if(!cpuMode()) DECKS=DECKS.filter(d=>!/^s\d/.test(d.id));
   const A=listArr().filter(ruleOK), S=listSel();
   if(!A.length){ box.innerHTML='<div class="mutx">'+(cpuMode()?'CPUのデッキはまだありません。':'デッキがありません。')+
-    (GR()?'<br>「デッキ作成」から、グランド用の18枚のデッキを作れます。':listArr().length?'<br>（ほかのルールのデッキは、ここには表示されません）':'')+'</div>'; return; }
+    (GR()?`<br>「デッキ作成」から、グランド用の${E.rule().size}枚のデッキを作れます。`:listArr().length?'<br>（ほかのルールのデッキは、ここには表示されません）':'')+'</div>'; return; }
   for(const d of A){
     const L=RO[d.leader]||{n:'(リーダー未設定)',a:[],t:'n',atk:0,r:'B'};
     const row=document.createElement('div');
@@ -4317,7 +4324,7 @@ function renderTagEdit(){
     sl.appendChild(row);
   }
   const box=$('tagDecks'); box.innerHTML='';
-  const DL=DECKS.filter(d=>!deckG(d));      // グランドの18枚のデッキは、2on2では使えない
+  const DL=DECKS.filter(d=>!deckG(d));      // グランドのデッキは、2on2では使えない
   if(!DL.length) box.innerHTML='<div class="mutx">デッキがありません。先に「デッキ編成」で作ってください。</div>';
   for(const d of DL){
     const row=document.createElement('div'); row.className='deckrow'+(deckBad(d)?' bad':'');
@@ -4338,8 +4345,10 @@ function toggleSMode(){ SMODE=(SMODE==='and')?'or':'and';
 function openEditor(deck){
   if(deck){ ED={id:deck.id,sel:[deck.leader,...deck.members],leader:deck.leader,brand:deck.brand||E.brandOf(deck.leader),brand2:null};
     if(GR()) ED.brand2=deck.brand2||deckBr(deck).find(b=>b!==ED.brand)||null;
+    const over=deck.members.length+1-E.rule().size; if(over>0){ edSlots(); edSync(); }      // ver 3.0 の18枚のデッキ：入りきらないぶんを外す
     $('deckName').value=deck.name; $('editMsg').textContent=''; $('searchBox').value=''; RFILT='ALL';
-    renderFilt(); renderGrid(); show('scrEdit'); }
+    renderFilt(); renderGrid(); show('scrEdit');
+    if(over>0) edMsg(`デッキは${E.rule().size}枚になりました。入りきらない${over}枚を外しています`); }
   else { BSEL=[]; renderBrandGrid(); show('scrBrand'); }
 }
 function pickBrand(b,b2){
@@ -4385,7 +4394,7 @@ function cardFilter(list,o){
       return v||(RORD[A.r]-RORD[B.r])||a.localeCompare(b); }); }
 function normQ(s){ return (s||'').normalize('NFKC').toLowerCase(); }
 //====== デッキ編成（スロット2×5・一覧3×4・ドラッグ）======
-// ED.slots[0] がリーダー、1〜9（グランドは1〜17で、スロットは3×6）がメンバー（空きは null）。ED.sel と ED.leader は edSync() で slots から作る（saveDeck はそのまま使う）
+// ED.slots[0] がリーダー、1〜9（グランドは1〜13で、スロットは2×7）がメンバー（空きは null）。ED.sel と ED.leader は edSync() で slots から作る（saveDeck はそのまま使う）
 let EDPG=0, EDSIG='', EDLAST=null, EDMODE='sk', EDCUR=null, EDRG=null;
 // リーダー枠の印：🔄のように、円いスロットを時計回りの2本の弧矢印で囲む（赤みの強い明るい色・半透明）
 const LDMARK='<svg class="ldm" viewBox="0 0 100 100"><path d="M7.71 34.61 A45 45 0 0 1 92.29 34.61"/><polygon points="95.71,44.01 98.87,32.22 85.71,37.00"/><path d="M92.29 65.39 A45 45 0 0 1 7.71 65.39"/><polygon points="4.29,55.99 1.13,67.78 14.29,63.00"/></svg>';
@@ -4441,7 +4450,7 @@ function fitEdGrid(){
 window.addEventListener('resize',fitEdGrid);
 try{ new ResizeObserver(()=>fitEdGrid()).observe($('scrEdit')); }catch(e){}
 function edRenderSlots(){
-  const b=$('edSlots'); b.innerHTML=''; b.classList.toggle('g18',E.rule().size>10);
+  const b=$('edSlots'); b.innerHTML=''; b.classList.toggle('grd',E.rule().size>10);
   edSlots().forEach((k,i)=>{
     const s=document.createElement('div'); s.className='eslot'+(k?' fill':'')+(i===0?' lead':''); s.dataset.si=i;
     s.innerHTML=(i===0?LDMARK:'')+(k?chip(RO[k],{}):(i===0?'<span class="ph">リーダー</span>':''));
@@ -4637,7 +4646,7 @@ function protBar(f){ if(!(f.prot>0)) return '';
   const n=hpN(f), p=prN(f); let s=''; for(let k=0;k<p;k++){ const r=Math.min(1,(f.prot-k*100)/100); s+=`<i class="${k?'':'a'}${k===p-1?' z':''}" style="--k:${k}${r<1?`;--w:${r}`:''}"></i>`; }
   return `<div class="protb${p>n?' x':''}" style="--n:${n};--m:${Math.max(n,p)}">${s}</div>`; }
 // 上下のリーダーのHPバーに重ねるぶん
-function protHud(id,v){ const el=$(id); if(!el) return; el.classList.toggle('on',v>0); if(v>0) el.style.setProperty('--q',v/100); el.style.width=v>0?`calc(${(Math.min(v,LHP)/LHP*100).toFixed(2)}% + 2px)`:'0'; }
+function protHud(id,v){ const el=$(id); if(!el) return; el.classList.toggle('on',v>0); if(v>0) el.style.setProperty('--q',v/100); el.style.width=v>0?`calc(${(Math.min(v,LHP())/LHP()*100).toFixed(2)}% + 2px)`:'0'; }
 function hpBar(f,HID){
   const ld=!!f.lead, n=hpN(f), hp=Math.max(0,f.hp); let s='';
   for(let k=0;k<n;k++){
@@ -4658,8 +4667,8 @@ function render(bd){
   const pLead=board.find(f=>f&&f.lead&&f.owner===ME)||E.lead(G,ME);
   const cLead=board.find(f=>f&&f.lead&&f.owner===OPP)||E.lead(G,OPP);
   const HID=hpHide(board);
-  $('pHp').style.width=(HID?100:Math.min(100,Math.max(0,pLead.hp)/LHP*100))+'%'; $('pHpN').textContent=HID?'???':pLead.hp;
-  $('cHp').style.width=(HID?100:Math.min(100,Math.max(0,cLead.hp)/LHP*100))+'%'; $('cHpN').textContent=HID?'???':cLead.hp;
+  $('pHp').style.width=(HID?100:Math.min(100,Math.max(0,pLead.hp)/LHP()*100))+'%'; $('pHpN').textContent=HID?'???':pLead.hp;
+  $('cHp').style.width=(HID?100:Math.min(100,Math.max(0,cLead.hp)/LHP()*100))+'%'; $('cHpN').textContent=HID?'???':cLead.hp;
   $('pBar').classList.toggle('hid',HID); $('cBar').classList.toggle('hid',HID);
   setBar('pBar',HID?3000:pLead.hp); setBar('cBar',HID?3000:cLead.hp); protHud('pPr',pLead.prot); protHud('cPr',cLead.prot);
   const pFirst=G.first===ME;
@@ -4704,15 +4713,12 @@ function render(bd){
   }
   renderHand();
 }
-const LHP=3500;   // リーダーの最大HP。上下のHPバーと目盛り（2000・1500）の基準
+const LHP=()=>E.rule().hp;   // リーダーの最大HP。上下のHPバーと目盛り（FBが使えるHPと、ピンチになるHP）の基準
 function setBar(id,hp){
-  const el=$(id); if(!el) return;
-  el.classList.toggle('crit',hp<=1500&&hp>0);
-  if(!el.querySelector('.thr')){
-    const t1=document.createElement('span'); t1.className='thr'; t1.style.left=(2000/LHP*100)+'%';
-    const t2=document.createElement('span'); t2.className='thr d'; t2.style.left=(1500/LHP*100)+'%';
-    el.appendChild(t1); el.appendChild(t2);
-  }
+  const el=$(id), N=E.rule(); if(!el) return;
+  el.classList.toggle('crit',hp<=N.pinch&&hp>0);
+  if(!el.querySelector('.thr')) el.insertAdjacentHTML('beforeend','<span class="thr"></span><span class="thr d"></span>');
+  [N.fb,N.pinch].forEach((v,i)=>{ el.querySelectorAll('.thr')[i].style.left=v/N.hp*100+'%'; });      // ルールで変わるので、毎回合わせる
 }
 // 画面上の矢印向き。盤面は自分が下になるよう反転表示するため、
 // 「自分の駒＝上向き / 相手の駒＝下向き」になるよう owner と自陣を突き合わせる
@@ -4877,7 +4883,7 @@ function drawGuide(){
     const cur=Math.max(0,f.hp), aft=Math.max(0,f.hp-n);
     const mini=document.querySelector(`.cell[data-i="${bd(+c)}"] .hpmini`);
     if(mini) mini.insertAdjacentHTML('beforeend',`<b class="hploss" style="left:${aft/f.max*100}%;width:${(cur-aft)/f.max*100}%"></b>`);
-    if(f.lead&&f.owner!==ME){ const bar=$('cBar'), sc=v=>Math.min(100,v/LHP*100);   // 上の相手リーダーのバー（描画・目盛りと同じ基準）
+    if(f.lead&&f.owner!==ME){ const bar=$('cBar'), sc=v=>Math.min(100,v/LHP()*100);   // 上の相手リーダーのバー（描画・目盛りと同じ基準）
       if(bar) bar.insertAdjacentHTML('beforeend',`<b class="hploss" style="left:${sc(aft)}%;width:${sc(cur)-sc(aft)}%"></b>`); } }
 }
 function dragCleanup(){ const d=DRG; DRG=null;
@@ -4946,7 +4952,7 @@ function drawGuide(){
     const cur=Math.max(0,f.hp), aft=Math.max(0,f.hp-n);
     const mini=document.querySelector(`.cell[data-i="${bd(+c)}"] .hpmini`);
     if(mini) mini.insertAdjacentHTML('beforeend',`<b class="hploss" style="left:${aft/f.max*100}%;width:${(cur-aft)/f.max*100}%"></b>`);
-    if(f.lead&&f.owner!==ME){ const bar=$('cBar'), sc=v=>Math.min(100,v/LHP*100);   // 上の相手リーダーのバー（描画・目盛りと同じ基準）
+    if(f.lead&&f.owner!==ME){ const bar=$('cBar'), sc=v=>Math.min(100,v/LHP()*100);   // 上の相手リーダーのバー（描画・目盛りと同じ基準）
       if(bar) bar.insertAdjacentHTML('beforeend',`<b class="hploss" style="left:${sc(aft)}%;width:${sc(cur)-sc(aft)}%"></b>`); } }
 }
 function dragCleanup(){ const d=DRG; DRG=null;
@@ -5400,8 +5406,8 @@ function pinchCheck(){
   const b=VIEW||curBoard(), hid=hpHide(b);
   const ld=o=>b.find(f=>f&&f.lead&&f.owner===o)||E.lead(G,o);
   const mine=ld(ME), opp=ld(OPP);
-  const p=!!mine&&!hid&&mine.hp<=1500&&mine.hp>0;
-  const q=!!opp&&!hid&&opp.hp<=1500&&opp.hp>0;
+  const p=!!mine&&!hid&&mine.hp<=E.rule().pinch&&mine.hp>0;
+  const q=!!opp&&!hid&&opp.hp<=E.rule().pinch&&opp.hp>0;
   if(p&&!PINCHED){ centerMsg('ピンチ！','#C62828'); PINCHED=true; }        // 両方同時なら自分のピンチを先に出し、
   else if(q&&!OPPPINCHED){ centerMsg('あとひといき','#FFD21E'); OPPPINCHED=true; }   // もう片方は次のターンの変わり目に出す
   if(!p) PINCHED=false;
@@ -6234,7 +6240,8 @@ async function pollRun(pre){
       E.chooseOpening(g,'P',p.pickP,p.otherP); E.chooseOpening(g,'C',p.pickC,p.otherC);
       E.startTurn(g);
       p.g=serialize(g); p.phase='play'; p.seq=(p.seq||1)+1;
-      await rset(RKEY(ROOM),p); SEQ=p.seq;
+      const mid=MID; await rset(RKEY(ROOM),p); if(MID!==mid) return;
+      SEQ=p.seq; if(FINDONE) return;               // 書き込みを待つ間に降参・退出していたら、決着した対戦を上書きしない
       G=g; LP=G.log.length; enterOnlineBattle();
     }
     return;
@@ -6242,7 +6249,9 @@ async function pollRun(pre){
   // 対戦中: 相手の手を取り込む
   if((p.phase==='play'||p.phase==='over'||p.phase==='lobby')&&p.g){
     if(!G){ G=hydrate(p.g); SEQ=p.seq||0; LP=G.log.length; enterOnlineBattle(); return; }
-    if((p.seq||0)<=SEQ) return;            // 自分の書き込み or 古いデータ
+    if(FINDONE){                           // 自分の側は決着ずみ。同時の書き込みで決着（降参）が消えていたら送り直す
+      if(G.win&&!p.g.win&&(p.seq||0)>=SEQ&&PUSHED===pushSig(G,MID)){ PUSHED=''; pushOnline(); } return; }
+    if((p.seq||0)<=SEQ&&(!p.g.win||G.win)) return;            // 自分の書き込み or 古いデータ（相手の側で決着していたら、番号が同じでも取り込む）
     if(BUSY){ pollSoon(); return; }        // 演出中：終わったらすぐ取り込む
     const before=G.log.length;
     G=hydrate(p.g); SEQ=p.seq||0; PUSHED=pushSig(G,MID); closeOpening();
