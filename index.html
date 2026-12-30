@@ -282,6 +282,14 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 .edgridwrap{display:flex;align-items:center;gap:4px;flex:1 0 auto;min-height:calc(var(--esz,46px)*3 + 37px);overflow:hidden}
 #editMsg{position:absolute;left:0;right:0;bottom:1px;margin:0;z-index:2;pointer-events:none;background:rgba(8,12,19,.9)}
 #editMsg:empty{display:none}
+.qseg{flex:none;display:flex;height:38px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel2)}
+.qseg button{appearance:none;border:0;background:none;color:var(--mut);font:inherit;font-size:11.5px;font-weight:800;padding:0 8px;cursor:pointer;white-space:nowrap}
+.qseg button+button{border-left:1px solid var(--line)}.qseg button.on{background:#2b3444;color:#fff}
+/* グランドの一覧の下：ブランドの切り替えとページ数 */
+#edPageN.br{display:flex;align-items:center;gap:5px;margin-top:5px!important}#edPageN.br>span{flex:1;min-width:0;text-align:right;white-space:nowrap}
+#edPageN.br button{appearance:none;flex:none;display:flex;align-items:center;gap:4px;height:26px;padding:0 8px 0 5px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--mut);font:inherit;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer}
+#edPageN.br button img{width:17px;height:17px;border-radius:50%;opacity:.55}#edPageN.br button.on{border-color:var(--bc);background:#1D2739;color:#fff}#edPageN.br button.on img{opacity:1}#edPageN.br button:disabled{opacity:.35}
+@media(max-width:374px){#edPageN.br button:not(.on){font-size:0;gap:0;padding:0 5px}.qseg button{padding:0 6px}}
 .edpg{flex:none;width:26px;height:70px;border-radius:9px;border:1px solid var(--line);background:#141c2a;color:var(--text);font-size:15px;cursor:pointer}
 .edgrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,auto);gap:5px;align-content:start}
 .ecard{position:relative;text-align:center;padding:4px 2px 3px;border-radius:10px;background:#0E141F;border:1px solid #243044;touch-action:none;cursor:pointer;overflow:hidden}
@@ -1111,7 +1119,8 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 <section id="scrFList" class="screen">
   <div class="n-hd"><button class="btn sm" onclick="dim(()=>goTab(1))">← 戻る</button><h1 class="hv">ファイター一覧</h1><span class="q" id="flN"></span></div>
   <div class="row" style="gap:6px;margin:6px 0 0;flex:none">
-    <input type="text" id="flQ" placeholder="名前・スキルで検索（スペースで複数語）" oninput="flInput()" style="flex:1;min-width:0">
+    <input type="text" id="flQ" placeholder="名前・効果で検索" oninput="flInput()" style="flex:1;min-width:0">
+    <div class="qseg" id="flWhere" role="group" aria-label="検索で調べる効果"></div>
     <button class="btn sm" id="flSm" style="flex:none" onclick="LS.mode=LS.mode==='and'?'or':'and';renderFFilt();renderFList()">AND</button>
   </div>
   <div class="filt" id="flRar" style="flex:none"></div>
@@ -1168,7 +1177,8 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
   </div>
   <div class="edbot">
   <div class="row" style="gap:6px;margin:6px 0 0">
-    <input type="text" id="searchBox" placeholder="名前・スキルで検索（スペースで複数語）" oninput="renderGrid()" style="flex:1;min-width:0">
+    <input type="text" id="searchBox" placeholder="名前・効果で検索" oninput="renderGrid()" style="flex:1;min-width:0">
+    <div class="qseg" id="qWhere" role="group" aria-label="検索で調べる効果"></div>
     <button class="btn sm" id="smBtn" style="flex:none" onclick="toggleSMode()">AND</button>
   </div>
   <div class="filt" id="rarFilt"></div>
@@ -3863,6 +3873,8 @@ function show(id){ const was=scrNow(), seg=k=>k==='scrDecks'||k==='scrTag';
 // お知らせ（アップデート履歴）。新しい版を上に足す
 // v＝版、d＝日付、l＝ホームに出す要点、s＝タップで開く詳しい内容［見出し, 文, ファイターごとの変更］
 const NEWS=[
+  {v:'ver 3.3',d:'2026年12月30日',l:['グランドのデッキ編成で、一覧をブランドごとに分けました','検索で、スキルとFBのどちらを調べるかを選べます'],
+   s:[['デッキ編成',['グランドのデッキ編成では、一覧のページをブランドごとに分けました。一覧の下のブランド名を押すと、そのブランドに切り替わります。','検索窓の右の「スキル」「FB」「両方」で、どの効果から探すかを選べます。名前は、どれを選んでも探せます。ファイター一覧の検索でも使えます。']]]},
   {v:'ver 3.2',d:'2026年12月30日',l:['フレンドを登録して、部屋に招待できるようになりました','部屋に3つのテーブルができ、12人まで入れます','試合を観戦できるようになりました','対戦中のダブルタップで、相手に「ナイス！」を送れます','連戦と対戦の開始を速くしました','iPhone・iPadで、相手の操作が遅れる問題を直しました','バーンの間は、スキルとFBのダメージも100増えます'],
    s:[['フレンド',['下に「フレンド」ができました。自分のユーザーIDを友達に伝えるか、友達のユーザーIDを入れて申請し、相手が承認するとフレンドになります。','フレンドの「部屋に招待」を押すと、相手のお知らせ欄に招待が届きます。「参加する」を押せば、コードを入れなくても部屋に入れます。部屋にいないときは、部屋を作ってから招待します。','フレンドが部屋を開いたり、対人戦をしていたりすると、ホームのお知らせ欄に出ます。「参加する」を押すとその部屋に入り、「対戦する」を押すと対人戦の画面が開きます。']],
       ['部屋とテーブル',['部屋に入ると、下の「CPU」が「部屋」に変わります。','テーブルの席をタップして座ります。同じテーブルの2人が、同じ「マッチ」を押すと対戦が始まります。','対戦が終わると部屋に戻ります。席はそのままなので、またすぐに始められます。','最初に部屋に入った人がホストです。ホストは、部屋の画面の右上の「設定」で、観戦者に手札を見せるかどうかを変えられます。']],
@@ -4207,14 +4219,14 @@ function cropOK(){ const o=CRP; if(!o) return; const s=cropSide(), c=document.cr
   PED.icon=c.toDataURL('image/jpeg',.85); CRP=null; renderSheet(); }
 
 //---- ファイター一覧（全ファイターをブランドごとに） ----
-const LS={rf:'ALL',sort:'rar',dir:'desc',mode:'and'}; let FLT=0, FLD=null;
+const LS={rf:'ALL',sort:'rar',dir:'desc',mode:'and',where:'both'}; let FLT=0, FLD=null;
 function openFList(){ renderFFilt(); renderFList(); show('scrFList'); }
 function flInput(){ clearTimeout(FLD); FLD=setTimeout(renderFList,140); }
 function renderFFilt(){
   const mk=(id,a,on,set)=>{ const f=$(id); f.innerHTML=''; for(const [k,lb] of a){ const b=document.createElement('button'); b.textContent=lb; if(on(k)) b.classList.add('on'); b.onclick=()=>{ set(k); renderFFilt(); renderFList(); }; f.appendChild(b); } };
   mk('flRar',[['ALL','全て'],['US','US'],['S','S'],['A','A'],['B','B']],k=>LS.rf===k,k=>{ LS.rf=k; });
   mk('flSort',[['rar','レア度順'],['hp','HP順'],['atk','攻撃力順'],['dir',LS.dir==='asc'?'昇順 ↑':'降順 ↓']],k=>k==='dir'||LS.sort===k,k=>{ if(k==='dir') LS.dir=LS.dir==='asc'?'desc':'asc'; else LS.sort=k; });
-  $('flSm').textContent=LS.mode==='and'?'AND':'OR'; }
+  qSeg('flWhere',LS.where,k=>{ LS.where=k; renderFFilt(); renderFList(); }); $('flSm').textContent=LS.mode==='and'?'AND':'OR'; }
 function renderFList(){
   const box=$('flist'), tk=++FLT, jobs=[]; let n=0; box.innerHTML=''; box.scrollTop=0;
   for(const b of BORD){
@@ -4640,7 +4652,7 @@ function saveTagPair(){ if(!TED||!TED.s||!TED.g) return;
   const p={id:'p'+Date.now(),s:TED.s,g:TED.g}; TPAIRS.push(p); TSEL=p.id; TED=null; save(); renderHome(); dim(openTagList); }
 
 //====== editor ======
-let ED=null, RFILT='ALL', SORT='rar', SORTDIR='desc', SMODE='and';
+let ED=null, RFILT='ALL', SORT='rar', SORTDIR='desc', SMODE='and', SWHERE='both';
 function toggleSMode(){ SMODE=(SMODE==='and')?'or':'and';
   const b=$('smBtn'); if(b) b.textContent=(SMODE==='and')?'AND':'OR';
   renderGrid(); }
@@ -4658,7 +4670,10 @@ function pickBrand(b,b2){
   $('deckName').value=''; $('editMsg').textContent=''; $('searchBox').value=''; RFILT='ALL';
   renderFilt(); renderGrid(); show('scrEdit');
 }
+// 検索で調べる効果：スキル・FB・両方（名前はどれを選んでも調べる）
+function qSeg(id,on,set){ const w=$(id); w.innerHTML=''; for(const [k,t] of [['sk','スキル'],['fb','FB'],['both','両方']]){ const b=document.createElement('button'); b.textContent=t; b.className=k===on?'on':''; b.setAttribute('aria-pressed',k===on); b.onclick=()=>set(k); w.appendChild(b); } }
 function renderFilt(){
+  qSeg('qWhere',SWHERE,k=>{ SWHERE=k; renderFilt(); renderGrid(); });
   const f=$('rarFilt'); f.innerHTML='';
   for(const r of ['ALL','US','S','A','B']){
     const b=document.createElement('button'); b.textContent=r==='ALL'?'全て':r;
@@ -4687,7 +4702,7 @@ function scConflict(k){
 // 検索・レア度・並び順（デッキ編成とファイター一覧で共通）。スペース（半角・全角）で区切ると複数語
 function cardFilter(list,o){
   const terms=normQ(o.q).trim().split(/[\s\u3000]+/).filter(Boolean), dir=(o.dir==='asc')?-1:1;
-  const hay=k=>normQ((RO[k].n||'')+' '+(RO[k].sk||'')+' '+(RO[k].fb||''));
+  const hay=k=>normQ((RO[k].n||'')+(o.where==='fb'?'':' '+(RO[k].sk||''))+(o.where==='sk'?'':' '+(RO[k].fb||'')));
   return list.filter(k=>o.rf==='ALL'||RO[k].r===o.rf)
     .filter(k=>{ if(!terms.length) return true; const h=hay(k);
       return (o.mode==='or')?terms.some(t=>h.includes(t)):terms.every(t=>h.includes(t)); })
@@ -4697,7 +4712,7 @@ function cardFilter(list,o){
 function normQ(s){ return (s||'').normalize('NFKC').toLowerCase(); }
 //====== デッキ編成（スロット2×5・一覧3×4・ドラッグ）======
 // ED.slots[0] がリーダー、1〜9（グランドは1〜13で、スロットは2×7）がメンバー（空きは null）。ED.sel と ED.leader は edSync() で slots から作る（saveDeck はそのまま使う）
-let EDPG=0, EDSIG='', EDLAST=null, EDMODE='sk', EDCUR=null, EDRG=null;
+let EDPG=0, EDBR=null, EDSETS=[], EDSIG='', EDLAST=null, EDMODE='sk', EDCUR=null, EDRG=null;
 // リーダー枠の印：🔄のように、円いスロットを時計回りの2本の弧矢印で囲む（赤みの強い明るい色・半透明）
 const LDMARK='<svg class="ldm" viewBox="0 0 100 100"><path d="M7.71 34.61 A45 45 0 0 1 92.29 34.61"/><polygon points="95.71,44.01 98.87,32.22 85.71,37.00"/><path d="M92.29 65.39 A45 45 0 0 1 7.71 65.39"/><polygon points="4.29,55.99 1.13,67.78 14.29,63.00"/></svg>';
 function edSlots(){
@@ -4718,13 +4733,15 @@ function edMsg(t,bad){ $('editMsg').innerHTML=t?(bad?`<span style="color:var(--a
 // 空いているメンバー枠に入れると成り立たないカード（一覧で薄く出す）
 function edBlocked(k){ const S=edSlots().slice(), i=S.indexOf(null,1); if(i<0) return false; S[i]=k; return !!edCheck(S); }
 function renderGrid(){
-  if(ED!==EDLAST){ EDLAST=ED; EDCUR=null; EDPG=0; }
+  if(ED!==EDLAST){ EDLAST=ED; EDCUR=null; EDPG=0; EDBR=null; }
   edSlots();
   const q=normQ($('searchBox').value).trim();
-  const sig=q+'|'+RFILT+'|'+SORT+'|'+SORTDIR+'|'+SMODE+'|'+ED.brand+'|'+ED.brand2; if(sig!==EDSIG){ EDSIG=sig; EDPG=0; }
-  const filt=list=>cardFilter(list,{q,rf:RFILT,sort:SORT,dir:SORTDIR,mode:SMODE});
-  const keys=filt(E.deckList(ED.brand).concat(ED.brand2?E.deckList(ED.brand2):[])).concat(ED.brand!=='free'?filt(E.deckList('free')):[]);
-  const PER=12, np=Math.max(1,Math.ceil(keys.length/PER)); EDPG=Math.max(0,Math.min(EDPG,np-1));
+  const sig=q+'|'+RFILT+'|'+SORT+'|'+SORTDIR+'|'+SMODE+'|'+SWHERE+'|'+ED.brand+'|'+ED.brand2; if(sig!==EDSIG){ EDSIG=sig; EDPG=0; }
+  const filt=list=>cardFilter(list,{q,rf:RFILT,sort:SORT,dir:SORTDIR,mode:SMODE,where:SWHERE});
+  // グランドは、選んだブランドとフリーランスでページを分ける。ほかのルールは、ブランドの続きにフリーランスを並べる。検索や並び替えをしても、見ているブランドのまま（当てはまるカードがなければ、あるところへ移る）
+  const PER=12, set=(b,ks)=>({b,ks,np:Math.ceil(ks.length/PER)});
+  EDSETS=GR()?[...new Set([ED.brand,ED.brand2,'free'].filter(Boolean))].map(b=>set(b,filt(E.deckList(b)))):[set(null,filt(E.deckList(ED.brand)).concat(ED.brand!=='free'?filt(E.deckList('free')):[]))];
+  const cur=EDSETS.find(x=>x.b===EDBR&&x.np)||EDSETS.find(x=>x.np)||EDSETS[0], keys=cur.ks, np=Math.max(1,cur.np); EDBR=cur.b; EDPG=Math.max(0,Math.min(EDPG,np-1));
   const g=$('cardGrid'); g.innerHTML='';
   if(!keys.length) g.innerHTML='<div class="mutx" style="grid-column:1/-1;font-size:11px">該当なし</div>';
   for(const k of keys.slice(EDPG*PER,EDPG*PER+PER)){
@@ -4734,11 +4751,17 @@ function renderGrid(){
     c.onpointerdown=e=>edDown(e,c,k,'grid',-1);
     g.appendChild(c);
   }
-  $('edPageN').textContent=`${EDPG+1} / ${np}（${keys.length}枚）`;
+  const pn=$('edPageN'), pt=`${EDPG+1} / ${np}（${keys.length}枚）`; pn.classList.toggle('br',GR());
+  if(!GR()) pn.textContent=pt;
+  else pn.innerHTML=EDSETS.map(x=>`<button class="${x.b===EDBR?'on':''}" style="--bc:${BRC[x.b]}" ${x.np?'':'disabled'} aria-label="${BRSH[x.b]||'フリーランス'}" onclick="edBrand('${x.b}')"><img src="${BLOGO[x.b]}" alt="">${BRSH[x.b]||'フリーランス'}</button>`).join('')+`<span>${pt}</span>`;
   $('editCount').textContent=ED.sel.length+'/'+E.rule().size;
   edRenderSlots(); edInfo(); fitEdGrid();
 }
-function edPage(dv){ EDPG+=dv; renderGrid(); }
+// ページ送り。ブランドの最後のページの次は、次のブランドの最初のページ
+function edPage(dv){ const i=EDSETS.findIndex(x=>x.b===EDBR), p=EDPG+dv; if(p>=0&&p<EDSETS[i].np) EDPG=p;
+  else { const t=dv>0?EDSETS.slice(i+1).find(x=>x.np):EDSETS.slice(0,i).reverse().find(x=>x.np); if(t){ EDBR=t.b; EDPG=dv>0?0:t.np-1; } }
+  renderGrid(); }
+function edBrand(b){ if(b!==EDBR){ EDBR=b; EDPG=0; renderGrid(); } }
 // 一覧のコマの大きさ：画面の高さだけで決め、説明文の長さでは変えない。ふだんは元の46pxで、背の低い端末だけ縮む
 function fitEdGrid(){
   const sc=$('scrEdit'), w=sc&&sc.querySelector('.edgridwrap'), g=$('cardGrid'); if(!w||!g||!sc.clientHeight) return;
