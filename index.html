@@ -108,7 +108,8 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
   transform:skewX(-20deg);
   clip-path:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,5px 100%,0 calc(100% - 5px));
   filter:drop-shadow(0 0 1px rgba(255,255,255,.28))}
-.hpfill{height:100%;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.hprd{position:absolute;left:0;top:0;bottom:0;background:#D0281C;transition:width .4s cubic-bezier(.2,.8,.2,1)}      /* これから減るぶん（緑の下に敷く） */
+.hpfill{position:relative;height:100%;transition:width .4s cubic-bezier(.2,.8,.2,1)}
 .hpbar .thr{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,200,87,.55)}
 .hpbar .thr.d{background:rgba(255,77,109,.6)}
 .hpbar.crit{animation:critP 1s ease-in-out infinite}
@@ -478,6 +479,22 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 .fxt b{display:block;font-weight:900;color:var(--t);text-shadow:0 1px 2px #000,0 0 5px rgba(0,0,0,.85);animation:fxT .9s ease-out both;
   background:linear-gradient(90deg,rgba(4,7,12,0),rgba(4,7,12,.84) 11%,rgba(4,7,12,.84) 89%,rgba(4,7,12,0))}
 @keyframes fxT{0%{opacity:0;transform:scale(.72)}12%{opacity:1;transform:scale(1.05)}19%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1)}}
+/* 1発ごとのダメージ：弾けた形の上に小さく */
+.hn{position:absolute;z-index:7;pointer-events:none;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);animation:hnP .46s linear both}
+.hn::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,#FF9B36 0,#FA741B 42%,#EC541B 72%,#D33A14 100%);clip-path:polygon(49.7% 2.2%,57.8% 17.8%,69.0% 7.5%,68.9% 22.6%,87.0% 17.9%,78.0% 33.3%,95.1% 32.4%,81.3% 45.4%,99.1% 58.5%,81.1% 62.9%,87.0% 69.1%,74.5% 70.1%,78.8% 86.2%,65.9% 79.1%,60.5% 97.5%,50.2% 83.7%,40.0% 97.3%,36.9% 79.7%,17.9% 88.3%,22.7% 70.2%,10.6% 74.1%,20.3% 61.1%,5.2% 53.0%,17.6% 44.5%,4.2% 31.8%,22.5% 33.2%,18.0% 17.7%,33.3% 21.7%,27.8% 7.3%,42.1% 18.5%)}
+.hn b{position:relative;font-weight:800;line-height:1;color:#FFF3E6;white-space:nowrap;text-shadow:1.3px 0 0 #2A1206,-1.3px 0 0 #2A1206,0 1.3px 0 #2A1206,0 -1.3px 0 #2A1206,1px 1px 0 #2A1206,-1px 1px 0 #2A1206,1px -1px 0 #2A1206,-1px -1px 0 #2A1206}
+@keyframes hnP{0%{opacity:.5;transform:translate(-50%,-50%) scale(.55)}8%{opacity:1;transform:translate(-50%,-50%) scale(1.27)}22%{transform:translate(-50%,-50%) scale(1.17)}30%,90%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}
+/* リーダーのHP（大きく見せるとき） */
+.lhp{position:absolute;z-index:5;height:13px;pointer-events:none;transform:translate(-50%,-50%)}.lhp div{position:absolute;inset:0;transform:skewX(-20deg);box-shadow:0 0 0 1.2px #05080d}
+.lhp span{position:absolute;left:50%;bottom:calc(100% - 3.5px);transform:translateX(-50%);white-space:nowrap;line-height:1;font-style:italic;font-weight:900;color:#fff;text-shadow:.9px 0 0 #0B0E14,-.9px 0 0 #0B0E14,0 .9px 0 #0B0E14,0 -.9px 0 #0B0E14,.7px .7px 0 #0B0E14,-.7px .7px 0 #0B0E14,.7px -.7px 0 #0B0E14,-.7px -.7px 0 #0B0E14,0 1px 3px rgba(0,0,0,.8)}.lhp b{font-weight:900}.lhp i{margin:0 .2em}.cell.lhpc .atkb{color:transparent;text-shadow:none}
+/* ダメージの数字 */
+.dnum{position:absolute;z-index:6;pointer-events:none;white-space:nowrap;line-height:1;font-weight:800;transform:translate(-50%,-50%)}
+.dnum>b{display:block;font-weight:800;color:#fff;text-shadow:1.2px 0 0 #14161B,-1.2px 0 0 #14161B,0 1.2px 0 #14161B,0 -1.2px 0 #14161B,.9px .9px 0 #14161B,-.9px .9px 0 #14161B,.9px -.9px 0 #14161B,-.9px -.9px 0 #14161B,0 0 5px rgba(0,0,0,.75);animation:dnM .78s linear both}
+@keyframes dnM{0%{opacity:.2;transform:scale(1.8)}4.5%{opacity:1;transform:scale(1.46)}9%,13%{opacity:1;transform:scale(.97)}22%{transform:scale(1.22)}31%,89%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.42)}}
+.dnum.ld{font-style:italic;font-weight:900;transition:top .1s ease-out;animation:dnO 1.15s linear both}@keyframes dnO{0%,91%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+.dnum.ld i{position:relative;display:inline-block;width:.64em;text-align:center;animation:dnL .27s linear both}@keyframes dnL{0%{opacity:0;transform:translateX(var(--x)) scale(.9)}30%{opacity:.85;transform:translateX(var(--x))}64%{opacity:1;transform:translateX(calc(var(--x)*.1)) scale(1.36)}80%{opacity:1;transform:scale(1.28)}100%{opacity:1;transform:none}}
+.dnum.ld u{position:absolute;left:-.3em;right:-.3em;top:0;text-decoration:none;color:#C4151A;-webkit-text-stroke:.14em #C4151A;text-shadow:0 0 .2em rgba(220,24,28,.9)}
+.dnum.ld b{position:relative;display:block;margin:0 -.3em;font-weight:900;background:linear-gradient(#fff 40%,#FFC0B0 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
 #fxs{position:absolute;inset:0;pointer-events:none;z-index:10}#fxs .float{white-space:pre;text-align:center;line-height:1.25}
 /* 札はキャラの上に浮かせず、キャラ（チップの円）に被せる */
 .cell .skname{left:10%;top:10%;width:80%;height:80%;transform:none;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -494,6 +511,7 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
   text-shadow:0 0 12px rgba(255,170,40,.9),0 0 26px rgba(255,120,20,.6),0 3px 0 #7a3a00}
 #fightBan span{display:inline-block}
 #fightBan.on{display:flex;animation:fbOut .3s ease-in .75s forwards}
+#fightBan.on.off{animation:fbOut .15s ease-in forwards}
 #fightBan.on .fl{animation:fbL .32s cubic-bezier(.2,.9,.3,1) both}
 #fightBan.on .fr{animation:fbR .32s cubic-bezier(.2,.9,.3,1) both}
 #fightBan.on .fc{animation:fbC .34s cubic-bezier(.2,.9,.3,1) both}
@@ -529,6 +547,9 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
 #cMsg.on{display:block;animation:cmIn 1.4s ease-out forwards}
 /* 退場スキルを持つキャラが退場したマス：その退場スキルが発動するまで中央で白い球を光らせる */
 #orbs{position:absolute;inset:0;pointer-events:none;z-index:5}
+#lz{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:8;display:none}      /* モンストの技（レーザーなど） */
+.float.lzn{font-size:20px!important;text-shadow:0 0 1px #000,0 0 2px #000,0 0 3px #000,0 0 4px #000,0 1px 5px #000,0 0 10px rgba(0,0,0,.8);animation:lzn .8s ease-out both}
+@keyframes lzn{0%{opacity:0;transform:translateX(-50%) scale(.5)}12%{opacity:1;transform:translateX(-50%) scale(1.28)}26%,78%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translate(-50%,-8px)}}
 /* 盤面で攻撃力アップのキャラは縁からオレンジ色のモヤ、ダウンは水色のモヤ（チップの ::before。スキル発動・変身の光とは重ならない） */
 .cell .chip.aup::before,.cell .chip.adn::before{content:'';position:absolute;inset:-3px;border-radius:inherit;pointer-events:none;
   animation:haze 1.8s ease-in-out infinite alternate}
@@ -1203,13 +1224,14 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
   <div class="b-top"><div class="b-l"><button class="btn sm" id="btnQuit" onclick="pQuit()">退出</button><span class="b-ob" id="obI"></span></div><div class="b-turn"><span id="turnInfo"></span><div class="b-sub"><span id="tebanI"></span><span class="timer" id="timer"></span></div></div>
     <div class="b-pl op" id="plOp"><span class="ic" id="plOpI"></span><div class="tx"><span class="tg" id="plOpT"></span><b id="cpuName">CPU</b></div></div></div>
   <div class="row lrow"><span class="turnpill" id="cPill">後攻</span>
-    <div class="hpw"><div class="hpbar" id="cBar"><div class="hpfill" id="cHp" style="background:#9DDB2E"></div></div><b class="lprot" id="cPr"></b></div>
+    <div class="hpw"><div class="hpbar" id="cBar"><div class="hprd" id="cRd"></div><div class="hpfill" id="cHp" style="background:#9DDB2E"></div></div><b class="lprot" id="cPr"></b></div>
     <b id="cHpN" style="font-size:13px;min-width:36px;text-align:right"></b></div>
   <div class="panel" id="infoBar"><div class="artmap" id="infoArt"></div>
     <div class="txt"><div class="l1" id="infoL1"></div><div class="l2" id="infoL2"></div></div></div>
+  <div id="fightBan"><span class="fl">&gt;&gt;&gt;</span><span class="fc">FIGHT</span><span class="fr">&lt;&lt;&lt;</span></div>
   <div class="bwrap" id="bwrap"><div class="board" id="board"></div>
-    <svg id="beams"></svg><svg id="guide"></svg><div id="orbs"></div><div id="fxs"></div>
-    <div id="fightBan"><span class="fl">&gt;&gt;&gt;</span><span class="fc">FIGHT</span><span class="fr">&lt;&lt;&lt;</span></div><div class="chainbadge" id="chainBadge"></div>
+    <svg id="beams"></svg><canvas id="lz"></canvas><svg id="guide"></svg><div id="orbs"></div><div id="fxs"></div>
+    <div class="chainbadge" id="chainBadge"></div>
     <div class="banner" id="banner"><span></span></div><div class="flash" id="flash"></div><div id="fbfx"></div>
     <div class="phase" id="phase"><span></span></div>
     <div class="selprompt" id="selPrompt" style="display:none"><span></span></div>
@@ -1218,7 +1240,7 @@ input[type=text]{background:#0b0e14;border:1px solid var(--line);color:var(--tex
   <div id="obCount"><div class="obch l"></div><div class="obt"></div><div class="obch r"></div></div>
   <div id="cMsg"></div>
   <div class="row lrow"><span class="turnpill" id="pPill">先攻</span>
-    <div class="hpw"><div class="hpbar" id="pBar"><div class="hpfill" id="pHp" style="background:#9DDB2E"></div></div><b class="lprot" id="pPr"></b></div>
+    <div class="hpw"><div class="hpbar" id="pBar"><div class="hprd" id="pRd"></div><div class="hpfill" id="pHp" style="background:#9DDB2E"></div></div><b class="lprot" id="pPr"></b></div>
     <b id="pHpN" style="font-size:13px;min-width:36px;text-align:right"></b></div>
   <div class="msg" id="bMsg" style="height:14px;overflow:hidden"></div>
   <div id="handBox">
@@ -2249,6 +2271,7 @@ function onDealt(g,f,got,kind,src){
       g[gk]=0;
     } }
 }
+const frOf=(g,kind,src)=>{ const i=kind==='fight'&&src?at(g,src):-1; return i>=0?{fr:i}:null; };      // 攻撃した側のマス（1発ごとの数字を、どちら側に出すかに使う）
 function dmg(g,f,n,kind,src,env){      // env＝スキルやFBが直接与えるのではないダメージ（地雷・オーバーバースト）。戻り値＝実際に与えたダメージ。プロテクターで減ったぶんを含み、バリアで防がれたときは0、残りHPを超えたぶんは数えない
   if(!f||g.win||n<=0) return;
   // 味方ターン中はリーダー無敵（長靴を履いた決闘士）
@@ -2275,7 +2298,7 @@ function dmg(g,f,n,kind,src,env){      // env＝スキルやFBが直接与える
     if(src.ldrUp) n+=src.ldrUp;
   }
   // 受けるダメージを一律にする効果。ファイトダメージ加算のあとの値にかける
-  { const cap=f.lead?Infinity:alive(g).reduce((a,m)=>{ const e2=skl(m); if(!e2||e2.tr!=='dmgCap'||m.owner!==f.owner) return a;
+  { const cap=f.lead?Infinity:(at(g,f)<0?[f,...alive(g)]:alive(g)).reduce((a,m)=>{ const e2=skl(m); if(!e2||e2.tr!=='dmgCap'||m.owner!==f.owner) return a;
       if(e2.selfOnly&&m.uid!==f.uid) return a;
       if(e2.group&&!(ROSTER[f.key]&&ROSTER[f.key].grp===e2.group)) return a;
       return Math.min(a,e2.v); },Infinity);
@@ -2289,7 +2312,7 @@ function dmg(g,f,n,kind,src,env){      // env＝スキルやFBが直接与える
     if(n<=0){ ev(g,'floor',{uid:f.uid}); return; } }
   if(f.barrier){ f.barrier=false; ev(g,'barrier',{uid:f.uid}); return; }
   let pa=0;
-  if(f.prot>0){ const a=pa=Math.min(f.prot,n); f.prot-=a; n-=a; ev(g,'prot',{uid:f.uid,amt:a,kind});
+  if(f.prot>0){ const a=pa=Math.min(f.prot,n); f.prot-=a; n-=a; ev(g,'prot',{uid:f.uid,amt:a,kind,...frOf(g,kind,src)});
     // プロテクターが吸ったぶんも「受けたダメージ」として数える
     { const sd0=skl(f); if(sd0&&sd0.tr==='selfDmgBuff'&&a>0){ f.pB+=a; ev(g,'buff',{n:1,v:a,u:[f.uid]}); } }
     if(n<=0){ onDealt(g,f,pa,kind,src); return pa; } }
@@ -2300,12 +2323,15 @@ function dmg(g,f,n,kind,src,env){      // env＝スキルやFBが直接与える
     if(n<=0){ ev(g,'floor',{uid:f.uid}); onDealt(g,f,pa,kind,src); return pa; }
   }
   const got=pa+Math.min(n,Math.max(0,f.hp));
-  f.hp-=n; ev(g,'dmg',{uid:f.uid,amt:n,kind,lead:f.lead,owner:f.owner});
+  f.hp-=n; ev(g,'dmg',{uid:f.uid,amt:n,kind,lead:f.lead,owner:f.owner,...frOf(g,kind,src),...(pa?{pa}:{})});
   { const sd2=skl(f); if(sd2&&sd2.tr==='selfDmgBuff'){ f.pB+=n; ev(g,'buff',{n:1,v:n,u:[f.uid]}); } }
   onDealt(g,f,got,kind,src);
   if(f.lead){ if(f.hp<=rule().fb)g.fb[f.owner].on=true; if(f.hp<=0){f.hp=0;(g.dead=g.dead||{})[f.owner]=1;} }
-  else if(f.hp<=0){ removeFighter(g,f); }
+  else if(f.hp<=0&&!g._over){ removeFighter(g,f); }
   return got; }
+// 倒れたメンバーも、攻撃が全部終わるまではその場に残り、続く攻撃を受ける（演出のための記録だけ。盤面や効果には関わらない）
+function overHit(g,f,i,n,src){ const hp=f.hp, pB=f.pB, L=g.log.length; g.b[i]=f; g._over=1; dmg(g,f,n,'fight',src); g._over=0; g.b[i]=null; f.hp=hp; f.pB=pB;
+  for(const e of g.log.splice(L)) if(e.t==='dmg'||e.t==='immune'){ if(e.s) e.s=snap(g); e.over=1; g.log.push(e); } }
 // メンバーの退場（撃破・強制退場 共通）
 function removeFighter(g,f,depth,fx){      // fx＝HPが0になったのではなく、効果で退場した
   if(!f||f.lead) return;   // リーダーは退場しない（HP0での敗北のみ）
@@ -2990,13 +3016,13 @@ function guideFor(g,key,owner,idx){
   const c=clone(g); c.rng=()=>0; c._guide=1;   // 本物の乱数は使わない（オンラインの同期を崩さない）
   const cellOf={}; c.b.forEach((x,i)=>{ if(x) cellOf[x.uid]=i; });
   try{ place(c,key,owner,idx,0); }catch(e){ return null; }
-  const links=[], hits={};
+  const links=[], hits={}, hp={};      // hits＝受けるダメージ（プロテクターのぶんも入れる）、hp＝そのうちHPが減るぶん
   for(const e of c.log){
     if(e.t==='beam'&&e.kind==='link') links.push([e.from,e.to]);
     else if(e.t==='beam'&&e.kind==='hit'){ if(hits[e.to]==null) hits[e.to]=0; }   // 当たったが無効化されたら0
-    else if(e.t==='dmg'&&e.kind==='fight'&&e.owner!==owner&&cellOf[e.uid]!=null){ const k=cellOf[e.uid]; hits[k]=(hits[k]||0)+e.amt; }
+    else if((e.t==='dmg'||e.t==='prot')&&e.kind==='fight'&&cellOf[e.uid]!=null&&g.b[cellOf[e.uid]].owner!==owner){ const k=cellOf[e.uid]; hits[k]=(hits[k]||0)+e.amt; if(e.t==='dmg') hp[k]=(hp[k]||0)+e.amt; }
   }
-  return {links,hits};
+  return {links,hits,hp};
 }
 function chain(g,root){
   const rf=g.b[root]; if(!rf) return {link:0,linked:[]};
@@ -3007,7 +3033,7 @@ function chain(g,root){
   // 「リンクを持つ味方メンバーからリンクされると」＝スキル文に＜リンク＞があるメンバーが
   // 起点または途中にいるリンク。途中にリンク効果を持たないメンバーやリーダーが挟まってもよい
   const lkFrom=new Map([[rf.uid,false]]);
-  let wave=[rf.uid], bonus=0;
+  let wave=[rf.uid], bonus=0, any=0; const z0=(g._exitQ||[]).length, fallen=(ci,o)=>{ const q=(g._exitQ||[]).slice(z0).find(q=>q.i===ci&&q.f.hp<=0&&q.f.owner!==o); return q?q.f:null; };      // fallen＝この攻撃で倒れて、そのマスにまだ残っている敵
   while(wave.length&&!g.win){
     const next=[], pend=[];
     for(const uid of wave){
@@ -3028,9 +3054,9 @@ function chain(g,root){
       for(const v of absA(f)){
         let r=((i/COLS)|0)+v[0], c=i%COLS+v[1];
         const hits=[];
-        if(t==='n'){ if(r>=0&&r<ROWS&&c>=0&&c<COLS&&g.b[r*COLS+c])hits.push(r*COLS+c); }
-        else while(r>=0&&r<ROWS&&c>=0&&c<COLS){ const ci=r*COLS+c; if(g.b[ci])hits.push(ci); r+=v[0]; c+=v[1]; }
-        for(const ci of hits){ const tg=g.b[ci]; if(!tg)continue;
+        if(t==='n'){ if(r>=0&&r<ROWS&&c>=0&&c<COLS&&(g.b[r*COLS+c]||fallen(r*COLS+c,f.owner)))hits.push(r*COLS+c); }
+        else while(r>=0&&r<ROWS&&c>=0&&c<COLS){ const ci=r*COLS+c; if(g.b[ci]||fallen(ci,f.owner))hits.push(ci); r+=v[0]; c+=v[1]; }
+        for(const ci of hits){ const tg=g.b[ci]; if(!tg){ const z=fallen(ci,f.owner); if(z) pend.push({from:i,to:ci,tg:z,a,src:f,over:1}); continue; }
           if(tg.owner!==f.owner){ pend.push({from:i,to:ci,tg,a,src:f}); }
           else { if(seen.has(tg.uid)) continue;   // すでにチェイン済みなので繋がない
                  seen.add(tg.uid); next.push(tg.uid); linked.push(tg);
@@ -3045,10 +3071,12 @@ function chain(g,root){
     }
     // この波の射手が出そろったので同時に着弾させる
     for(const p of pend){ ev(g,'beam',{from:p.from,to:p.to,kind:'hit'}); }
-    for(const p of pend) dmg(g,p.tg,p.a,'fight',p.src);
+    if(pend.length) any=1;
+    for(const p of pend) if(p.over) overHit(g,p.tg,p.to,p.a,p.src); else dmg(g,p.tg,p.a,'fight',p.src);
     settle(g);
     wave=next;
   }
+  if(any) ev(g,'atkEnd',{});
   g._atk--; if(!g._atk&&!g._sk) flushExits(g);   // 攻撃が終わってから退場スキル
   return {link:fired.size-1+bonus, linked};
 }
@@ -3951,6 +3979,14 @@ function show(id){ const was=scrNow(), seg=k=>k==='scrDecks'||k==='scrTag';
 // お知らせ（アップデート履歴）。新しい版を上に足す
 // v＝版、d＝日付、l＝ホームに出す要点、s＝タップで開く詳しい内容［見出し, 文, ファイターごとの変更］
 const NEWS=[
+  {v:'ver 4.1',l:['ルシファーなどの技に、演出を付けました','ダメージの数字の出方を変えました'],
+   s:[['技の演出',['次のファイターのスキルやFBのダメージに、専用の演出を付けました。当たった相手のダメージは、まとめて同時に表示されます。'],
+       [['m028',['スキルとFBで、紫の輪がまわりに広がります']],
+        ['m008',['スキルとFBで、黄色のレーザーが十字に伸びます']],
+        ['m033',['FBで、太い黄色のレーザーが十字に伸びます']],
+        ['m006',['スキルで、青いレーザーが上下に伸びます']],
+        ['m030',['FBで、紫のレーザーが8方向に伸びます']]]],
+      ['ダメージの数字',['ダメージの数字から「-」を外し、出方を変えました。1回の攻撃では、1発ごとのダメージのあとに、受けた合計が大きく出ます。リーダーの合計は、赤い縁取りの数字が1文字ずつ並びます。','プロテクターで受けたダメージも、HPと分けずに1つの数字で出します。配置する前に出る予告の数字も同じです。','リーダーがダメージを受けると、HPの数字とバーが大きくなり、減るぶんが赤く残ります。合計が出るときに、数えるように減ります。','攻撃で倒れたファイターは、攻撃が全部終わってから退場します。それまでに受けたダメージも、合計に入ります。','「FIGHT」の文字が数字と重ならないように、攻撃が当たったときに消えるようにしました。','倒れたファイターのHPが、マイナスで表示されないようにしました。配置する前に出る予告の数字からも、「-」を外しました。']]]},
   {v:'ver 4.0.2',l:['文と動きが合っていなかったカード10枚を直しました'],
    s:[['カードの修正',['クラシック・オリジナル・グランドのすべてで変わります。'],
        [['g037',['FBで、短射タイプの敵メンバー1体の攻撃力も400上がるようになりました']],
@@ -5093,7 +5129,7 @@ function hpBar(f,HID){
   for(let k=0;k<n;k++){
     const fill=100*Math.max(0,Math.min(1,ld?hp/f.max:(hp-k*100)/100));
     const col=(ld||k>=5)?'#9DDB2E':'#1B8F4C';   // HP500までは濃い緑、600目以降は黄緑。リーダーは黄緑だけ
-    s+=`<i style="background:linear-gradient(90deg,${col} 0 ${fill}%,#454C5A ${fill}% 100%)"></i>`; }
+    s+=`<i style="background:${ld?ldGrad(f):`linear-gradient(90deg,${col} 0 ${fill}%,#454C5A ${fill}% 100%)`}"></i>`; }
   return `<div class="hpmini${ld?' lead':''}${HID?' hid':''}${f.barrier?' barr':''}" style="--n:${n}${!ld&&prN(f)>n?`;--m:${prN(f)}`:''}">${s}</div>`; }
 // 地雷のマーク：黄色い円＋中心に赤い中空の円＋白い長方形が120度間隔で3本
 const MINEMK='<span class="minemk"><svg viewBox="0 0 40 40"><circle class="mbody" cx="20" cy="20" r="13"/>'
@@ -5108,10 +5144,10 @@ function render(bd){
   const pLead=board.find(f=>f&&f.lead&&f.owner===ME)||E.lead(G,ME);
   const cLead=board.find(f=>f&&f.lead&&f.owner===OPP)||E.lead(G,OPP);
   const HID=hpHide(board);
-  $('pHp').style.width=(HID?100:Math.min(100,Math.max(0,pLead.hp)/LHP()*100))+'%'; $('pHpN').textContent=HID?'???':pLead.hp;
-  $('cHp').style.width=(HID?100:Math.min(100,Math.max(0,cLead.hp)/LHP()*100))+'%'; $('cHpN').textContent=HID?'???':cLead.hp;
+  $('pHp').style.width=(HID?100:Math.min(100,Math.max(0,pLead.hp)/LHP()*100))+'%'; $('pHpN').textContent=HID?'???':hpS(pLead); $('pRd').style.transition=''; $('pRd').style.width=(HID?0:Math.min(100,hpS(pLead)/LHP()*100))+'%';
+  $('cHp').style.width=(HID?100:Math.min(100,Math.max(0,cLead.hp)/LHP()*100))+'%'; $('cHpN').textContent=HID?'???':hpS(cLead); $('cRd').style.transition=''; $('cRd').style.width=(HID?0:Math.min(100,hpS(cLead)/LHP()*100))+'%';
   $('pBar').classList.toggle('hid',HID); $('cBar').classList.toggle('hid',HID);
-  setBar('pBar',HID?3000:pLead.hp); setBar('cBar',HID?3000:cLead.hp); protHud('pPr',pLead.prot); protHud('cPr',cLead.prot);
+  setBar('pBar',HID?3000:hpS(pLead)); setBar('cBar',HID?3000:hpS(cLead)); protHud('pPr',pLead.prot); protHud('cPr',cLead.prot);
   const pFirst=G.first===ME;
   $('pPill').textContent=pFirst?'先攻':'後攻'; $('cPill').textContent=pFirst?'後攻':'先攻';
   $('pPill').className='turnpill'+(G.act===ME?' act':''); $('cPill').className='turnpill'+(G.act===OPP?' act':'');
@@ -5134,10 +5170,10 @@ function render(bd){
         arrows:artNames(f),type:f.type,atk:f.atk,
         atkState:f.atk>f.base?'up':f.atk<f.base?'dn':null,ail:f.st&&ailFx(f.st,f.uid)});
       const pr=Math.max(0,f.hp)/f.max;
-      h+=`<span class="hpn">${HID?'???':f.hp}</span>`+hpBar(f,HID)+protBar(f);
+      h+=`<span class="hpn">${HID?'???':hpS(f)}</span>`+hpBar(f,HID)+protBar(f);
       if(f.lead) h+=cubeTag(f.owner);
       if(f.lim!=null) h+=`<span class="limbadge">${f.limDone?'s':'L'+f.lim}</span>`;
-      cell.innerHTML=h;
+      cell.innerHTML=h; if(f.lead&&LHPE[f.uid]&&LHPE[f.uid].isConnected) cell.classList.add('lhpc');
       const uid=f.uid;   // 相手ターン中・演出中もタップで情報を出す（表示中の駒を uid で引く）
       cell.onclick=()=>{ const live=G.b.find(x=>x&&x.uid===uid); if(live&&!infoSame('f'+uid)) infoFighter(live); };
     } else {
@@ -5329,10 +5365,10 @@ function drawGuide(){
   for(const [a,b] of gd.links){ const p=cellRect(a), q=cellRect(b); if(!p||!q) continue;
     s+=`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="#FFD36B" stroke-width="5" stroke-linecap="round" opacity=".9"/><circle cx="${q.x}" cy="${q.y}" r="6" fill="#FFD36B"/>`; }
   for(const c in gd.hits){ const p=cellRect(+c); if(!p) continue; const n=gd.hits[c];
-    s+=`<text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="14" font-weight="900" fill="#FF6464" stroke="#000" stroke-width="3" paint-order="stroke">${n?'-'+n:'0'}</text>`; }
+    s+=`<text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="14" font-weight="900" fill="#FF6464" stroke="#000" stroke-width="3" paint-order="stroke">${n}</text>`; }
   sv.innerHTML=s;
   // HPバーにも減る分を出す（赤くゆっくり点滅）。HPを隠している対戦では出さない
-  if(!hpHide(G.b)) for(const c in gd.hits){ const n=gd.hits[c], f=G.b[+c]; if(!n||!f) continue;
+  if(!hpHide(G.b)) for(const c in gd.hp){ const n=gd.hp[c], f=G.b[+c]; if(!n||!f) continue;
     const cur=Math.max(0,f.hp), aft=Math.max(0,f.hp-n);
     const mini=document.querySelector(`.cell[data-i="${bd(+c)}"] .hpmini`);
     if(mini) mini.insertAdjacentHTML('beforeend',`<b class="hploss" style="left:${aft/f.max*100}%;width:${(cur-aft)/f.max*100}%"></b>`);
@@ -5399,10 +5435,10 @@ function drawGuide(){
   for(const [a,b] of gd.links){ const p=cellRect(a), q=cellRect(b); if(!p||!q) continue;
     s+=`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="#FFD36B" stroke-width="5" stroke-linecap="round" opacity=".9"/><circle cx="${q.x}" cy="${q.y}" r="6" fill="#FFD36B"/>`; }
   for(const c in gd.hits){ const p=cellRect(+c); if(!p) continue; const n=gd.hits[c];
-    s+=`<text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="14" font-weight="900" fill="#FF6464" stroke="#000" stroke-width="3" paint-order="stroke">${n?'-'+n:'0'}</text>`; }
+    s+=`<text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="14" font-weight="900" fill="#FF6464" stroke="#000" stroke-width="3" paint-order="stroke">${n}</text>`; }
   sv.innerHTML=s;
   // HPバーにも減る分を出す（赤くゆっくり点滅）。HPを隠している対戦では出さない
-  if(!hpHide(G.b)) for(const c in gd.hits){ const n=gd.hits[c], f=G.b[+c]; if(!n||!f) continue;
+  if(!hpHide(G.b)) for(const c in gd.hp){ const n=gd.hp[c], f=G.b[+c]; if(!n||!f) continue;
     const cur=Math.max(0,f.hp), aft=Math.max(0,f.hp-n);
     const mini=document.querySelector(`.cell[data-i="${bd(+c)}"] .hpmini`);
     if(mini) mini.insertAdjacentHTML('beforeend',`<b class="hploss" style="left:${aft/f.max*100}%;width:${(cur-aft)/f.max*100}%"></b>`);
@@ -5839,7 +5875,7 @@ async function fbFx(key){
   await pace(330); el.classList.add('s4');   // 小さく密な集中線が発散してすぐ消える
   await pace(240); el.className=''; el.removeAttribute('style'); el.innerHTML='';
 }
-function fightBan(){ const el=$('fightBan'); if(!el) return; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+function fightBan(){ const el=$('fightBan'); if(!el) return; el.classList.remove('on','off'); void el.offsetWidth; el.classList.add('on');
   clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),1100); }
 function specialDef(f){ if(!f||!G) return false; const own=RO[f.key]&&RO[f.key].e;
   if(!f.noSk&&own&&(own.tr==='immuneOwnTurn'||own.tr==='hpFloor')) return true;
@@ -5868,30 +5904,141 @@ function pinchCheck(){
   else if(q&&!OPPPINCHED){ centerMsg('あとひといき','#FFD21E'); OPPPINCHED=true; }   // もう片方は次のターンの変わり目に出す
   if(!p) PINCHED=false;
   if(!q) OPPPINCHED=false; }
-function hitFx(x){ const ci=uidCellIn(VIEW,x.uid);
-  if(x.t==='dmg'){ if(ci>=0){ mark(ci,'hurt',410); fl(ci,'-'+x.amt,x.kind==='fight'?'#fff':'#FFD36B',x.amt>=400); } if(x.lead){ pulseHp(x.owner); shake(); flNear(x.owner,'-'+x.amt); } }
+function hitFx(x,a){ const ci=uidCellIn(VIEW,x.uid);      // a＝攻撃の途中（あとで合計を出す）
+  if(x.t==='dmg'){ if(ci>=0){ mark(ci,'hurt',410); if(a) hitNum(ci,x.n,x.fr); else dmgNum(ci,x.n,x.lead); } if(x.lead){ pulseHp(x.owner); shake(); if(a) lhpPop(VIEW[ci]); else ldFall(VIEW[ci]); } }
   else if(x.t==='barrier'){ impact(ci,'link'); fxText(ci,'無効',0); }
-  else if(x.t==='prot') fl(ci,'🛡 -'+x.amt,'#9FD4FF');
+  else if(x.t==='prot'){ if(ci>=0) a?hitNum(ci,x.n,x.fr):dmgNum(ci,x.n,VIEW[ci].lead); }
   else if(x.t==='immune') fxText(ci,'無効',0); }
 function beamDir(a,b){ const C=E.COLS, dr=Math.floor(b/C)-Math.floor(a/C), dc=b%C-a%C; if(!dr&&!dc) return null;
   const gcd=(x,y)=>y?gcd(y,x%y):x, n=gcd(Math.abs(dr),Math.abs(dc)); return {u:(dr/n)+','+(dc/n),n}; }
+//====== モンストの技：ルシファー＝エナジーサークル、アーサー＝十字レーザー、テキーラ＝縦のツインレーザー、パンドラ＝8方向レーザー ======
+// 盤面に重ねた1枚のキャンバス（#lz）に描く。コマと矢印の上、ダメージの数字の下に出る。時刻から1コマを描くだけなので、途中で盤面を描き直しても途切れない
+const LZK={m028:['ring','d'],m008:['cross','l'],m033:['cross','l'],m006:['col','w'],m030:['eight','d']};      // だれが・どの技を・どの属性の色で
+const LZC={d:['70,12,196','166,70,255','246,232,255'],l:['240,150,0','255,222,58','255,255,236'],w:['4,62,222','36,152,255','232,250,255']};      // 外側・中間・芯の色（闇・光・水）
+const LZA=[], LZP={}; let LZR=0;
+const lzE=x=>{ x=x<0?0:x>1?1:x; return 1-(1-x)**3; }, lzN=(i,k)=>{ const v=Math.sin(i*127.1+k*311.7)*43758.5453; return v-Math.floor(v); };      // だんだん遅くなる動き／番号で決まるばらつき
+function lzPic(k){ if(LZP[k]) return LZP[k]; const [o,m,w]=LZC[k], st=(g,L)=>{ for(const [p,q,a] of L) g.addColorStop(p,`rgba(${q},${a})`); return g; }, h=[[0,o,0],[.1,o,.3],[.22,o,.95],[.33,m,1],[.43,w,1]], rad=L=>rsPic(64,64,c=>{ c.fillStyle=st(c.createRadialGradient(0,0,0,0,0,32),L); c.fillRect(-32,-32,64,64); });
+  return LZP[k]={beam:rsPic(4,64,c=>{ c.fillStyle=st(c.createLinearGradient(0,-32,0,32),[...h,...h.map(([p,q,a])=>[1-p,q,a]).reverse()]); c.fillRect(-2,-32,4,64); }),      // レーザーの断面
+    glow:rad([[0,w,1],[.16,w,.9],[.36,m,.55],[.66,o,.2],[1,o,0]]), halo:rad([[0,m,.9],[.35,m,.45],[.7,o,.18],[1,o,0]])}; }
+const lzPut=(c,e,x,y,w,h,a)=>{ c.globalAlpha=a<0?0:a>1?1:a; c.drawImage(e,x-w/2,y-h/2,w,h); };
+// レーザー1本。a＝向き、L＝長さ、hw＝太さの半分、off＝横へのずらし
+function lzBeam(c,z,P,C,a,L,hw,off,sd){ const t=z.t, on=lzE(t/.1), k=1-lzE((t-z.T)/.22); if(k<=0||L<4) return; const len=L*on, W=hw*Math.min(1,.3+t/.09)*k*(1+.05*Math.sin(t*90+sd));
+  c.save(); c.translate(z.x,z.y); c.rotate(a); c.translate(0,Math.round(off));
+  const tip=s=>{ const q=on<1?(s-len+hw*2.2)/(hw*2.2):0; return q>0?Math.sqrt(Math.max(0,1-q*q)):1; };                          // 伸びている間は、先を丸く
+  c.globalCompositeOperation='lighter'; c.globalAlpha=.4*k; for(let s=0;s<len;s+=6){ const h=W*2*tip(s); c.drawImage(P.beam,s,-h,Math.min(6,len-s),h*2); }      // まわりのにじみ
+  c.globalCompositeOperation='source-over'; c.globalAlpha=Math.min(1,k*5);      // 消えるときは、明るいまま細くなる
+  for(let s=0;s<len;s+=3){ const h=W*tip(s)*(1+.085*Math.sin(s*.085-t*46+sd)+.05*Math.sin(s*.21+t*71+sd*3))*Math.min(1,.5+s/(z.w*.9)); c.drawImage(P.beam,s,-h,Math.min(3,len-s)+(a%(Math.PI/2)?.8:0),h*2); }      // 本体（斜めのときは、つなぎ目が見えないように少し重ねる）。縁が波打ち、根元は細い
+  c.globalCompositeOperation='lighter'; c.lineWidth=1.5; c.globalAlpha=1;
+  for(let j=0;j<2;j++){ c.beginPath(); for(let s=0;s<=len;s+=5) c.lineTo(s,W*.72*Math.sin(s*.07-t*34+j*3.14+sd)*Math.min(1,s/(z.w*.9))); c.strokeStyle=`rgba(${C[2]},${.6*k**3})`; c.stroke(); }      // 巻きつく光
+  for(let j=0;j<7;j++){ const s=(lzN(j,sd)+t*(2.5+lzN(j,sd+1)))%1*L, l=30+30*lzN(j,sd+2); if(s<len-8) lzPut(c,P.glow,s,(lzN(j,sd+3)-.5)*W*1.1,l,5,.9*k); }                       // 走る光の粒
+  { const e=hw*(on<1?3:3.1+.5*Math.sin(t*70+sd)); lzPut(c,P.glow,len,0,e,e,(on<1?1:.85)*k); }                                      // 先端。壁に当たったところも光る
+  for(let j=0;j<12;j++){ const p=(t-.05-.05*j)/.3; if(p<=0||p>=1) continue; const g=(9+12*lzN(j,sd+7))*(1-p)+2; lzPut(c,P.glow,lzN(j,sd+5)*L*.95+46*p,(j%2?1:-1)*(W*.7+hw*(.3+lzN(j,sd+6))*p),g,g,1-p); }      // 飛び散る火花
+  c.restore(); }
+// エナジーサークル：まん中のあいたドーナツ型の輪が広がり、光の玉が回る
+function lzRing(c,z,P,C){ const t=z.t, on=lzE(t/.24), o=lzE((t-z.T)/.3), k=1-o; if(k<=0) return; const w=z.w, R=w*1.66*(.28+.72*on)*(1+.1*o), r=R*(.37+.4*o), pi=6.2832;
+  const shape=(ph,q)=>{ c.beginPath(); for(const [b,A,d] of [[R*q,.028,1],[r/q,.07,-1]]){ for(let i=0;i<=84;i++){ const th=d*i/84*pi, v=b*(1+A*Math.sin(5*th+t*11+ph)+A*.8*Math.sin(8*th-t*15+ph*2)+A*.5*Math.sin(13*th+t*24)); i?c.lineTo(z.x+Math.cos(th)*v,z.y+Math.sin(th)*v):c.moveTo(z.x+Math.cos(th)*v,z.y+Math.sin(th)*v); } c.closePath(); } };
+  const paint=(al,q,L)=>{ const g=c.createRadialGradient(z.x,z.y,r/q*.92,z.x,z.y,R*q*1.03); for(const [p,u,a] of L) g.addColorStop(p,`rgba(${u},${a})`); c.globalAlpha=al; c.fillStyle=g; c.fill('evenodd'); };
+  c.save(); c.globalCompositeOperation='lighter'; lzPut(c,P.halo,z.x,z.y,R*2.7,R*2.7,.6*k);
+  c.globalCompositeOperation='source-over'; shape(0,1); paint(.95*k,1,[[0,C[0],0],[.1,C[0],.85],[.32,C[1],.95],[.72,C[1],.95],[.9,C[0],.85],[1,C[0],0]]); paint(k**3,1,[[.31,C[2],0],[.47,C[2],1],[.56,C[2],1],[.72,C[2],0]]);
+  c.globalCompositeOperation='lighter'; shape(2.4,1.05); paint(.42*k,1.05,[[0,C[0],0],[.3,C[1],.6],[.55,C[2],.5],[.8,C[1],.6],[1,C[0],0]]);
+  for(let j=0;j<8;j++){ const d=j%2?-1:1, a0=j*pi/8+d*t*(6.5+j*.35), m=(r+R)/2+(R-r)*.27*Math.sin(j*2.1+t*9); for(let n=0;n<9;n++){ const a=a0-d*n*.075, g=w*(.34-.03*n); lzPut(c,P.glow,z.x+Math.cos(a)*m,z.y+Math.sin(a)*m,g,g,(1-n/9)*.9*k); } }      // 回る光の玉と尾
+  for(let i=0;i<(z.big?2:1);i++){ const p=(t-.04-i*.2)/.34; if(p>0&&p<1){ c.globalAlpha=1-p; c.strokeStyle=`rgba(${C[2]},1)`; c.lineWidth=5*(1-p)+.5; c.beginPath(); c.arc(z.x,z.y,w*(.4+1.7*lzE(p)),0,pi); c.stroke(); } }      // 広がる衝撃の輪
+  for(let j=0;j<22;j++){ const p=(t-.08-.024*j)/.34; if(p<=0||p>=1) continue; const a=lzN(j,3)*pi, d=w*(.8+.95*lzN(j,4)*lzE(p)+.45*p), g=(9+13*lzN(j,5))*(1-p)+2; lzPut(c,P.glow,z.x+Math.cos(a)*d,z.y+Math.sin(a)*d,g,g,1-p); }
+  c.restore(); }
+function lzDraw(c,z){ const t=z.t, P=lzPic(z.c), C=LZC[z.c], k=1-lzE((t-z.T)/.26), pi=Math.PI, B=(a,L,hw,off,sd)=>lzBeam(c,z,P,C,a,L,z.w*hw,z.w*(off||0),sd);
+  c.globalCompositeOperation='source-over'; c.globalAlpha=1; c.fillStyle=`rgba(3,5,12,${(z.big?.46:.34)*Math.min(1,t/.07)*k})`; c.fillRect(0,0,z.W,z.H);      // 盤面を少し暗くして、光を引き立てる
+  const U=()=>{ const s=[]; if(z.k==='col') for(const [h,o] of [[.2,-.25],[.2,.25],[.085,0]]) s.push([h,o]); else s.push([z.big||.3,0]); return s; };
+  if(z.k==='ring') lzRing(c,z,P,C);
+  else if(z.k==='eight') for(let n=0;n<8;n++){ const a=n*pi/4, x=Math.round(Math.cos(a)*1e6)/1e6, y=Math.round(Math.sin(a)*1e6)/1e6; B(a,Math.min(x>0?(z.W-z.x)/x:x<0?z.x/-x:1e9,y>0?(z.H-z.y)/y:y<0?z.y/-y:1e9),n%2?.2:.235,0,3+n*5); }      // 8方向。端に届くまで
+  else { for(const [h,o] of U()){ B(-pi/2,z.y,h,o,1+o*9); B(pi/2,z.H-z.y,h,-o,4+o*9); } if(z.k==='cross'){ B(0,z.W-z.x,z.big||.3,0,7); B(pi,z.x,z.big||.3,0,11); } }
+  { const r=z.w*.44, g=c.createRadialGradient(z.x,z.y,r*.9,z.x,z.y,r); g.addColorStop(0,'#000'); g.addColorStop(1,'rgba(0,0,0,0)'); c.globalCompositeOperation='destination-out'; c.globalAlpha=Math.min(1,t/.06); c.fillStyle=g; c.beginPath(); c.arc(z.x,z.y,r,0,7); c.fill(); }      // 撃つ本人のコマは隠さない（光はコマの下から出ているように見せる）
+  c.globalCompositeOperation='lighter';
+  { const pop=1+1.2*(1-lzE(t/.18)), s=z.w*(1.15+.07*Math.sin(t*64))*pop; lzPut(c,P.halo,z.x,z.y,s*1.25,s*1.25,.5*k); for(let q=0;q<4;q++){ c.save(); c.translate(z.x,z.y); c.rotate(q*pi/4+pi/8); lzPut(c,P.glow,0,0,s*(q%2?1.5:2),4,.6*k*(1-lzE((t-.12)/.3))); c.restore(); } }      // 撃つ本人のまわりの光
+  for(const h of z.hits||[]) for(let n=0;n<4;n++){ const p=(t-z.hit-n*.11)/.18; if(p<=0||p>=1) continue; const a=lzN(n,h.i)*6.28, d=n?z.w*.17:0, s=z.w*(.4+.55*lzE(p))*(n?.8:1.2); c.save(); c.translate(h.x+Math.cos(a)*d,h.y+Math.sin(a)*d); lzPut(c,P.glow,0,0,s,s,1-p); for(let q=0;q<3;q++){ c.rotate(1.047); lzPut(c,P.glow,0,0,s*1.9,3.4,1-p); } c.restore(); }      // 当たったところ：何度も弾ける
+}
+function lzFrame(){ const cv=$('lz'); if(!cv) return 0; const c=cv.getContext('2d'), q=Math.min(2,devicePixelRatio||1), now=performance.now(), z0=LZA[0]; if(!z0) return 0;
+  if(cv.width!==z0.W*q||cv.height!==z0.H*q){ cv.width=z0.W*q; cv.height=z0.H*q; } c.setTransform(q,0,0,q,0,0); c.globalCompositeOperation='source-over'; c.clearRect(0,0,z0.W,z0.H);
+  for(const z of LZA){ z.t=(now-z.t0)/1000/SPEED; if(z.t>0) lzDraw(c,z); }
+  for(let i=LZA.length-1;i>=0;i--) if(LZA[i].t>LZA[i].T+.34) LZA.splice(i,1); return LZA.length; }
+function lzMake(key,ci,fb){ const d=LZK[key], p=d&&cellRect(ci), w=$('bwrap'); if(!p||!w) return null; const r=w.getBoundingClientRect(), ring=d[0]==='ring';
+  return {k:d[0],c:d[1],x:Math.round(p.x),y:Math.round(p.y),w:p.w,W:Math.round(r.width),H:Math.round(r.height),big:fb?(key==='m033'?.43:.37):0,T:(ring?.6:.54)+(fb?.2:0),hit:ring?.22:.15,t0:performance.now(),hits:[]}; }      // FBは太く、少し長く
+function lzGo(z){ const cv=$('lz'); if(!z||!cv) return; z.t0=performance.now(); LZA.push(z); cv.style.display='block'; if(!LZR){ const f=()=>{ if(lzFrame()) LZR=requestAnimationFrame(f); else { LZR=0; cv.style.display='none'; } }; LZR=requestAnimationFrame(f); } }
+// 発動から当たりまで：続く当たりを全部まとめて同時に見せてから、倒れた駒を順に退場させる（FBでは当たりの合間に退場の記録がはさまっている）
+async function lzSkill(e,ci,evs,ei){ const z=lzMake(e.key,ci,e.trig==='FB'); if(!z) return; let j=ei+1; const H=[], X=[];
+  for(;j<evs.length;j++){ const x=evs[j]; if(x.t==='exit') X.push(x); else if((x.t==='dmg'&&x.kind==='effect')||x.t==='prot'||x.t==='barrier'||x.t==='immune') H.push(x); else break; }
+  let M=null; if(H.length){ M=(evs.slice(ei+1,j).reverse().find(x=>x.s)||{}).s||prevView; M=M.slice();
+    for(const x of X){ const h=[...H].reverse().find(q=>q.uid===x.uid&&q.s), b=h?h.s:prevView, i=uidCellIn(b,x.uid); if(i>=0&&!M[i]) M[i]=b[i]; }      // 倒れた駒も、当たりの間は盤に残しておく
+    const C=new Set(H.map(x=>uidCellIn(M,x.uid)).filter(c=>c>=0)); z.hits=[...C].map(c=>({...cellRect(c),i:c})); } else z.T*=.6;      // 当たる相手がいないときは、短く済ませる
+  skClear(); lzGo(z); await pace(z.hit*1000);      // 発動中の印は、光の上に出てしまうので先に消す
+  if(M){ for(const x of H) if(x.t==='dmg'&&x.lead) ldHold(x); VIEW=holdView(prevView,M); render(); const by=[], n={}; for(const x of H){ const k=n[x.uid]=(n[x.uid]||0)+1; (by[k-1]=by[k-1]||[]).push(x); } for(let k=0;k<by.length;k++){ if(k) await pace(160); const l=$('fxs'), b=l.children.length; for(const x of by[k]) hitFx(x); for(const d of [...l.children].slice(Math.max(0,b-by[k].length))) if(d.classList.contains('float')) d.classList.add('lzn'); }      // 明るい光の上でも読めるように、数字は黒い縁取りを濃くして少し大きく
+    if(z.big) shake(); await contFx(prevView,M); prevView=M; let S=M; evs.splice(ei+1,j-ei-1,...X.map(x=>{ S=S.map(f=>f&&f.uid===x.uid?null:f); return {...x,s:S}; })); }
+  await pace((z.T-z.hit)*1000); }
 const CRKC=new Set();                              // 亀裂を出したばかりのマス（同じ攻撃で2回出さない）
 const SKOLD=['登場','退場','FB'];                  // すでに専用の演出がある発動。白い波動は出さない
+// 攻撃1回ぶん（チェインの最後まで）の見せ方：1発ごとの数字 → 受けた合計 → 倒れたファイターの退場。
+// 倒れたファイターは、攻撃が全部終わるまで盤に残して見せる。リーダーのHPは、合計が出るまで減る前の数字のまま（pd＝これから減るぶん）
+// ダメージの数字は、プロテクターとHPを区別しない。1発で両方が減ったときは、1つの数字にまとめる（n＝見せる数字）。受けたダメージぶんの攻撃力アップも、数字のあとの1回だけにする
+function dmgJoin(L){ const o=[]; for(const e of L){ if(e.t==='dmg'&&e.pa){ for(let j=o.length-1;j>=0;j--) if(o[j].t==='prot'&&o[j].uid===e.uid){ const b=o[j+1]; o.splice(j,b&&b.t==='buff'&&(b.u||[]).length===1&&b.u[0]===e.uid?2:1); break; } o.push({...e,n:e.amt+e.pa}); } else o.push(e.t==='dmg'||e.t==='prot'?{...e,n:e.amt}:e); } return o; }
+function atkSec(L,i){ for(let j=i+1;j<L.length;j++){ if(L[j].t==='atkEnd') return {sum:new Map(),down:[],pd:{},k:{},raw:null}; if(L[j].t==='fire'&&(L[j].step||1)<=1) return null; } return null; }
+function atkView(down,pd,s){ const r=s.slice(); for(const d of down) if(!r[d.cell]) r[d.cell]=d.f; return r.map(f=>f&&pd[f.uid]?{...f,pd:pd[f.uid]}:f); }
+// 攻撃の途中の記録1つぶん。戻り値＝見せる形に直した記録（見せないものは null）
+function atkTake(S,e,evs){
+  if(e.t==='dmg') S.k[e.uid]=e.kind;
+  if(e.kind==='fight'&&(e.t==='dmg'||e.t==='prot')){ const d=S.down.find(x=>x.uid===e.uid), f=(e.s||[]).find(x=>x&&x.uid===e.uid)||(d&&d.f), o=S.sum.get(e.uid)||{uid:e.uid,amt:0,lead:!!(f&&f.lead)};
+    o.amt+=e.n; S.sum.set(e.uid,o); if(e.t==='dmg'&&f&&f.lead) S.pd[e.uid]=(S.pd[e.uid]||0)+Math.max(0,f.hp+e.amt)-Math.max(0,f.hp); }
+  if(e.t==='exit'&&!e.fx&&S.k[e.uid]==='fight'){ const f=S.raw&&S.raw.find(x=>x&&x.uid===e.uid); if(f){ S.down.push({uid:e.uid,cell:e.cell,f:{...f,hp:0},ev:e}); S.raw=e.s||S.raw; return null; } }
+  if(e.t==='buff'&&(e.u||[]).length&&e.u.every(u=>S.down.some(d=>d.uid===u))) return null;      // 倒れたあとの攻撃で増えるぶんは見せない
+  if(!e.s) return e;
+  for(const d of S.down.filter(d=>e.s[d.cell])){ S.down.splice(S.down.indexOf(d),1); evs.push({...d.ev,s:atkView(S.down,S.pd,S.raw)}); }      // 空いたマスにほかのファイターが来るときは、先に退場させる
+  S.raw=e.s; return {...e,s:atkView(S.down,S.pd,e.s)}; }
+function atkDone(S,evs){ const L=[...S.sum.values()]; if(L.length) evs.push({t:'total',list:L,v:S.raw&&atkView(S.down,{},S.raw)}); if(S.down.length) evs.push({t:'exits',list:S.down.map(d=>d.ev),s:S.raw}); }
+// 1発ごとのダメージ：弾けた形の上に小さく。攻撃してきた側に寄せて出す。同じ向きから続けて当たったときは横にずらす
+const HNL={};
+function hitNum(i,amt,fr){ const p=i>=0?cellRect(i):null, b=$('fxs'); if(!p||!b) return; const q=fr>=0&&fr!==i?cellRect(fr):null, a=q?Math.atan2(q.y-p.y,q.x-p.x):Math.PI/2, L=HNL[i]=(HNL[i]||[]).filter(e=>e.isConnected), n=L.filter(e=>Math.abs(e._a-a)<.1).length, s=String(amt);
+  const k=n?(n%2?1:-1)*Math.ceil(n/2)*.26:0, d=document.createElement('div'); d.className='hn'; d._a=a;
+  d.style.cssText=`left:${(p.x+p.w*(Math.cos(a)*.3-Math.sin(a)*k)).toFixed(1)}px;top:${(p.y+p.w*(Math.sin(a)*.3+Math.cos(a)*k)).toFixed(1)}px;width:${(p.w*(.39+.1*s.length)).toFixed(1)}px;height:${(p.w*.5).toFixed(1)}px;font-size:${(p.w*.205).toFixed(1)}px`;
+  d.innerHTML=`<b>${s}</b>`; L.push(d); b.appendChild(d); setTimeout(()=>d.remove(),470); }
+// リーダーのHP：「今のHP / 最大」とバーを、マスのバーに重ねて大きく見せる。減るぶんは赤く残しておき、合計が出るときに数えながら減らす
+const LDP={}, LDK={}, hpS=f=>Math.max(0,f.hp)+(f.pd||0)+(LDP[f.uid]||0), LHPE={};      // LDP＝攻撃以外のダメージで、これから減るぶん
+function hpPaint(f){ const B=VIEW||IDLEV; if(!f||!B||hpHide(B)) return; const n=hpS(f), i=uidCellIn(B,f.uid), c=i>=0&&document.querySelector(`.cell[data-i="${bd(i)}"]`), d=LHPE[f.uid]; $(f.owner===ME?'pHpN':'cHpN').textContent=n; const r=$(f.owner===ME?'pRd':'cRd'); r.style.transition='none'; r.style.width=Math.min(100,n/LHP()*100)+'%';
+  if(c){ const t=c.querySelector('.hpn'), b=c.querySelector('.hpmini i'); if(t) t.textContent=n; if(b) b.style.background=ldGrad(f); } if(d){ d.querySelector('b').textContent=n; d.querySelector('div').style.background=ldGrad(f); } }
+const ldGrad=f=>{ const a=Math.min(100,Math.max(0,f.hp)/f.max*100).toFixed(2), b=Math.min(100,hpS(f)/f.max*100).toFixed(2); return `linear-gradient(90deg,#9DDB2E 0 ${a}%,#D0281C ${a}% ${b}%,#454C5A ${b}% 100%)`; };
+function lhpPut(f){ const i=f?uidCellIn(VIEW,f.uid):-1, p=i>=0?cellRect(i):null, b=$('fxs'); if(!p||!b||hpHide(VIEW)) return null; let d=LHPE[f.uid];
+  if(!d||!d.isConnected){ d=LHPE[f.uid]=document.createElement('div'); d.className='lhp'; d.innerHTML=`<div></div><span><b></b><i>/</i>${f.max}</span>`; b.appendChild(d); }
+  lhpTag(f.uid,1);
+  d.style.cssText=`left:${p.x.toFixed(1)}px;top:${(p.y+p.w/2-9.5).toFixed(1)}px;width:${((p.w-2)*.84).toFixed(1)}px;font-size:${(p.w*.125).toFixed(1)}px`; clearTimeout(d._t); d._t=setTimeout(()=>lhpOff(f.uid,d),3000); hpPaint(f); return d; }
+// 大きく出ている間は、後ろに重なる攻撃力の札を隠す
+function lhpTag(uid,on){ const i=uidCellIn(VIEW||(G&&curBoard()),uid), c=i>=0&&document.querySelector(`.cell[data-i="${bd(i)}"]`); if(c) c.classList.toggle('lhpc',!!on); }
+function lhpOff(uid,d){ d.remove(); if(LHPE[uid]===d){ delete LHPE[uid]; lhpTag(uid,0); } }
+const lhpZ=(d,K,T)=>d.animate(K.map(([t,z])=>({transform:`translate(-50%,-50%) scale(${z})`,offset:t/T})),{duration:T});
+function lhpPop(f){ const d=lhpPut(f); if(d) lhpZ(d,[[0,1],[60,1.62],[130,1.62],[230,1.5],[300,1.5],[450,1]],450); }
+function lhpBig(f){ const d=lhpPut(f); if(!d) return; lhpZ(d,[[0,1],[70,1],[130,1.5],[170,1.64],[240,1.52],[835,1.52],[880,1.62],[1030,1]],1030); clearTimeout(d._t); d._t=setTimeout(()=>{ if(LHPE[f.uid]===d){ delete LHPE[f.uid]; lhpTag(f.uid,0); } d.animate([{opacity:1},{opacity:0}],{duration:120,fill:'forwards'}); setTimeout(()=>d.remove(),120); },1030); }      // 消えかけているものは使い回さない
+// スキル・FB・ポイズンなどのダメージ：その場で合計と同じ見せ方をする。演出の進行は待たせない（数えている途中で次のダメージが来たら、足してから数え直す）
+function ldHold(e){ const f=(e.s||[]).find(x=>x&&x.uid===e.uid); if(!f||!f.lead||hpHide(e.s)) return; const n=Math.max(0,f.hp+e.amt)-Math.max(0,f.hp); if(n>0) LDP[e.uid]=(LDP[e.uid]||0)+n; }
+function ldFall(f){ if(!f||!LDP[f.uid]) return; lhpBig(f); const u=f.uid, k=LDK[u]=(LDK[u]||0)+1, now=()=>(VIEW||IDLEV||[]).find(x=>x&&x.uid===u), end=()=>{ if(LDK[u]===k&&u in LDP){ delete LDP[u]; hpPaint(now()); } };
+  setTimeout(()=>{ if(LDK[u]!==k) return; const from=LDP[u], t0=performance.now();
+    const st=()=>{ if(LDK[u]!==k||!LDP[u]) return; const t=Math.min(1,(performance.now()-t0)/(430*SPEED)); LDP[u]=Math.round(from*(1-t)**3); hpPaint(now()); if(t<1) requestAnimationFrame(st); else end(); }; st(); setTimeout(end,700*SPEED); },300*SPEED); }
+function hpCount(f){ const from=f.pd, t0=performance.now();
+  const st=()=>{ const t=Math.min(1,(performance.now()-t0)/(430*SPEED)); f.pd=Math.round(from*(1-t)**3); if(!VIEW||!VIEW.includes(f)) return; hpPaint(f); if(t<1) requestAnimationFrame(st); }; st(); }
 async function anim(){
   // 攻撃の演出はチェインの段ごとにまとめる：経由したチェインの回数が同じファイターは同時に攻撃し、攻撃とチェインの矢印も同時に描く。
   // 続く当たり（ダメージ・無効・プロテクター）もまとめて同時に出す
-  const pend=G.log.slice(LP);
+  const pend=dmgJoin(G.log.slice(LP));
   if(pend.some(e=>e.t==='draw'&&e.owner===ME)){ const hd0=$('hand'); if(hd0) hd0.classList.add('refill'); }  // 補充の演出まで新しい手札を見せない
   const evs=[]; let wv=null;
-  for(let pi=0;pi<pend.length;pi++){ const e=pend[pi], q=evs[evs.length-1];
+  for(let pi=0,sec=null;pi<pend.length;pi++){ let e=pend[pi];
+    if(e.t==='fire'&&(e.step||1)<=1) sec=atkSec(pend,pi);      // sec＝いま読んでいる攻撃
+    if(e.t==='atkEnd'){ if(sec) atkDone(sec,evs); sec=null; continue; }
+    if(sec&&!(e=atkTake(sec,e,evs))) continue;
+    const q=evs[evs.length-1];
     if(e.t==='fire'||e.t==='beam'||e.t==='link'){
       // 新しい段にするのは：直前がこの段でない／この段でチェインされた駒の攻撃（＝次の段）／攻撃の前の矢印だけの段（登場リンク）の後の攻撃
       if(!wv||q!==wv||(e.t==='fire'&&(wv.lk.has(e.uid)||(!wv.fires.length&&wv.beams.length)))){ wv={t:'wave',s:e.s,fires:[],beams:[],lk:new Set()}; evs.push(wv); }
       if(e.t==='fire') wv.fires.push(e); else if(e.t==='beam') wv.beams.push(e); else wv.lk.add(e.to);
       continue;
     }
-    if(q&&(q.t==='wave'||q.t==='hits')&&((e.t==='dmg'&&e.kind==='fight')||e.t==='barrier'||e.t==='prot'||e.t==='immune')){
-      if(q.t==='hits'){ q.list.push(e); if(e.s) q.s=e.s; } else evs.push({t:'hits',s:e.s,list:[e]});
+    if((q&&(q.t==='wave'||q.t==='hits')||(sec&&e.kind==='fight'))&&((e.t==='dmg'&&e.kind==='fight')||e.t==='barrier'||e.t==='prot'||e.t==='immune')){
+      if(q&&q.t==='hits'){ q.list.push(e); if(e.s) q.s=e.s; } else evs.push({t:'hits',s:e.s,list:[e],a:!!sec});
       continue;
     }
     if(e.t==='move'){ if(q&&q.t==='move'&&!q.list.some(x=>x.uid===e.uid)){ q.list.push(e); q.s=e.s; } else evs.push({...e,list:[e]}); continue; }   // 続けて起きる移動は同時に見せる
@@ -5915,7 +6062,7 @@ async function anim(){
         render();
         const ci=(e.cell!=null&&e.cell>=0)?e.cell:uidCellIn(VIEW,e.uid);
         if(ci>=0){ mark(ci,'skill',Math.round(760*SPEED)); if(!SKOLD.includes(e.trig)) skillWave(ci); }
-        await pace(SKOLD.includes(e.trig)?360:480); break; }
+        await pace(SKOLD.includes(e.trig)?360:480); if(LZK[e.key]&&ci>=0) await lzSkill(e,ci,evs,ei); break; }
       case 'phase':
         phase(e.p==='turnEnd'?'ターン終了処理':'処理'); await pace(380); break;
       case 'deckBuff': renderHand(); if(e.owner===ME){ handFx(e.v>=0?'攻撃力アップ':'攻撃力ダウン',(e.v>=0?'+':'')+e.v,e.v>=0?'#FFA43A':'#7FD6FF'); await pace(520); }
@@ -5969,19 +6116,28 @@ async function anim(){
         if(e.beams.length){ await pace(90); for(const b of e.beams) impact(b.to,b.kind); await pace(e.beams.some(b=>b.kind==='hit')?110:90); }
         break; }
       case 'hits': {   // 同じ段の当たりは同時に（同じ相手への2発目以降だけ少しずらす）
-        render();
+        if(!e.a) for(const x of e.list) if(x.t==='dmg'&&x.lead) ldHold(x);
+        render(); $('fightBan').classList.add('off');
         const byK=[], cnt={};
         for(const x of e.list){ const k=cnt[x.uid]=(cnt[x.uid]||0)+1; (byK[k-1]=byK[k-1]||[]).push(x); }
-        for(let k=0;k<byK.length;k++){ if(k) await pace(160); for(const x of byK[k]) hitFx(x); }
+        for(let k=0;k<byK.length;k++){ if(k) await pace(160); for(const x of byK[k]) hitFx(x,e.a); }
         await pace(280); break; }
+      case 'total': {      // 攻撃が全部終わってから、受けた合計。リーダーは、HPの数字とバーを大きくして数えながら減らす
+        await pace(130); clearBeams(); const L=[];
+        for(const x of e.list){ const ci=uidCellIn(VIEW,x.uid), f=ci>=0&&VIEW[ci]; if(!f) continue; dmgNum(ci,x.amt,x.lead); if(f.pd) L.push(f); }
+        L.forEach(lhpBig); if(L.length){ await pace(300); L.forEach(hpCount); await pace(560); } else await pace(600);
+        if(e.v){ VIEW=prevView=e.v; render(); } break; }
+      case 'exits': {      // この攻撃で倒れたファイターが、いっしょに退場する
+        const L=e.list.map(x=>[uidCellIn(prevView,x.uid),x]).filter(x=>x[0]>=0); for(const [c] of L) mark(c,'dead',440); if(L.length) await pace(340);
+        render(); for(const [,x] of L) if(hasExitSk(x.key)) orbOn(x.uid,x.cell); await pace(150); break; }
       case 'blast': crackFx(e.cell,600); CRKC.add(e.cell);       // マスを狙う攻撃：ファイターがいないマスにも亀裂を出す
         await fxPace(nx.t==='blast'?0:nx.uid!=null&&nx.t!=='skillFire'?90:420); break;
       case 'dmg': {
         const ci=uidCellIn(VIEW,e.uid);
-        if(e.kind==='effect'&&ci>=0&&!CRKC.delete(ci)){ crackFx(ci,e.amt); await fxPace(90); }      // 亀裂が走ってから、減ったHPと数字を出す
-        render();
-        if(ci>=0){ mark(ci,'hurt',410); fl(ci,'-'+e.amt,e.kind==='fight'?'#fff':'#FFD36B',e.amt>=400); if(e.kind==='poison') poisonBubbles(ci); }
-        if(e.lead){ pulseHp(e.owner); shake(); flNear(e.owner,'-'+e.amt); }
+        if(e.kind==='effect'&&ci>=0&&!CRKC.delete(ci)){ crackFx(ci,e.n); await fxPace(90); }      // 亀裂が走ってから、減ったHPと数字を出す
+        if(e.lead) ldHold(e); render();
+        if(ci>=0){ mark(ci,'hurt',410); dmgNum(ci,e.n,e.lead); if(e.kind==='poison') poisonBubbles(ci); }
+        if(e.lead){ pulseHp(e.owner); shake(); ldFall(VIEW[ci]); }
         await pace(240); break; }
       case 'exit': {
         const prev=uidCellIn(prevView,e.uid);
@@ -5992,7 +6148,7 @@ async function anim(){
       case 'prot': { const ci=uidCellIn(VIEW,e.uid);
         if(e.kind==='effect'&&ci>=0){ if(!CRKC.has(ci)){ crackFx(ci,e.amt); await fxPace(90); }
           if(nx.t==='dmg'&&nx.uid===e.uid) CRKC.add(ci); else CRKC.delete(ci); }                  // 続けてHPも減るときは、亀裂は1回だけ
-        render(); fl(ci,'🛡 -'+e.amt,'#9FD4FF'); await pace(210); break; }
+        render(); if(ci>=0) dmgNum(ci,e.n,VIEW[ci].lead); await pace(210); break; }
       case 'gath': {      // 専用の演出がない効果：光が渦を巻いて集まり、光った瞬間に変わる
         const f=(b,u)=>(b||[]).find(x=>x&&x.uid===u), L=[]; for(const x of e.list){ const r=fxWhat(x,f(prevView,x.uid),f(VIEW,x.uid)); if(r) L.push([uidCellIn(VIEW,x.uid),...r]); }
         await gather(L); break; }
@@ -6048,6 +6204,14 @@ function pulseHp(owner){ const el=owner===ME?$('pHp'):$('cHp');
 const uidCell=uid=>uidCellIn(VIEW||curBoard(),uid);
 
 const FLOATS={};                                   // マスごとの、いま出ている文字
+// ダメージの数字（本家の出方に合わせる。「-」は付けない）。メンバーは白い数字が大きめに出て縮み、少し弾む。リーダーは赤い縁取りの大きな数字が、右の桁から1文字ずつ左から飛んできて並ぶ。
+// リーダーに続けて当たったときは、前の数字を消さずに縦に並べる（3つまで。古いほうから消す）
+function dmgNum(i,amt,lead){ const p=i>=0?cellRect(i):null, b=$('fxs'); if(!p||!b) return; const d=document.createElement('div'), s=String(amt), n=s.length, z=p.w*(lead?.32:.21)*(!lead&&amt>=400?1.14:1);
+  d.className='dnum'+(lead?' ld':''); d.style.cssText=`left:${p.x.toFixed(1)}px;top:${(p.y-p.w*.05).toFixed(1)}px;font-size:${z.toFixed(1)}px`;
+  d.innerHTML=lead?[...s].map((c,k)=>`<i style="--x:${(-p.w*.7-(k-(n-1)/2)*z*.64).toFixed(1)}px;animation-delay:${(n-1-k)*80}ms"><u>${c}</u><b>${c}</b></i>`).join(''):`<b>${s}</b>`;
+  const o=FLOATS[i], L=lead&&o&&o.isConnected&&o._ld&&performance.now()-o._at<600?o._ld.filter(e=>e.isConnected):[]; if(!L.length&&o) o.remove();
+  L.push(d); while(L.length>3) L.shift().remove(); d._ld=L; d._at=performance.now(); if(lead) L.forEach((e,k)=>e.style.top=(p.y+p.w*-.05+(k-(L.length-1)/2)*z*1.04).toFixed(1)+'px');
+  FLOATS[i]=d; b.appendChild(d); setTimeout(()=>d.remove(),lead?1160:790); }
 function fl(i,t,c,big){ if(i<0){toast(t);return;} const p=cellRect(i); if(!p)return;
   const d=document.createElement('div'); d.className='float'+(big?' big':''); d.textContent=t; d.style.color=c;
   d.style.top=(p.y-p.w*.14)+'px'; if(FLOATS[i]) FLOATS[i].remove(); FLOATS[i]=d; const b=$('fxs'); b.appendChild(d);
